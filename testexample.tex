@@ -1,4 +1,3 @@
-\usepackage[most]{tcolorbox}
 \newcounter{testexample}
 \usepackage{xparse}
 
@@ -7,7 +6,7 @@
 
 \NewDocumentEnvironment{testexample}{ O{} }
 {
-\colorlet{colexam}{white!55!black} % Global example color
+\colorlet{colexam}{elecBlue} % Global example color
 \newtcolorbox[use counter=testexample]{testexamplebox}{%
     % Example Frame Start
     empty,% Empty previously set parameters

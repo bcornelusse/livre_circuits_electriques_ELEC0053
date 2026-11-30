@@ -160,8 +160,8 @@ Ils sont illustrés à la Figure~\ref{fig:filtres}.
 \end{figure}
 
 %--------------------------------------------------------------------------------
-\begin{testexample}[Filtre passe-bas du premier ordre.]
 \everycircuitlink{https://everycircuit.com/circuit/5002680858705920}{Filtre passe-bas RC}
+\begin{testexample}[Filtre passe-bas du premier ordre.]
 Pour le circuit ci-dessous 
 \begin{center}
 \begin{circuitikz}[american voltages, scale=1]% or tikzpicture
@@ -190,8 +190,8 @@ Le filtre passe-bas du premier ordre est loin du filtre idéal :
 %--------------------------------------------------------------------------------
 
 Si on change les accès de l'exemple précédent, en prenant la tension de sortie aux bornes de la résistance, on obtient tout naturellement un filtre passe-haut.
-\begin{testexample}[Filtre passe-haut du premier ordre.]%
 \everycircuitlink{https://everycircuit.com/circuit/5419822108246016}{Filtre passe-haut RC}
+\begin{testexample}[Filtre passe-haut du premier ordre.]%
 Pour le circuit ci-dessous 
 \begin{center}
 \begin{circuitikz}[american voltages, scale=1]% or tikzpicture
@@ -294,6 +294,9 @@ le potentiel de référence.
 
 
 \section{Autres filtres du circuit de réception et amplification de la radio AM}
+\begin{filrouge}[Fil rouge : Radio AM — Filtrage passe-bas et passe-haut]
+Ces sous-sections interprètent les étages de démodulation et de couplage du récepteur AM comme des filtres du premier ordre.
+\end{filrouge}
 \subsection{Filtre passe-bas pour la démodulation}
 Une façon alternative de comprendre la détection d'enveloppe 
 (cf. Section~\ref{demodu2}), après la rectification du signal, 
@@ -324,3 +327,19 @@ la part du signal audio.
 On dit qu'on filtre ces parasites à très basse 
 fréquence pour éviter que l'amplificateur ne sature. La raison
 de cette saturation sera couverte au Chapitre~\ref{cha:AO}.  
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 6 : Fonctions de transfert et filtres]
+\textbf{Réponse fréquentielle et décibels} (Figure~\ref{fig:RF}) :
+\[ H(j\omega) = \frac{\bar{Y}(j\omega)}{\bar{X}} = |H(j\omega)|\,e^{j\angle H(j\omega)}, \qquad G_{\text{dB}} = 20\log_{10}\frac{U_2}{U_1} = 10\log_{10}\frac{P_2}{P_1} \]
+Pulsation de coupure à $-3\dB$ : $\omega_c$ telle que $|H(j\omega_c)| = \frac{1}{\sqrt{2}}$ (ou $\frac{|H_{\max}|}{\sqrt{2}}$).
+
+\textbf{Filtres $RC$ du 1\textsuperscript{er} ordre} (Figure~\ref{fig:filtres}) :
+\begin{itemize}
+  \item \textbf{Passe-bas :} $H(j\omega) = \frac{1}{1 + j\omega RC}$,\quad $H(s) = \frac{1}{1 + sRC}$,\quad $\omega_c = \frac{1}{RC}$.
+  \item \textbf{Passe-haut :} $H(j\omega) = \frac{j\omega RC}{1 + j\omega RC}$,\quad $\omega_c = \frac{1}{RC}$.
+\end{itemize}
+
+\textbf{Circuit résonant $LC$ parallèle} (Figure~\ref{fig:RadioAM_filtres}) :
+\[ Z_{\text{eq}}(j\omega) = \frac{j\omega L}{1 - \omega^2 LC}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}} \quad (\text{résonance : } Z_{\text{eq}} \to \infty). \]
+\end{formulaire}

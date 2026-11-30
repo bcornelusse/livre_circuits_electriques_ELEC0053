@@ -1048,3 +1048,27 @@ on a
 	qui peut être déterminée par expérimentation, mais jamais par inspection.
 \end{itemize}
 
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 8 : Méthodes matricielles d'analyse]
+\textbf{Graphes et topologie} (réseau connexe à $n$ nœuds et $b$ branches) :
+\begin{itemize}
+  \item Tensions nodales indépendantes : $n - 1$. \quad Mailles fondamentales : $b - (n - 1)$.
+  \item Relations topologiques : $\mathbf{u}_B = \mathbf{A}^T\mathbf{v}_N$,\quad $\mathbf{i}_B = \mathbf{B}^T\mathbf{i}_M$.
+\end{itemize}
+
+\textbf{Méthode des nœuds (PLK)} (Table~\ref{tab:methode_noeuds}) — $\mathbf{G}_N\,\mathbf{v}_N = \mathbf{i}_{sN}$ ($\mathbf{G}_N = \mathbf{A}\,\mathbf{G}_B\,\mathbf{A}^T$) :
+\begin{itemize}
+  \item \textbf{Inspection} (Table~\ref{tab:inspectionG}) : $G_{ii} = \sum$ conductances incidentes au nœud $i$ ;\ $G_{ij}$ ($i \neq j$) $= -G_{\text{branche}}$ entre $i$ et $j$ ;\ $i_{sN,i} =$ somme des courants injectés au nœud $i$.
+  \item Source de tension idéale sans résistance série $\to$ traitement par substitution ou supernœud.
+\end{itemize}
+
+\textbf{Méthode des mailles (SLK)} (Section~\ref{sec:MM}, Table~\ref{tab:methode_mailles}) — $\mathbf{R}_M\,\mathbf{i}_M = \mathbf{v}_{sM}$ ($\mathbf{R}_M = \mathbf{B}\,\mathbf{R}_B\,\mathbf{B}^T$) :
+\begin{itemize}
+  \item \textbf{Inspection} (Table~\ref{tab:inspectionR}) : $R_{ii} = \sum$ résistances de la maille $i$ ;\ $R_{ij}$ ($i \neq j$) $= \pm\sum$ résistances communes aux mailles $i$ et $j$ ;\ $v_{sM,i} =$ somme des f.é.m. dans le sens de parcours.
+  \item Source de courant idéale non partagée $\to$ traitement par substitution ou supermaille.
+\end{itemize}
+
+\textbf{Réduction du nombre d'accès} (élimination de variables internes $\mathbf{v}_b$ ou $\mathbf{i}_b$) :
+\[ \mathbf{G}_{No} = \mathbf{G}_{aa} - \mathbf{G}_{ab}\mathbf{G}_{bb}^{-1}\mathbf{G}_{ba}, \qquad \mathbf{R}_{Th} = \mathbf{R}_{aa} - \mathbf{R}_{ab}\mathbf{R}_{bb}^{-1}\mathbf{R}_{ba}. \]
+\end{formulaire}

@@ -140,12 +140,12 @@ Il est donc essentiel de retenir les constatations de la Table~\ref{tab:energie_
 
 \section{Les circuits du premier ordre}
 \subsection{Circuit RC}
-\begin{marginfigure}
+\begin{figure}[htb]
 \centering
 \input{figs/tikz_figures/chap5fig/rcseriech7.tikz}
 \caption{Circuit illustrant les réponses forcées et libres d'un circuit RC.}
 \label{fig:rcserie}
-\end{marginfigure}
+\end{figure}
 Soit le circuit de la Figure~\ref{fig:rcserie}.
 \begin{enumerate}
 	\item Si l'interrupteur bascule en position 1 : {\em réponse forcée}, le 
@@ -165,7 +165,7 @@ Soit le circuit de la Figure~\ref{fig:rcserie}.
 On suppose le condensateur initialement relaxé (il ne porte aucune énergie).
 En $t=0$, l'interrupteur bascule en position 1 (cf. Figure~\ref{fig:rcserie}).
 Pour $t<0$, $u(t)=0$.
-Ensuite, en appliquant la PLK au noeud $1$, on a 
+Ensuite, en appliquant la PLK au nœud $1$, on a 
 $$C\frac{du}{dt}+\frac{u-V_s}{R_s}=0,$$
 ou encore 
 $$\frac{du}{dt}+\frac{u}{CR_s}=\frac{V_s}{CR_s}.$$
@@ -292,12 +292,12 @@ On peut vérifier que la tension aux bornes du condensateur est donnée par :
 
 \subsection{Circuit RL}
 
-\begin{marginfigure}
+\begin{figure}[htb]
 \centering
 \input{figs/tikz_figures/chap5fig/rlseriech7.tikz}
 \caption{Circuit illustrant les réponses forcées et libres d'un circuit RL.}
 \label{figRLserie}
-\end{marginfigure}
+\end{figure}
 Soit le circuit de la Figure~\ref{figRLserie}.
 \begin{enumerate}
 	\item Si l'interrupteur bascule en position 1 : {\em réponse forcée}, un
@@ -315,7 +315,7 @@ On suppose l'inductance initialement relaxée. En $t=0$,
 l'interrupteur bascule en position 1. Le système répond donc à un échelon de tension.
 \begin{marginfigure}
 \centering
-\input{figs/figs_reg_trans/RL_reponse_forcee.tikz}
+\resizebox{\linewidth}{!}{\input{figs/figs_reg_trans/RL_reponse_forcee.tikz}}
 \caption{Réponse forcée d'un circuit RL.}
 \end{marginfigure}
 Pour $t<0$, $i(t)=0$. Ensuite par la SLK dans la maille d'intérêt, 
@@ -357,7 +357,7 @@ avec
 \paragraph{Réponse libre.}
 \begin{marginfigure}
 	\centering
-	\input{figs/figs_reg_trans/RL_reponse_libre.tikz}
+	\resizebox{\linewidth}{!}{\input{figs/figs_reg_trans/RL_reponse_libre.tikz}}
 	\caption{Réponse libre d'un circuit RL.}
 \end{marginfigure}
 Après un temps suffisamment long (supposé infini, $i(t)= \frac{V_s}{R_s}=i_{\infty}$),
@@ -685,6 +685,9 @@ Dans le cas du régime oscillatoire amorti, on trouve :
 
 \section{Détection d'enveloppe de la radio AM}
 \label{demodu2}
+\begin{filrouge}[Fil rouge : Radio AM — Démodulation en régime transitoire]
+Nous analysons ici le fonctionnement du détecteur d'enveloppe (coupe~2 de la Figure~\ref{fig:RadioAM_diode}) à l'aide de la réponse transitoire d'un circuit RC du premier ordre.
+\end{filrouge}
 Comme illustré à la Figure~\ref{fig:RadioAM_diode}, le démodulateur AM est 
 composé d'un dipôle RC parallèle (coupe 2). Ce dipôle est utilisé pour lisser le signal 
 et ainsi terminer la démodulation du signal d'entrée. En effet, le circuit 
@@ -695,7 +698,7 @@ peut être vu selon deux modes alternant de l'un à l'autre:
 	$C_1$ et $R_{pot}$.
 	Il est important de remarquer que durant cette alternance la tension aux 
 	bornes de ces trois composants sera identique, puisqu'ils sont connectés 
-	aux mêmes noeuds.% et va théoriquement suivre celle de la source de tension vu que ce composant impose cette dernière. 
+	aux mêmes nœuds.% et va théoriquement suivre celle de la source de tension vu que ce composant impose cette dernière. 
 	En pratique la diode n'est pas un interrupteur idéal, et le signal de l'antenne n'est pas une source de tension
 	idéale non plus. Ceci donne la poursuite du signal rouge par le noir 
 	illustrée à la Figure~\ref{fig:lissage}, lorsque ce dernier est en phase montante.
@@ -737,3 +740,24 @@ peut être vu selon deux modes alternant de l'un à l'autre:
 	\caption{Lissage parfait comparé au lissage imparfait d'un signal par un condensateur.}
 	\label{fig:lissage}
 \end{figure*}
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 3 : Régimes transitoires]
+\textbf{Circuits du 1\textsuperscript{er} ordre ($RC$, $RL$)} (Figures~\ref{fig:rcserie} et~\ref{figRLserie}) :
+Équation différentielle canonique : $\tau \frac{dx(t)}{dt} + x(t) = x_{\infty}$ ($t \ge 0^+$), de solution :
+\[ x(t) = x_{\infty} + \big[x(0^+) - x_{\infty}\big]\,e^{-t/\tau} \]
+\begin{itemize}
+  \item Circuit $RC$ : $\tau = R_{Th} C$ ; \quad Circuit $RL$ : $\tau = \frac{L}{R_{Th}}$ ($R_{Th}$ vue de l'élément réactif).
+  \item $x(0^+)$ déterminé par continuité de $u_C$ ou $i_L$ (Table~\ref{tab:energie_LC}).
+\end{itemize}
+
+\textbf{Circuits du 2\textsuperscript{e} ordre ($RLC$ série)} (Figure~\ref{fig:RLC}) :
+Équation différentielle : $\frac{d^2 x}{dt^2} + 2\alpha \frac{dx}{dt} + \omega_0^2 x = f(t)$, avec $\omega_0 = \frac{1}{\sqrt{LC}}$ et $\alpha = \frac{R}{2L}$ :
+\begin{itemize}
+  \item Équation caractéristique : $s^2 + 2\alpha s + \omega_0^2 = 0 \implies s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$.
+  \item \textbf{Apériodique / sur-amorti ($\alpha > \omega_0$) :} $x_h(t) = A_1 e^{s_1 t} + A_2 e^{s_2 t}$ ($s_1 \neq s_2 < 0$).
+  \item \textbf{Apériodique critique ($\alpha = \omega_0$) :} $x_h(t) = (A_1 + A_2 t)\,e^{-\alpha t}$.
+  \item \textbf{Oscillatoire amorti ($\alpha < \omega_0$) :} $x_h(t) = e^{-\alpha t}\big[A_1 \cos(\omega_d t) + A_2 \sin(\omega_d t)\big]$, avec $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$.
+\end{itemize}
+Constantes $A_1, A_2$ fixées par $x(0^+)$ et $\left.\frac{dx}{dt}\right|_{0^+}$.
+\end{formulaire}

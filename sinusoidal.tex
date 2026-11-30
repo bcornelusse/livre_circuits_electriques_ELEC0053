@@ -134,7 +134,7 @@ La combinaison linéaire des signaux est représentée par le phaseur :
 		\text{Re}[\int \bar{V}e^{j\omega t}\, dt]=
 		\text{Re}[\frac{\bar{V}}{j\omega} e^{j\omega t}]$
 \end{center}
-\begin{table}[h]
+\begin{table}[htb]
 	\caption{Intégration.}
 	\begin{boxedminipage}{\linewidth}
 		Intégrer un signal revient, dans le monde des phaseurs, à le diviser par $j\omega$ :
@@ -159,7 +159,7 @@ En ce qui concerne les lois de Kirchhoff :
 		\bar{I}_1+ \bar{I}_2+\ldots \bar{I}_k=0\]
 		Sous forme matricielle :
 		\[{\bf A}\bar{\bf I}_B={\bf 0}\]
-		avec ${\bf A}$ la matrice d'incidence aux noeuds définie au Chapitre~\ref{sec:methodes-generales}.
+		avec ${\bf A}$ la matrice d'incidence aux nœuds définie au Chapitre~\ref{sec:methodes-generales}.
 \item SLK :
 		\[ u_1(t)+u_2(t)+\ldots u_k(t) =0 \quad \Leftrightarrow \quad
 		\bar{U}_1+ \bar{U}_2+\ldots \bar{U}_k=0\]
@@ -371,7 +371,7 @@ La puissance \textit{instantanée} fournie au dipôle de la Figure~\ref{fig:dip_
 \begin{marginfigure}
 \centering
 \includegraphics[width=0.7\textwidth]{figs/ch4_figs/dipole}
-\label{fig:dip_p_inst}
+\caption{Dipôle.}\label{fig:dip_p_inst}
 \end{marginfigure}
 \begin{eqnarray*}		
 p(t)& = &u(t)i(t)\\ & =&U_mI_m\cos(\omega t + \phi_u)\cos(\omega t +\phi_i) \\
@@ -895,8 +895,8 @@ et on obtient les relations qui caractérisent l'élément ``transformateur idé
 \begin{figure}[h]
 \centering
 \includegraphics[width=4cm]{figs/ch4_figs/transfo_UetI}
-\label{fig:tfo_ideal}
 \caption{Représentation du quadripôle "transformateur idéal".}
+\label{fig:tfo_ideal}
 \end{figure}			
 	
 \section{Le triphasé}
@@ -904,7 +904,7 @@ Le transport à grande distance de l'énergie électrique s'effectue usuellement
 alternatif triphasé (à la fréquence de 50 Hz, en Europe, ou de 60
 Hz aux USA), à très haute tension (THT) : 700, 400, 220, 150 kV.
 
-La THT sert notamment à réduire les pertes par effet Joule dans les conducteurs (ces pertes sont approximativement fonction inverse du carré de la tension). Le régime alternatif permet l'utilisation de transformateurs, fournissant un moyen commode d'élever la tension à partir des centrales de production (11 à 30 kV) et d'abaisser la tension à l'autre extrémité du réseau de transport : noeuds "BT" du réseau de distribution (de 60 à 6 kV). Le régime triphasé, enfin, possède des avantages multiples : création aisée d'un champ tournant exploité dans les moteurs, tels les moteurs à induction ; économie substantielle en matériaux conducteurs et en frais fixes d'installation ; puissance instantanée fournie à la charge triphasée constante.
+La THT sert notamment à réduire les pertes par effet Joule dans les conducteurs (ces pertes sont approximativement fonction inverse du carré de la tension). Le régime alternatif permet l'utilisation de transformateurs, fournissant un moyen commode d'élever la tension à partir des centrales de production (11 à 30 kV) et d'abaisser la tension à l'autre extrémité du réseau de transport : nœuds "BT" du réseau de distribution (de 60 à 6 kV). Le régime triphasé, enfin, possède des avantages multiples : création aisée d'un champ tournant exploité dans les moteurs, tels les moteurs à induction ; économie substantielle en matériaux conducteurs et en frais fixes d'installation ; puissance instantanée fournie à la charge triphasée constante.
 
 Dans cette section nous esquissons très brièvement certaines caractéristiques saillantes des systèmes triphasés équilibrés. Les  représentations schématiques montrées ci-dessous sont  non conformes à la réalité, car les charges d'utilisation ainsi que les centrales de production apparaissent connectées directement au réseau de transport ; le réseau lui-même est représenté par des fils électriques, alors qu'une modélisation même simplifiée impliquerait l'utilisation de quadripôles équivalents en $\pi$.
 
@@ -964,7 +964,7 @@ Le système étant par hypothèse équilibré, les trois courants sont égalemen
 	& = \bar{I}_ae^{-j\frac{4\pi}{3}}& & = \sqrt{2}I\cos(\omega (t-\frac{2T}{3})+\phi_i)
 \end{alignat*}
 
-Les trois phases sont connectées en un noeud commun, tant du côté générateur que du côté récepteur. On obtient un réseau de transmission à quatre fils, dont le fil de retour, fil \textit{neutre}, n'est parcouru par aucun courant car : 
+Les trois phases sont connectées en un nœud commun, tant du côté générateur que du côté récepteur. On obtient un réseau de transmission à quatre fils, dont le fil de retour, fil \textit{neutre}, n'est parcouru par aucun courant car : 
 \[\bar{V}_a+\bar{V}_b+\bar{V}_c=0,\]
 \[\bar{I}_a+\bar{I}_b+\bar{I}_c=0.\]
 
@@ -1114,3 +1114,26 @@ où
 	courant de phase.
 \end{itemize}
 
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 4 : Régime sinusoïdal établi et triphasé]
+\textbf{Phaseurs et impédances} (Table~\ref{tab:ZY}, Figure~\ref{fig:vecteur_tournant}) :
+\begin{itemize}
+  \item $x(t) = X\sqrt{2}\cos(\omega t + \theta) \leftrightarrow \bar{X} = X e^{j\theta} = X \angle \theta$ ;\quad $\frac{dx}{dt} \leftrightarrow j\omega \bar{X}$,\quad $\int x\,dt \leftrightarrow \frac{\bar{X}}{j\omega}$.
+  \item Loi d'Ohm complexe : $\bar{U} = Z\,\bar{I}$ ($Z = R + jX$, $Y = 1/Z = G + jB$).
+  \item $Z_R = R$ ($\varphi = 0$),\quad $Z_L = j\omega L$ ($\varphi = +90^\circ$),\quad $Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$ ($\varphi = -90^\circ$).
+  \item \textbf{Inductances couplées :} $\bar{U}_1 = j\omega L_1 \bar{I}_1 \pm j\omega M \bar{I}_2$,\ $\bar{U}_2 = \pm j\omega M \bar{I}_1 + j\omega L_2 \bar{I}_2$ ($M = k\sqrt{L_1 L_2}$, $0 \le |k| \le 1$).
+\end{itemize}
+
+\textbf{Puissances et facteur de puissance} (\eqref{eq:puissance_instantanee}, Figure~\ref{fig:compensationPF}) :
+\begin{itemize}
+  \item $\bar{S} = \bar{U}\,\bar{I}^* = P + jQ = S e^{j\varphi}$,\quad $P = U I \cos\varphi$ [W],\quad $Q = U I \sin\varphi$ [var],\quad $S = U I = \sqrt{P^2+Q^2}$ [VA].
+  \item Facteur de puissance : $fp = \cos\varphi = P/S$. Compensation par condensateur parallèle ($Q_C < 0$) pour réduire $Q$ et augmenter $\cos\varphi$.
+\end{itemize}
+
+\textbf{Réseaux triphasés équilibrés} ($V$ tension simple, $U = \sqrt{3}\,V$ tension composée ; $I$ courant de ligne, $J$ courant de phase) :
+\begin{itemize}
+  \item \textbf{Étoile ($Y$) :} $I = J$,\ $U = \sqrt{3}V$,\ $Z_Y = \frac{\bar{V}}{\bar{I}}$,\ $\bar{I}_N = 0$. \quad \textbf{Triangle ($\Delta$) :} $U = V_{\text{phase}}$,\ $I = \sqrt{3}J$,\ $Z_{\Delta} = \frac{\bar{U}}{\bar{J}}$,\ $Z_\Delta = 3 Z_Y$.
+  \item \textbf{Puissances :} $P = \sqrt{3}\,U I \cos\varphi = 3\,V I \cos\varphi$,\quad $Q = \sqrt{3}\,U I \sin\varphi$,\quad $S = \sqrt{3}\,U I$ (puissance instantanée $p_{3\phi}(t)$ constante).
+\end{itemize}
+\end{formulaire}

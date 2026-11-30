@@ -1,0 +1,196 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{theme_elec0053}[2026/11/30 Modern Neo-Tufte theme for ELEC0053]
+
+% Encodage et langue
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[french]{babel}
+
+% Typographie moderne et micro-typographie
+\RequirePackage{libertine}
+\RequirePackage{microtype}
+
+% Mise en page asymétrique « Neo-Tufte » :
+% Colonne principale de 12.8 cm + marge externe de 5.0 cm pour notes manuscrites & QR codes
+\RequirePackage[
+  a4paper,
+  inner=20mm,
+  outer=62mm,
+  marginparwidth=50mm,
+  marginparsep=6mm,
+  top=24mm,
+  bottom=24mm,
+  headheight=14pt
+]{geometry}
+
+% Mathématiques et unités
+\RequirePackage{amsmath,amssymb,amsfonts}
+\RequirePackage[locale=FR]{siunitx}
+\RequirePackage{xspace}
+
+% Couleurs et graphiques
+\RequirePackage[dvipsnames,table]{xcolor}
+\definecolor{elecNavy}{HTML}{1B365D}
+\definecolor{elecBlue}{HTML}{2B5B84}
+\definecolor{elecRed}{HTML}{C82333}
+\definecolor{elecBg}{HTML}{F4F6F9}
+\definecolor{elecBorder}{HTML}{CBD5E1}
+\definecolor{elecAmBg}{HTML}{FDF4F5}
+% Compatibilité avec les couleurs existantes dans le manuscrit
+\definecolor{orange}{rgb}{0.8,0.3,0.0}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+\definecolor{gold}{rgb}{1.0,0.8,0.0}
+\definecolor{brown}{rgb}{0.6,0.2,0.2}
+\definecolor{blue4}{HTML}{1B365D}
+\definecolor{white}{rgb}{1,1,1}
+\definecolor{blueexample}{HTML}{2B5B84}
+\definecolor{myRed}{HTML}{C82333}
+
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{subfig}
+\RequirePackage{fancyvrb}
+\fvset{fontsize=\normalsize}
+\RequirePackage{qrcode}
+\RequirePackage{fontawesome5}
+
+% TikZ / CircuiTikZ / PGFPlots
+\RequirePackage{tikz}
+\RequirePackage[americanresistors,americaninductors]{circuitikz}
+\usetikzlibrary{babel,arrows}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Notes et figures en marge (sidenotes)
+\RequirePackage{marginnote}
+\RequirePackage{sidenotes}
+\RequirePackage[font=small,labelfont={bf,color=elecNavy}]{caption}
+
+% Environnement fullwidth compatible avec scrbook (marge externe incluse)
+\newenvironment{fullwidth}{%
+  \begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}%
+}{%
+  \end{addmargin}%
+}
+
+% Macros de compatibilité Tufte
+\providecommand{\smallcaps}[1]{\textsc{#1}}
+\providecommand{\allcaps}[1]{\MakeUppercase{#1}}
+\providecommand{\newthought}[1]{\par\medskip\noindent\textsc{#1}}
+\providecommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
+\providecommand{\alert}[1]{\textcolor{elecRed}{\textbf{#1}}}
+\providecommand{\TODO}{\textcolor{elecRed}{\textbf{TODO!}}\xspace}
+
+\newcommand{\monthyear}{%
+  \ifcase\month\or Janvier\or Février\or Mars\or Avril\or Mai\or Juin\or
+  Juillet\or Août\or Septembre\or Octobre\or Novembre\or
+  Décembre\fi\space\number\year
+}
+
+% En-têtes et pieds de page KOMA-Script
+\RequirePackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\clearpairofpagestyles
+\lehead{\color{elecNavy}\small\leftmark}
+\rohead{\color{elecNavy}\small\rightmark}
+\lefoot[\pagemark]{\color{elecNavy}\pagemark}
+\rofoot[\pagemark]{\color{elecNavy}\pagemark}
+\setkomafont{headsepline}{\color{elecBorder}}
+
+% Style des parties, chapitres et sections
+\addtokomafont{part}{\color{elecNavy}\sffamily\bfseries}
+\addtokomafont{partnumber}{\color{elecBlue}\sffamily\bfseries}
+\addtokomafont{chapter}{\color{elecNavy}\sffamily\bfseries}
+\addtokomafont{section}{\color{elecNavy}\sffamily\bfseries}
+\addtokomafont{subsection}{\color{elecBlue}\sffamily\bfseries}
+\addtokomafont{subsubsection}{\color{elecBlue}\sffamily\bfseries}
+
+\renewcommand*{\chapterformat}{%
+  \mbox{\fontsize{34}{38}\selectfont\color{elecBlue!45}\thechapter\autodot\enskip}%
+}
+
+% Encarts tcolorbox modernes
+\RequirePackage[most]{tcolorbox}
+
+% Remplacement moderne de boxedminipage (théorèmes, synthèses, nomenclature)
+\newtcolorbox{modernbox}{
+  enhanced,
+  colback=elecBg,
+  colframe=elecBlue,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=8pt
+}
+\newenvironment{boxedminipage}[1]{\begin{modernbox}}{\end{modernbox}}
+
+% Encart dédié au fil rouge Radio AM
+\newtcolorbox{filrouge}[1][Fil rouge : Radio AM]{
+  enhanced,
+  breakable,
+  colback=elecAmBg,
+  colframe=elecRed,
+  coltitle=elecRed,
+  fonttitle=\sffamily\bfseries\small,
+  title={\faBroadcastTower\hspace{0.5em}#1},
+  boxrule=0.5pt,
+  leftrule=3pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=8pt
+}
+
+% Encart Formulaire / Synthèse en fin de chapitre
+\newtcolorbox{formulaire}[1][Formulaire du chapitre]{
+  enhanced,
+  breakable,
+  colback=elecBg,
+  colframe=elecNavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries,
+  title={\faClipboardList\hspace{0.5em}#1},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=12pt,
+  after skip=8pt
+}
+
+% Liens et QR codes EveryCircuit en marge (flottant pour éviter les collisions)
+\newcommand{\everycircuitlink}[3][0pt]{%
+  \marginpar{%
+    \parbox{\marginparwidth}{\centering
+      \qrcode[height=1.35cm]{#2}\\[3pt]
+      \scriptsize\sffamily\href{#2}{\color{elecBlue}\textbf{\faBolt~EveryCircuit :} #3}%
+    }%
+  }%
+}
+
+% Réponses rapides en marge pour les exercices
+\newcommand{\rep}[1]{%
+  \marginnote{%
+    \parbox{\marginparwidth}{\raggedright\scriptsize\sffamily\color{elecBlue}\textbf{Réponse :}\par\smallskip #1}%
+  }%
+}
+
+% Hyperliens
+\RequirePackage{url}
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=elecBlue,
+  urlcolor=elecBlue,
+  citecolor=elecBlue,
+  bookmarksnumbered=true
+]{hyperref}

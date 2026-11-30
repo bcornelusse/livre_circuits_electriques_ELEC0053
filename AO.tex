@@ -41,7 +41,6 @@ bornes :
 %--------------------------------------------------------------------------------
 
 \subsection{Caractéristiques de fonctionnement}
-\everycircuitlink{https://everycircuit.com/circuit/4810317695680512}{Amplificateur opérationnel}
 Un AO présente un fonctionnement linéaire dans une plage relativement restreinte \alert{$[-\epsilon,\epsilon]$} ; au-delà, l'AO fonctionne en saturation. Soit le circuit de la Figure~\ref{fig:AO_base}.
 \begin{figure*}[h]
 \begin{center}
@@ -49,6 +48,7 @@ Un AO présente un fonctionnement linéaire dans une plage relativement restrein
 \end{center}
 \caption{Fonctionnement de l'amplificateur opérationnel\label{fig:AO_base}.}
 \end{figure*}
+\everycircuitlink{https://everycircuit.com/circuit/4810317695680512}{Amplificateur opérationnel}
 Formellement, on a 
 \[v_o=\begin{cases}
 -V_{sat} & \textcolor{blue}{A}(v_p-v_n)< -V_{sat}\\
@@ -519,6 +519,9 @@ Un AO peut se matérialiser sous différentes formes, comme représenté à la F
 \clearpage
 \section{Étage d'amplification de la radio AM}
 \label{sec:AO_radio}
+\begin{filrouge}[Fil rouge : Radio AM — Amplification du signal audio]
+Nous dimensionnons ici l'étage d'amplification (coupe~4 de la Figure~\ref{fig:RadioAM_AOs}) à l'aide du montage inverseur à amplificateur opérationnel.
+\end{filrouge}
 \subsection{Gain}
 \begin{marginfigure}
 	\centering
@@ -682,3 +685,20 @@ $4{,}5\text{ V}$.
 %\begin{center}
 %	\includegraphics[width=0.8\linewidth]{figs/AO/AO_Z_neg_6}
 %\end{center}
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 7 : L'amplificateur opérationnel]
+\textbf{Modèle de l'AO idéal en régime linéaire} (Figure~\ref{fig:AO_ideal}, contre-réaction sur $v_n$) :
+\[ i_p = i_n = 0 \quad (\text{impédance d'entrée infinie}), \qquad \epsilon = v_p - v_n = 0 \implies v_p = v_n. \]
+
+\textbf{Montages fondamentaux :}
+\begin{itemize}
+  \item \textbf{Suiveur} : $v_o = v_e$,\ $Z_{\text{in}} \to \infty$,\ $Z_{\text{out}} = 0$.
+  \item \textbf{Amplificateur inverseur} : $v_o = -\frac{R_2}{R_1}\,v_e$,\ $R_{\text{in}} = R_1$.
+  \item \textbf{Amplificateur non inverseur} : $v_o = \left(1 + \frac{R_2}{R_1}\right) v_e$,\ $R_{\text{in}} \to \infty$.
+  \item \textbf{Sommateur inverseur} : $v_o = -R_f \sum_{k=1}^n \frac{v_k}{R_k}$.
+  \item \textbf{Soustracteur (différentiel)} : si $\frac{R_2}{R_1} = \frac{R_4}{R_3}$, alors $v_o = \frac{R_2}{R_1}\,(v_2 - v_1)$.
+  \item \textbf{Intégrateur inverseur idéal} : $v_o(t) = v_o(0) - \frac{1}{RC}\int_0^t v_e(\tau)\,d\tau$,\ $H(s) = -\frac{1}{sRC}$.
+  \item \textbf{Filtre actif passe-bas du 1\textsuperscript{er} ordre} ($R_2 \parallel C$ en contre-réaction) : $H(j\omega) = -\frac{R_2/R_1}{1 + j\omega R_2 C}$.
+\end{itemize}
+\end{formulaire}

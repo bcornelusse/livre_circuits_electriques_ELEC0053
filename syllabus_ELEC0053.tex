@@ -1,259 +1,128 @@
-\documentclass[justified, a4paper]{tufte-book}
+\documentclass[a4paper,11pt,oneside,open=any,enabledeprecatedfontcommands]{scrbook}
 
-\hypersetup{colorlinks, linkcolor=blue4, urlcolor=blue4, citecolor=blue4}
+\usepackage{theme_elec0053}
 
-\setcounter{secnumdepth}{2} 
-% turn on numbering for parts and chapters 
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[french]{babel}
-\usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
-\usepackage{tikz}
-\usepackage[americanresistors,americaninductors]{circuitikz}
-\usetikzlibrary{babel}
-\usepackage{url}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usepackage{subfig}
-\usepackage{boxedminipage}
-
-\usepackage{color}
-\usepackage{graphicx}
-\usepackage{qrcode}
-
-%\usepackage{siunitx}
 \newcommand{\dB}{\text{~dB}}
 \newcommand{\Hz}{\text{~Hz}}
 \newcommand{\kHz}{\text{~kHz}}
 \newcommand{\volt}{\text{~V}}
 
-\usetikzlibrary{arrows}
-
-\definecolor{orange}{rgb}{0.8,0.3,0.0}
-\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
-\definecolor{gold}{rgb}{1.0,0.8,0.0}
-\definecolor{brown}{rgb}{0.6,0.2,0.2}
-\definecolor{blue4}{rgb}{0,0,144}
-\definecolor{white}{rgb}{255,255,255}
-\definecolor{blueexample}{rgb}{0.2,0.2,0.7}
-\definecolor{myRed}{RGB}{209,34,57} 
-
-
 %%
 % Book metadata
 \title{Circuits électriques}
-\author[Bertrand Cornélusse]{Bertrand Cornélusse}
-\publisher{Université de Liège}
+\author{Bertrand Cornélusse}
+\publishers{Université de Liège}
 
-%%
-% If they're installed, use Bergamo and Chantilly from www.fontsite.com.
-% They're clones of Bembo and Gill Sans, respectively.
-%\IfFileExists{bergamo.sty}{\usepackage[osf]{bergamo}}{}% Bembo
-%\IfFileExists{chantill.sty}{\usepackage{chantill}}{}% Gill Sans
-
-%\usepackage{microtype}
-
-%%
-% For nicely typeset tabular material
-\usepackage{booktabs}
-
-%%
-% For graphics / images
 \setkeys{Gin}{width=\linewidth,totalheight=\textheight,keepaspectratio}
 \graphicspath{{graphics/}}
-
-% The fancyvrb package lets us customize the formatting of verbatim
-% environments.  We use a slightly smaller font.
-\usepackage{fancyvrb}
-\fvset{fontsize=\normalsize}
-
-%%
-% Prints a trailing space in a smart way.
-\usepackage{xspace}
-
-% Prints the month name (e.g., January) and the year (e.g., 2008)
-\newcommand{\monthyear}{%
-  \ifcase\month\or January\or February\or March\or April\or May\or June\or
-  July\or August\or September\or October\or November\or
-  December\fi\space\number\year
-}
-
-% Prints an epigraph and speaker in sans serif, all-caps type.
-\newcommand{\openepigraph}[2]{%
-  %\sffamily\fontsize{14}{16}\selectfont
-  \begin{fullwidth}
-  \sffamily\large
-  \begin{doublespace}
-  \noindent\allcaps{#1}\\% epigraph
-  \noindent\allcaps{#2}% author
-  \end{doublespace}
-  \end{fullwidth}
-}
-
-% Inserts a blank page
-\newcommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
-
-\usepackage{units}
-
-\newcommand{\alert}[1]{#1}
-\newcommand{\TODO}{\textcolor{red}{\bf TODO!}\xspace}
-
-% Lien + QR code EveryCircuit en marge
-\newcommand{\everycircuitlink}[3][0pt]{%
-	\marginnote[#1]{%
-		\parbox{\marginparwidth}{\centering
-			\qrcode[height=1.3cm]{#2}\\[3pt]
-			\scriptsize\href{#2}{\textbf{EveryCircuit :} #3}%
-		}%
-	}%
-}
-
-% Generates the index
-%\usepackage{makeidx}
-%\makeindex
 
 \usepackage[disable]{todonotes}
 \newcommand{\mytodo}[1]{\todo[color=red!40, inline]{#1}}
 
-
-\makeatletter
-\renewcommand{\maketitlepage}{%
-	\begingroup%
-	\thispagestyle{empty}
-	\begin{fullwidth}
-	\setlength{\parindent}{0pt}
-	
-	{\fontsize{24}{24}\selectfont{\@author}\par}
-	
-	\vspace{4cm}
-	{\fontsize{46}{52}\selectfont\textit\@title\par}
-	
-	\vspace{1.5cm}
-	{\fontsize{14}{14}\selectfont{\@date}\par}
-	\end{fullwidth}
-	\endgroup
-}
-\makeatother
-
-
 \makeatletter
 \def\input@path{{exercices/}}
-%or: \def\input@path{{/path/to/folder/}{/path/to/other/folder/}}
 \makeatother
-
-
-\usepackage{tabularx}
 
 \input{testexample.tex}
 
-%\includeonly{nomenclature, AO}
-
 \newcommand{\tikzcircle}[2][fill=black]{\tikz[baseline=-0.5ex]\draw[#1,radius=#2] (0,0) circle ;}%
-\newcommand{\rep}[1]{\marginpar{\scriptsize\textit{Réponse :\\ }#1}}%
-
 
 \newcounter{exercise}[chapter]
 \renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
-\newenvironment{exercise}[1]% environment name
-{% begin code
+\newenvironment{exercise}[1]%
+{%
 	\refstepcounter{exercise}%
 	\par\vspace{\baselineskip}\noindent
-	\textbf{\large Exercice~\theexercise~ #1}%
-	\par\vspace{\baselineskip}\noindent\ignorespaces
+	\textbf{\large\color{elecNavy} Exercice~\theexercise~ #1}%
+	\par\vspace{0.5\baselineskip}\noindent\ignorespaces
 }%
-{% end code
+{%
 	\ignorespacesafterend
 }
 
-\newenvironment{exwithsol}[2]% environment name
-{% begin code
+\newenvironment{exwithsol}[2]%
+{%
 	\refstepcounter{exercise}%
 	\par\vspace{\baselineskip}\noindent
-	\textbf{\large Exercice~\theexercise~ #1} \textit{Solution à la page \pageref{#2}.}%
-		\par\vspace{\baselineskip}\noindent\ignorespaces
+	\textbf{\large\color{elecNavy} Exercice~\theexercise~ #1} \textit{\small(\hyperref[#2]{Solution à la page~\pageref{#2}})}%
+	\par\vspace{0.5\baselineskip}\noindent\ignorespaces
 }%
-{% end code
+{%
 	\ignorespacesafterend
 }
-
 
 \newcounter{solexercise}[chapter]
 \renewcommand{\thesolexercise}{\thechapter.\arabic{solexercise}}
-\newenvironment{solexercise}[1]% environment name
-{% begin code
+\newenvironment{solexercise}[1]%
+{%
 	\refstepcounter{solexercise}%
 	\par\vspace{\baselineskip}\noindent
-	\textbf{\large Solution de l'exercice~#1}%
-	\par\vspace{\baselineskip}\noindent\ignorespaces
+	\textbf{\large\color{elecNavy} Solution de l'exercice~#1}%
+	\par\vspace{0.5\baselineskip}\noindent\ignorespaces
 }%
-{% end code
-	\ignorespacesafterend \hfill $\blacksquare$ 
+{%
+	\ignorespacesafterend \hfill $\blacksquare$
 }
-
 
 \begin{document}
 
 % Front matter
 \frontmatter
 
+% Page de titre moderne
+\begin{titlepage}
+	\thispagestyle{empty}
+	\begin{fullwidth}
+	\setlength{\parindent}{0pt}
+	\vspace*{1.5cm}
+	{\color{elecBlue}\sffamily\fontsize{16}{20}\selectfont\textbf{ELEC0053 — Université de Liège}\par}
+	\vspace{2.5cm}
+	{\color{elecNavy}\sffamily\bfseries\fontsize{44}{50}\selectfont Circuits électriques\par}
+	\vspace{0.6cm}
+	{\color{elecBlue}\rule{0.35\linewidth}{2pt}\par}
+	\vspace{1.2cm}
+	{\fontsize{20}{24}\selectfont Bertrand Cornélusse\par}
+	\vfill
+	{\small\color{gray} Édition révisée — \monthyear\par}
+	\end{fullwidth}
+\end{titlepage}
 
-% r.3 full title page
-\maketitle
-
-
-% v.4 copyright page
+% Page de copyright
 \newpage
+\thispagestyle{empty}
 \begin{fullwidth}
 ~\vfill
-\thispagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{\baselineskip}
-Copyright \copyright\ \the\year\ \thanklessauthor
+Copyright \copyright\ \the\year\ Bertrand Cornélusse
 
-\par\smallcaps{Published by \thanklesspublisher}
+\par\smallcaps{Université de Liège — Institut Montefiore}
 
-\par\smallcaps{tufte-latex.github.io/tufte-latex/}
-
-%\par Licensed under the Apache License, Version 2.0 (the ``License''); you may not
-%use this file except in compliance with the License. You may obtain a copy
-%of the License at \url{http://www.apache.org/licenses/LICENSE-2.0}. Unless
-%required by applicable law or agreed to in writing, software distributed
-%under the License is distributed on an \smallcaps{``AS IS'' BASIS, WITHOUT
-%WARRANTIES OR CONDITIONS OF ANY KIND}, either express or implied. See the
-%License for the specific language governing permissions and limitations
-%under the License.\index{license}
-
-\par\textit{Third printing, \monthyear}
+\par\textit{Mise en page réalisée avec KOMA-Script (\texttt{scrbook}), \texttt{sidenotes} et \texttt{tcolorbox}.}
 \end{fullwidth}
 
-% r.5 contents
+% Table des matières
 \tableofcontents
 
-\listoftodos
-
-%TODO \listoffigures
-
-%TODO \listoftables
-
-% r.7 dedication
+% Dédicace
 \cleardoublepage
 ~\vfill
-\begin{doublespace}
-\noindent\fontsize{14}{18}\selectfont\itshape
-\nohyphenation
-Cet ouvrage est largement inspiré des notes de cours de mes prédécesseures à l'Institut Montefiore, Mesdames les Professeures Mania Pavela et Patricia Rousseaux.
-\end{doublespace}
-\vfill
-\vfill
-
+\begin{center}
+\begin{minipage}{0.85\linewidth}
+\itshape\large\color{elecNavy}
+Cet ouvrage est largement inspiré des notes de cours de mes prédécesseures à l'Institut Montefiore, Mesdames les Professeures Mania Pavella et Patricia Rousseaux.
+\end{minipage}
+\end{center}
+\vfill\vfill
 
 \include{nomenclature}
 
 \mainmatter
 
+\part{Fondements et régimes}
 \include{intro}
 \include{lois-fondamentales}
 \include{ex-lois-fondamentales}
@@ -261,20 +130,30 @@ Cet ouvrage est largement inspiré des notes de cours de mes prédécesseures à
 \include{ex-RLC}
 \include{sinusoidal}
 \include{ex-sinusoidal}
+
+\part{Théorèmes, filtrage et amplification}
 \include{theoremes}
 \include{ex-theoremes}
 \include{filtres}
 \include{ex-filtres}
 \include{AO}
 \include{ex-AO}
+
+\part{Analyse systématique et quadripôles}
 \include{methodes-generales}
 \include{ex-methodes-generales}
 \include{quadripoles}
 \include{ex-quadripoles}
 
+\part{Solutions des exercices}
+\include{sol-lois-fondamentales}
+\include{sol-RLC}
+\include{sol-sinusoidal}
+\include{sol-theoremes}
+\include{sol-filtres}
+\include{sol-AO}
+\include{sol-methodes-generales}
+
 \backmatter
 
-%\printindex
-
 \end{document}
-

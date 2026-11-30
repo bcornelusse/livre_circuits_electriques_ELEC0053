@@ -73,6 +73,34 @@ Chaque manière est caractérisée par une matrice $2\times2$ exprimant les rela
 \end{center}	
 On choisit l'une ou l'autre en fonction de l'application. L'objectif de ce chapitre est de montrer comment identifier les paramètres de ces matrices, en reliant notamment $\mathbf{Z}$ et $\mathbf{Y}$ aux équivalents multi-accès obtenus par les méthodes des mailles et des nœuds du Chapitre~\ref{sec:methodes-generales}.
 
+\section{Conditions expérimentales de réciprocité}
+Un quadripôle relaxé, non dégénéré et pourvu de deux accès $11'$ et $22'$ est réciproque s'il satisfait l'une des trois conditions expérimentales suivantes :
+
+\paragraph{Condition de réciprocité 1 : échange de l'ampèremètre et de la source de tension.}
+Connectons une source de tension $v_{s1}$ à l'accès $11'$ et mesurons le courant $i_2^a$ à l'accès $22'$ court-circuité (Figure~\ref{fig:recipro_1}). Ensuite, connectons une source de tension $v_{s2}$ en $22'$ et mesurons le courant $i_1^b$ aux bornes $11'$ court-circuitées. Si $v_{s1}(t)=v_{s2}(t)$ $\forall t$, alors $i_1^b(t)=i_2^a(t)$ $\forall t$.
+\begin{figure}[htb]
+\begin{center}
+	\includegraphics[width=0.98\linewidth]{figs/intro/QP_AvsV}
+\end{center}
+\caption{\'Echange de l'ampèremètre et de la source de tension.}\label{fig:recipro_1}
+\end{figure}
+
+\paragraph{Condition de réciprocité 2 : échange du voltmètre et de la source de courant.}
+Connectons une source de courant $i_{s1}$ à l'accès $11'$ et mesurons la d.d.p. $u_2^a$ en $22'$ (Figure~\ref{fig:recipro_2}). Ensuite, connectons une source de courant $i_{s2}$ en $22'$ et mesurons la d.d.p. $u_1^b$ en $11'$. Si $i_{s1}(t)=i_{s2}(t)$ $\forall t$, alors $u_1^b(t)=u_2^a(t)$ $\forall t$.
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.98\linewidth]{figs/intro/QP_VvsJ}
+\caption{\'Echange du voltmètre et de la source de courant.}\label{fig:recipro_2}
+\end{figure}
+
+\paragraph{Condition de réciprocité 3.}
+Connectons une source de courant $i_{s1}$ à l'accès $11'$ et mesurons le courant $i_2^a$ parcourant l'accès $22'$ court-circuité (Figure~\ref{fig:recipro_3}). Ensuite, connectons une source de tension $u_{s2}$ en $22'$ et mesurons la d.d.p. $u_1^b$ aux bornes $11'$. Si $i_{s1}(t)=u_{s2}(t)$ $\forall t$, alors $u_1^b(t)=i_2^a(t)$ $\forall t$.
+\begin{figure}[htb]
+	\centering
+	\includegraphics[width=0.98\linewidth]{figs/intro/QP_recipro_3}
+\caption{Troisième condition de réciprocité.}\label{fig:recipro_3}
+\end{figure}
+
 \section{Matrice d'impédances $\mathbf{Z}(j\omega)$}%
 \[
 {\bf U}=\left(

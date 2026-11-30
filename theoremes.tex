@@ -379,3 +379,17 @@ En revenant à notre exemple, on voit qu'il est possible dans ce cas simple d'ob
 
 
 
+
+\section{Formulaire}
+\begin{formulaire}[Formulaire — Chapitre 5 : Théorèmes fondamentaux]
+\begin{itemize}
+  \item \textbf{Tellegen :} $\sum_{b=1}^B u_b(t)\,i_b(t) = 0$ et $\sum_{b=1}^B \bar{U}_b\,\bar{I}_b^* = 0$.
+  \item \textbf{Substitution} (Table~\ref{tab:substitution}) : une branche peut être remplacée par une source idéale de tension ou de courant égale à sa grandeur à cet instant sans modifier la solution du réseau.
+  \item \textbf{Superposition} (Table~\ref{tab:superposition}) : réponse = somme des réponses dues à chaque source indépendante agissant seule (source de tension éteinte $\to$ court-circuit, source de courant éteinte $\to$ circuit ouvert ; conserver les sources commandées).
+  \item \textbf{Thévenin} (Table~\ref{tab:thevenin}) : $(\bar{V}_{Th}, Z_{Th})$ en série, avec $\bar{V}_{Th} = \bar{U}_{AB\text{ (vide)}}$ et $Z_{Th} = \frac{\bar{U}_{AB\text{ (vide)}}}{\bar{I}_{AB\text{ (cc)}}}$ (ou par passivation / source test).
+  \item \textbf{Norton} : $(\bar{I}_{No}, G_{No})$ en parallèle, avec $\bar{I}_{No} = \bar{I}_{AB\text{ (cc)}}$ et $\bar{V}_{Th} = Z_{Th}\,\bar{I}_{No}$.
+  \item \textbf{Transfert maximal de puissance active} (Section~\ref{sec:adaptation}, Figure~\ref{fig:adaptation}) sur une charge $Z_L = R_L + jX_L$ :
+    \[ Z_L = Z_{Th}^* \iff R_L = R_{Th}\ \text{et}\ X_L = -X_{Th} \implies P_{\max} = \frac{V_{Th}^2}{4\,R_{Th}} \]
+    (Si seul $|Z_L|$ peut varier : $|Z_L| = |Z_{Th}|$.)
+\end{itemize}
+\end{formulaire}
