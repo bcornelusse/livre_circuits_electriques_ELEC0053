@@ -317,8 +317,7 @@ pour autant que $i_{s1}(t)=u_{s2}(t) \,\, \forall t$,
 \section{Organisation du cours}
 
 Dans la suite du cours nous introduirons d'abord les lois fondamentales (Ohm, Kirchhoff) et les composants de base des circuits (résistance, condensateur, bobine, sources d'énergie). Nous commencerons par un fonctionnement en courant continu, puis analyserons les conséquences de changements brutaux de fonctionnement du système, les régimes transitoires, et enfin nous verrons comment fonctionnent les circuits à courant alternatif, essentiellement utilisés pour le transport et la distribution de l'électricité. 
-Les chapitres suivants se focaliseront sur les filtres et les différentes utilisations de l'amplificateur opérationnel.
-Ensuite nous énoncerons les théorèmes fondamentaux, dans le but de pouvoir simplifier des circuits complexes (Thévenin et Norton). La dernière partie du cours étudiera les méthodes générales d'analyse qui permettent de systématiser l'étude des circuits, d'en obtenir des équivalents à plusieurs accès, et sont à la base des méthodes d'analyse numérique modernes.
+Les chapitres suivants énonceront les théorèmes fondamentaux, dans le but de pouvoir simplifier des circuits complexes (Thévenin et Norton), puis se focaliseront sur les fonctions de transfert, les filtres et les différentes utilisations de l'amplificateur opérationnel. La dernière partie du cours étudiera les méthodes matricielles générales qui permettent de systématiser l'analyse des circuits, d'en obtenir des équivalents à plusieurs accès et d'ouvrir la porte aux méthodes numériques modernes, avant de conclure par l'étude dédiée des quadripôles.
 
 Deux approches transversales seront utilisées pour illustrer et enrichir les concepts étudiés tout au long de ce texte.
 
@@ -361,7 +360,7 @@ La modulation peut se voir comme la manière de "coder" un signal sonore. La mod
    	\label{fig:mod3}
 \end{figure}
 
-Les fréquences audibles sont comprises entre 16~Hz et 16~kHz (signal modulant BF). Typiquement, les fréquences AM s'étendent de 500 kHz à 1600 kHz (signal porteur basse fréquence). Cependant, l'antenne radio capte tout ce qu'elle peut capter dans l'environnement, y compris du bruit. Pour capter uniquement la bande de fréquences désirée et se débarrasser du reste, il faut un filtre \textit{passe-bande} (cf. Chapitre~\ref{cha:filtres}).
+Les fréquences audibles sont comprises entre 16~Hz et 16~kHz (signal modulant BF). Typiquement, les fréquences AM s'étendent de 500 kHz à 1600 kHz (signal porteur haute fréquence). Cependant, l'antenne radio capte tout ce qu'elle peut capter dans l'environnement, y compris du bruit. Pour capter uniquement la bande de fréquences désirée et se débarrasser du reste, il faut un filtre \textit{passe-bande} (cf. Chapitre~\ref{cha:filtres}).
 
 Un autre élément crucial du circuit est le détecteur à cristal (d'où le nom radio "cristal")\footnote{\'Egalement connu sous les noms de poste à galène, ou poste à diode.}. Il s'agit d'une diode (Section~\ref{sec:diode}) qui va contribuer à la démodulation du signal radio pour en extraire le signal audio. Ce type de récepteur a été introduit au début du vingtième siècle et est le moyen le plus simple de construire une radio.
 

@@ -354,7 +354,7 @@ avec
 La loi d'Ohm globale s'en déduit aisément : pour un conducteur de longueur $\ell$, de section (constante) $S$ et de conductivité $\sigma$, parcouru par un courant continu $I$, on trouve (voir Figure~\ref{fig:ohm-globale}) :
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=6cm]{figs/ch2_figs/resis.jpg}
+	\includegraphics[width=\linewidth]{figs/ch2_figs/resis.jpg}
 	\caption{Loi d'Ohm globale.} \label{fig:ohm-globale}
 \end{marginfigure}
 $$U=V_A-V_B=\int_A^B \overrightarrow{E}.\overrightarrow{d\ell}= RI 
@@ -760,15 +760,15 @@ Pour des bobines ($L$) et des condensateurs ($C$) linéaires on a (avec la conve
 \begin{center}
 \input{figs/tikz_figures/chap2fig/puissLCch2.tikz}
 \end{center}
-\begin{minipage}[c]{6cm}
+\begin{minipage}[c]{0.48\linewidth}
 \begin{align*}
 p_C(t) & =Cu(t)\frac{du(t)}{dt} \gtreqless 0\\[3mm]
 w_C(t) & =\int_{-\infty}^t
 Cu(t)\frac{du(t)}{dt} \\[3mm]
 & = \frac{1}{2}C\,u^2(t) \geq 0
 \end{align*}
-\end{minipage}
-\begin{minipage}[c]{6cm}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}
 \begin{align*}
 p_L(t)&=Li(t)\frac{di(t)}{dt} \gtreqless 0\\[3mm]
 w_L(t) & =\int_{-\infty}^t
