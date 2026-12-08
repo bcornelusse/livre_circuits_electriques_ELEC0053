@@ -10,15 +10,16 @@ La théorie des graphes est une discipline de l'algèbre linéaire qui reçoit d
 s'agit de grands systèmes -- et les circuits électriques constituent souvent de très grands systèmes ; pour ne citer qu'un exemple, les réseaux de transport d'énergie électrique à haute tension comportent couramment des centaines, voire des milliers de nœuds et bien davantage de branches et de mailles. Une systématique rigoureuse est alors indispensable pour identifier et traiter les variables électriques appropriées. Ceci explique \textit{a posteriori} le fait que la théorie des graphes fut originairement ébauchée par le fondateur même de la théorie des circuits\footnote{G. KIRCHHOFF, "Über die Auflösung der Gleichungen, auf welche man bei der Untersuchung der linearen Verteilung galvanischer Ströme geführt wird". Poggendorf Ann. Physik, 72, 1847.} pour les besoins de ceux-ci.
 
 \subsection{Définitions générales}
+
+\subsubsection*{Éléments de base : nœuds, branches et orientation}
+Pour modéliser la topologie d'un circuit, on commence par représenter ses composants et leurs connexions à l'aide de deux briques élémentaires.
+
 \paragraph{Branche.}\footnote{«~Branch~» ou «~edge~» en anglais.} C'est un segment de ligne dont les deux extrémités sont distinctes.
 
-\paragraph{Nœud ou sommet.}\footnote{"Node" ou "vertex" en anglais.} C'est l'extrémité d'une branche.
-En fait, on admettra également qu'un nœud peut être un point isolé.
+\paragraph{Nœud ou sommet.}\footnote{«~Node~» ou «~vertex~» en anglais.} C'est l'extrémité d'une branche (on admet également qu'un nœud peut être un point isolé). Une branche $b$ est dite \textbf{incidente} à un nœud $n$ si $n$ est une extrémité de $b$. Le \textbf{degré} d'un nœud est le nombre de branches qui lui sont incidentes.
 
-\paragraph{Graphe.} Un graphe $G$ (Figure~\ref{fig:G}) est un ensemble de nœuds dont
-certains sont reliés par des branches. On désigne par $n$ le nombre
-de nœuds et par $b$ le nombre de branches.
-\begin{marginfigure}[-1cm]
+\paragraph{Graphe.} Un graphe $G$ (Figure~\ref{fig:G}) est un ensemble de nœuds dont certains sont reliés par des branches. On désigne par $n$ le nombre de nœuds et par $b$ le nombre de branches.
+\begin{marginfigure}
 	\centering
 	\begin{tikzpicture}
 	\node[circle, draw, fill=black, scale = 0.4] (A) at (0,0) {};
@@ -33,11 +34,8 @@ de nœuds et par $b$ le nombre de branches.
 	\label{fig:G}
 \end{marginfigure}
 
-
-\paragraph{Branche orientée.} C'est une branche possédant une orientation fixée par
-l'ordre des nœuds. Cette orientation est indiquée par une flèche pointant vers le second nœud de la paire orientée. Par exemple, la Figure~\ref{fig:G1}  désigne la branche orientée $ab$.
-Il est quelquefois utile de considérer seul le segment de ligne (branche sans ses extrémités), on parle alors d'\textbf{arc} si la branche à laquelle appartient le segment de ligne est orientée et d'\textbf{arête} si cette branche n'est pas orientée.
-\begin{marginfigure}[-1.5cm]
+\paragraph{Branche orientée et graphe orienté.} Une branche est orientée lorsqu'on lui fixe un sens de parcours, indiqué par une flèche pointant du premier nœud vers le second (Figure~\ref{fig:G1}). Il est quelquefois utile de considérer le segment de ligne seul (sans ses extrémités) : on parle alors d'\textbf{arc} si la branche est orientée et d'\textbf{arête} sinon. Un graphe est \textbf{orienté} lorsque toutes ses branches le sont (Figure~\ref{fig:DG}). En théorie des circuits, nous utilisons systématiquement des graphes orientés afin de fixer le sens de référence des courants et des tensions.
+\begin{marginfigure}
 	\centering
 	\begin{tikzpicture}
 	\node[circle, draw, fill=black, scale = 0.4] (A) at (0,0) {};
@@ -53,35 +51,25 @@ Il est quelquefois utile de considérer seul le segment de ligne (branche sans s
 	\caption{Branche orientée entre les nœuds $a$ et $b$, arc et arête.}
 	\label{fig:G1}
 \end{marginfigure}
-
-\paragraph{Graphe orienté.} Un graphe est orienté lorsque toutes ses branches le sont. 
-Dans la théorie des circuits, seuls les graphes orientés nous intéressent, même si certaines définitions de ce chapitre
-s'appliquent indistinctement aux graphes orientés ou non.
-\begin{marginfigure}[-1cm]
+\begin{marginfigure}
 \centering
 \includegraphics[width=0.9\linewidth]{figs/graphes/DG}
 \caption{Graphe orienté.}
 \label{fig:DG}
 \end{marginfigure}
 
+\subsubsection*{Chemins, connexité et isomorphisme}
+Ces notions permettent de vérifier si un circuit forme un ensemble cohérent d'un seul tenant, indépendamment de la manière dont il est dessiné sur le papier.
 
-\paragraph{Sous-graphe.} Un sous-graphe d'un graphe est un sous-ensemble des branches
-du graphe ; c'est lui-même un graphe. Il est dit "propre" s'il ne contient pas toutes les
-branches du graphe dont il est issu.
-\begin{marginfigure}[1cm]
+\paragraph{Sous-graphe.} Un sous-graphe d'un graphe est un sous-ensemble de ses branches (avec leurs nœuds incidents, Figure~\ref{fig:sous_graphe}) ; c'est lui-même un graphe. Il est dit «~propre~» s'il ne contient pas toutes les branches du graphe initial.
+\begin{marginfigure}
 	\centering
 	\includegraphics[width=0.9\linewidth]{figs/graphes/subgraph}
-	\caption{Sous-graphe (arêtes en trait épais et nœuds incidents.)}
+	\caption{Sous-graphe (arêtes en trait épais et nœuds incidents).}
 	\label{fig:sous_graphe}
 \end{marginfigure}
 
-
-\paragraph{Incidence.} On dit qu'une branche $b$ est incidente à un nœud $n$ si $n$ est une
-extrémité de $b$.
-
-\paragraph{Isomorphisme.} On dit que les graphes $G$ et $G'$ sont isomorphes s'il existe
-une correspondance biunivoque entre d'une part les nœuds, d'autre part les branches
-de $G$ et de $G'$ qui préserve les relations d'incidence.
+\paragraph{Isomorphisme.} Deux graphes $G$ et $G'$ sont isomorphes s'il existe une correspondance biunivoque entre leurs nœuds et entre leurs branches qui préserve les relations d'incidence (Figure~\ref{fig:isomo}). En pratique, cela signifie que dessiner un même circuit de deux façons différentes ne modifie pas ses équations.
 \begin{marginfigure}
 	\centering
 	\includegraphics[width=0.9\linewidth]{figs/graphes/planar}
@@ -89,28 +77,20 @@ de $G$ et de $G'$ qui préserve les relations d'incidence.
 	\label{fig:isomo}
 \end{marginfigure}
 
-\paragraph{Parcours ou chemin.}\footnote{Path en anglais.} C'est un sous-graphe d'un graphe composé
-d'une suite ordonnée de branches dont chacune a un nœud commun avec la branche précédente et l'autre nœud commun avec la branche suivante et où chaque nœud n'apparaît qu'une fois au plus.
-\begin{marginfigure}[1cm]
+\paragraph{Parcours ou chemin.}\footnote{«~Path~» en anglais.} C'est un sous-graphe composé d'une suite ordonnée de branches consécutives (partageant un nœud avec la précédente et l'autre avec la suivante) sans passer deux fois par le même nœud (Figure~\ref{fig:chemin}). Les deux nœuds situés aux extrémités du parcours sont appelés \emph{nœud initial} et \emph{nœud final}. Dans le graphe de la Figure~\ref{fig:chemin}, on dénombre $1$ nœud de degré $1$, $4$ nœuds de degré $2$ et $3$ nœuds de degré $3$.
+\begin{marginfigure}
 	\centering
 	\includegraphics[width=0.9\linewidth]{figs/graphes/chemin}
 	\caption{Chemin (trait épais).}
 	\label{fig:chemin}
 \end{marginfigure}
 
-\paragraph{Nœuds initial et final.} Le nœud de la première branche d'un parcours qui n'appartient pas à la seconde branche est le nœud initial ; le nœud de la dernière branche du parcours qui n'appartient pas à l'avant-dernière branche est le nœud final. Les nœuds initial et final forment les extrémités d'un chemin.
+\paragraph{Graphe connexe et rang.} Un graphe est dit \textbf{connexe} s'il existe un chemin entre toute paire de nœuds (intuitivement, il est «~d'un seul tenant~»). Sinon, il est composé de $p$ parties connexes distinctes ($p$-connexe ; le graphe de la Figure~\ref{fig:G} est par exemple $3$-connexe). On appelle \textbf{rang} d'un graphe la quantité $n - p$.
 
-\paragraph{Degré d'un nœud.} C'est le nombre de branches incidentes à ce nœud. Dans le graphe de la Figure~\ref{fig:chemin}, il y a $1$ nœud de degré $1$, $4$ nœuds de degré $2$ et $3$ nœuds de degré $3$.
+\subsubsection*{Mailles, coupes et arbres : vers les lois de Kirchhoff}
+Les définitions suivantes sont centrales pour l'analyse des circuits (Section~\ref{sec:LK} et Chapitre~\ref{sec:methodes-generales}) : elles permettent d'identifier le nombre exact d'équations indépendantes d'un circuit.
 
-\paragraph{Graphe connexe.} Un graphe est dit connexe (ou simplement connexe) s'il existe toujours un parcours entre deux quelconques de ses nœuds. Intuitivement, un graphe est connexe s'il est d'une pièce. Sinon, il est appelé non-connexe ou multiplement connexe.
-Dans ce dernier cas, il est constitué d'un certain nombre $p$ de parties connexes ; on dit alors que le graphe est $p$-connexe.
-Le graphe de la Figure~\ref{fig:G} est $3$-connexe. 
-
-\paragraph{Rang d'un graphe.} C'est par définition la différence $n-p$ , où $n$ est le nombre
-total de nœuds du graphe.
-
-\paragraph{Maille.}\footnote{Loop en anglais.} Une maille d'un graphe est un sous-graphe connexe dont tous
-les nœuds sont de degré $2$.
+\paragraph{Maille.}\footnote{«~Loop~» en anglais.} Une maille est un sous-graphe connexe dont tous les nœuds sont de degré $2$ : autrement dit, c'est un parcours fermé (Figure~\ref{fig:mailles}).
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.8\linewidth]{figs/graphes/mailles}
@@ -118,36 +98,28 @@ les nœuds sont de degré $2$.
 \label{fig:mailles}
 \end{figure}
 
-\paragraph{Coupe.}\footnote{Cut-set en anglais.} Une coupe d'un graphe est un ensemble de branches dont la suppression augmente d'une unité le nombre de connexité et tel que la suppression de toutes ces branches moins une n'altère pas le degré de connexité du graphe. Autrement dit, une coupe est un ensemble minimal de branches dont la suppression augmente d'une
-unité la connexité du graphe.
+\paragraph{Coupe.}\footnote{«~Cut-set~» en anglais.} Une coupe est un ensemble minimal de branches dont la suppression augmente d'une unité le nombre de parties connexes du graphe (Figure~\ref{fig:int_S} plus loin). En particulier, une \emph{coupe nodale} est l'ensemble des branches incidentes à un même nœud. Une coupe sépare donc les nœuds d'un graphe connexe en deux sous-ensembles.
 
-En particulier, on appelle \textit{coupe nodale} l'ensemble de branches incidentes à un nœud. 
-
-Ainsi, une coupe divise les nœuds d'un graphe connexe en deux groupes. Chaque branche de la coupe a une des extrémités confondue avec un nœud appartenant à l'un des groupes, l'autre de ses extrémités étant un nœud de l'autre.
-
-\paragraph{Arbre (de recouvrement).}\footnote{Spanning tree en anglais.} Sous-graphe connexe qui contient tous les nœuds du graphe initial et qui ne comporte aucune maille.
-Nombre de branches de l'arbre pour un réseau connexe : $n-1$
-
-\paragraph{Maillon.} Les branches restantes non incluses dans l'arbre de recouvrement.
-Nombre de maillons : $b-(n-1)$
-
-\paragraph{Maille fondamentale.} Pour un arbre donné, c'est une maille formée à partir d'un seul maillon et de branches de l'arbre.
+\paragraph{Arbre, maillons et mailles fondamentales.} Pour un graphe connexe, un \textbf{arbre de recouvrement}\footnote{«~Spanning tree~» en anglais.} est un sous-graphe connexe qui relie tous les $n$ nœuds sans former aucune maille ; il comporte toujours $n-1$ branches. Les $b-(n-1)$ branches restantes qui n'appartiennent pas à l'arbre sont appelées \textbf{maillons}. En ajoutant un seul maillon à l'arbre, on ferme exactement une boucle appelée \textbf{maille fondamentale} (Figure~\ref{fig:mailles_fondamentales}).
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.8\linewidth]{figs/graphes/mailles_fondamentales}
-\caption{Gauche : Un graphe et un arbre de recouvrement (en trait épais). Droite : Maillons (trait interrompu) et mailles fondamentales correspondantes.}
+\caption{Gauche : un graphe et un arbre de recouvrement (en trait épais). Droite : maillons (trait interrompu) et mailles fondamentales correspondantes.}
 \label{fig:mailles_fondamentales}
 \end{figure}
 
 
-\subsection{Circuit et graphe}
+\subsection{Du circuit au graphe}
 
-Toutes ces définitions sont utiles car on associe à un circuit électrique un graphe orienté (Figure~\ref{fig:circuit_et_graphe}), dont l'orientation des branches est donnée par le sens du courant. Un graphe "mathématique" est en quelque sorte la représentation la plus simple possible de la topologie d'un circuit. On se limite aux seuls graphes connexes, et on définit : 
+Pour passer d'un schéma électrique à son graphe orienté (Figure~\ref{fig:circuit_et_graphe}), on procède en deux étapes :
+\begin{enumerate}
+	\item chaque élément (ou dipôle) est remplacé par une \textbf{branche orientée} selon le sens de référence choisi pour son courant ;
+	\item les fils parfaits reliant les composants fusionnent en \textbf{nœuds}.
+\end{enumerate}
+En nous limitant aux graphes connexes ($p=1$), un circuit à $n$ nœuds et $b$ branches possède ainsi :
 \begin{itemize}
-	\item $n$ : le nombre de nœuds du graphe ou du circuit
-	\item $b$ : le nombre de branches
-	\item le nombre de branches d'un arbre : $N=n-1$
-	\item le nombre de mailles fondamentales : $M=b-(n-1)$
+	\item $N = n - 1$ branches d'arbre (qui correspondent au nombre d'équations indépendantes de nœuds / coupes) ;
+	\item $M = b - (n - 1)$ maillons (qui correspondent au nombre de mailles fondamentales indépendantes).
 \end{itemize}
 \begin{figure}[htb]
 \centering
@@ -157,12 +129,13 @@ Toutes ces définitions sont utiles car on associe à un circuit électrique un 
 \end{figure}
 
 
-\section{Définitions}
-\paragraph{\'Etat.} L'\textit{état électrique}, ou plus simplement \textit{état}, d'un réseau donné par sa topologie et ses éléments est l'ensemble des valeurs que pren\-nent les courants et les tensions de branches, $({\bf i}_B(t)$ et ${\bf u}_B(t))$, à un instant donné. L'état électrique dépend évidemment des signaux délivrés par les sources indépendantes d'énergie (excitations).
-
-\paragraph{Solution.} Dans un sens large, une \textit{solution} est l'ensemble des valeurs des courants et tensions de branches ; dans un sens plus restreint, elle est constituée des valeurs que prennent les variables linéairement indépendantes, à partir desquelles l'état électrique complet peut être déterminé.
-
-\paragraph{Réponse.} Une \textit{réponse} d'un réseau à un ensemble d'excitations est constituée d'une partie de la solution du réseau relative à ces excitations.
+\section{État, solution et réponse d'un circuit}
+Analyser un circuit consiste à déterminer les courants et tensions inconnus à partir de sa topologie, de la loi de ses composants et des signaux imposés par les sources indépendantes (appelés \emph{excitations}). On distingue trois notions précises :
+\begin{itemize}
+	\item \textbf{État :} l'état électrique d'un réseau à un instant donné est l'ensemble des valeurs prises par tous les courants et toutes les tensions de branches, $\big(\mathbf{i}_B(t), \mathbf{u}_B(t)\big)$.
+	\item \textbf{Solution :} au sens large, la solution regroupe l'ensemble de ces grandeurs ; au sens restreint, elle désigne uniquement les valeurs des variables linéairement indépendantes à partir desquelles l'état électrique complet peut être reconstruit.
+	\item \textbf{Réponse :} une réponse à un ensemble d'excitations est la partie de la solution qui intéresse spécifiquement l'analyse (par exemple la tension aux bornes d'une charge particulière).
+\end{itemize}
 
 \section{Lois de Kirchhoff}
 \label{sec:LK}
@@ -201,40 +174,62 @@ La Table~\ref{tab:PLK} énonce la première loi, illustrée à la Figure~\ref{fi
 \end{marginfigure}
 
 \paragraph{Démonstration.}
-Pour démontrer cette première loi, appliquons à l'équation de Maxwell
-$$\vec{\nabla} \times \overrightarrow{H}  = 
-\overrightarrow{J} + \frac{\partial \overrightarrow{D}}{\partial t}$$
-l'identité
-$$\vec{\nabla}.\left(\vec{\nabla} \times \overrightarrow{X}\right) = 0.$$
-Ainsi
-\begin{align*}\vec{\nabla}.\left(\overrightarrow{J} + \frac{\partial \overrightarrow{D}}{\partial t}\right) &= 0 \\
-& = \vec{\nabla}.\overrightarrow{J} + \frac{\partial }{\partial t}\vec{\nabla}.\overrightarrow{D}\\
-&= \vec{\nabla}.\overrightarrow{J} + \frac{\partial \rho}{\partial t}
-\end{align*}
-En intégrant sur une surface fermée $S$ (Figure~\ref{fig:int_S}) :
+Partons de l'équation de Maxwell-Ampère :
+\[ \vec{\nabla} \times \overrightarrow{H} = \overrightarrow{J} + \frac{\partial \overrightarrow{D}}{\partial t}. \]
+En prenant la divergence des deux membres et en utilisant l'identité vectorielle $\vec{\nabla}\cdot\big(\vec{\nabla}\times\overrightarrow{X}\big) = 0$ ainsi que l'équation de Maxwell-Gauss ($\vec{\nabla}\cdot\overrightarrow{D} = \rho$), on obtient l'\emph{équation locale de continuité} (conservation de la charge) :
 \begin{align*}
-\int_S \overrightarrow{J}.\overrightarrow{dS} 
-&= \int_V \vec{\nabla}.\overrightarrow{J} dV \\
-&= -\int_V \frac{\partial \rho}{\partial t} dV \\ 
-&= \sum_{b\in \cal{N}}i_b(t) 
+0 &= \vec{\nabla}\cdot\left(\overrightarrow{J} + \frac{\partial \overrightarrow{D}}{\partial t}\right) \\
+  &= \vec{\nabla}\cdot\overrightarrow{J} + \frac{\partial}{\partial t}\big(\vec{\nabla}\cdot\overrightarrow{D}\big) \\
+  &= \vec{\nabla}\cdot\overrightarrow{J} + \frac{\partial \rho}{\partial t}.
 \end{align*}
+Considérons maintenant une surface fermée $S$ (de volume intérieur $V$) englobant un nœud ou une portion du circuit, et coupant les conducteurs de ses branches (Figure~\ref{fig:int_S}). Comme les conducteurs sont les seuls endroits où la densité de courant $\overrightarrow{J}$ est non nulle, le flux total sortant de $S$ est égal à la somme algébrique des courants des branches traversant $S$ :
+\[ \oint_S \overrightarrow{J}\cdot\overrightarrow{dS} = \sum_{b\in \mathcal{N}} i_b(t) \]
+(en comptant positivement les courants sortant de $S$ et négativement ceux qui y entrent). D'autre part, par le théorème de la divergence (Ostrogradski) et l'équation de continuité ci-dessus, ce même flux vaut :
+\[ \oint_S \overrightarrow{J}\cdot\overrightarrow{dS} = \int_V \vec{\nabla}\cdot\overrightarrow{J}\,dV = -\int_V \frac{\partial \rho}{\partial t}\,dV = -\frac{dq_{\text{int}}}{dt}, \]
+où $q_{\text{int}}(t)$ est la charge électrique totale nette contenue à l'intérieur de $S$.
 \begin{marginfigure}
 	\centering
 	\input{figs/tikz_figures/chap1fig/plkjust.tikz}
 	\caption{Intégrale sur une surface fermée $S$.} \label{fig:int_S}
 \end{marginfigure}
-Car si l'on est dans le cas d'un circuit à courant continu alors $\frac{d\rho}{dt}=0$, et sinon avec l'hypothèse du 
-circuit localisé,  $\frac{\partial \overrightarrow{D}}{\partial t}\simeq 0$ en dehors des éléments.
 
+Or, en régime continu ($\frac{\partial\rho}{\partial t} = 0$) comme en régime quasi-stationnaire sous l'hypothèse des circuits localisés ($\frac{\partial \overrightarrow{D}}{\partial t} \simeq 0$ à l'extérieur des éléments et aucune accumulation de charge nette aux nœuds ni dans les conducteurs), la charge nette $q_{\text{int}}$ reste constante (nulle) : $\frac{dq_{\text{int}}}{dt} = 0$. Notez que cela reste vrai même si $S$ englobe entièrement un condensateur ou une batterie, car un tel dipôle reste globalement neutre ($+q + (-q) = 0$). On en déduit immédiatement :
+\[ \sum_{b\in \mathcal{N}} i_b(t) = 0. \]
 
-La PLK est donc également applicable aux circuits localisés pour toute surface fermée $S$, incluant plus d'un nœud : 
- la somme algébrique des courants de toutes les branches d'une coupe est nulle à
- tout instant.
+La PLK est donc également applicable aux circuits localisés pour toute surface fermée $S$ incluant plus d'un nœud : la somme algébrique des courants de toutes les branches d'une coupe est nulle à tout instant. \hfill $\blacksquare$
 
 \begin{testexample}[PLK dans une coupe.]
 Pour le circuit suivant
 \begin{center}
-	\includegraphics[width=0.6\linewidth]{figs/ch2_figs/plk2ch2}
+	\begin{circuitikz}[scale=1, transform shape]
+		\coordinate (a) at (0,1.5);
+		\coordinate (b) at (2.8,1.5);
+		\coordinate (c) at (5.6,1.5);
+		\coordinate (d) at (2.8,0);
+
+		% Branche 1 (haut)
+		\draw (a) -- (0,2.7) to[generic, i=$i_1$, *-*] (5.6,2.7) -- (c);
+		% Branche 2 (milieu gauche)
+		\draw (a) to[generic, i=$i_2$, *-*] (b);
+		% Branche 5 (milieu droite, courant vers b)
+		\draw (c) to[generic, i_=$i_5$, *-*] (b);
+		% Branche 3 (verticale milieu, courant vers b)
+		\draw (d) to[generic, i_=$i_3$, *-*] (b);
+		% Branche 4 (bas gauche)
+		\draw (a) -- (0,0) to[generic, i=$i_4$] (d);
+		% Branche 6 (bas droite)
+		\draw (d) to[generic, i=$i_6$] (5.6,0) -- (c);
+
+		% Étiquettes des nœuds
+		\node[left, font=\small\bfseries] at (a) {$a$};
+		\node[above, yshift=2pt, font=\small\bfseries] at (b) {$b$};
+		\node[right, font=\small\bfseries] at (c) {$c$};
+		\node[below, font=\small\bfseries] at (d) {$d$};
+
+		% Coupe en trait interrompu englobant b et c
+		\draw[elecRed, dashed, thick, rounded corners=18pt]
+			(1.9,3.2) -- (6.3,3.2) -- (6.3,-0.5) -- (3.8,-0.5) -- (2.1,0.75) -- cycle;
+	\end{circuitikz}
 \end{center}
 on a
 \[ \begin{array}{lrclr}
@@ -269,57 +264,42 @@ La Table~\ref{tab:SLK} énonce la seconde loi, illustrée à la Figure~\ref{fig:
 	\caption{Seconde loi de Kirchhoff.\label{fig:SLK}}
 \end{marginfigure}
 
-\begin{testexample}[SLK.]
-Par exemple, dans la figure ci-dessous 
-\begin{center}
-	\includegraphics[width=0.7\linewidth]{figs/ch2_figs/SLK}
-\end{center}
-on a 
-\[ \begin{array}{lrcl}
-\text{maille I :~}&-u_4+u_2-u_3& =& 0 \\
-\text{maille II :}&u_3-u_5-u_6 & = & 0 \\
-\text{maille III :}&-u_2+u_1+u_5& = & 0  
-\end{array}\]
-\end{testexample}
 
 \paragraph{Démonstration.}
-La SLK est basée sur l'hypothèse 2 ci-dessus, l'identité entre d.d.p. et tension dans le cadre des circuits localisés. Ce qui suit permet de clarifier son interprétation. 
-En toute généralité, le champ électrique s'exprime par 
-$$\vec{\nabla} \times \overrightarrow{E}  = 
-- \frac{\partial \overrightarrow{B}}{\partial t}$$
-Donc, en définissant $\overrightarrow{B} = \vec{\nabla} \times \overrightarrow{A}$ ($\overrightarrow{A}$ est appelé "potentiel vecteur"), 
-$$\overrightarrow{E} =-\vec{\nabla} V -\frac{\partial \overrightarrow{A}}{\partial t}$$
+La SLK repose sur l'hypothèse 2 ci-dessus, à savoir l'identité entre différence de potentiel (d.d.p.) et tension dans le cadre des circuits localisés. Précisons ce lien à partir des équations de Maxwell.
+
+Partons de l'équation de Maxwell-Faraday :
+\[ \vec{\nabla} \times \overrightarrow{E} = - \frac{\partial \overrightarrow{B}}{\partial t}. \]
+Comme $\vec{\nabla}\cdot\overrightarrow{B} = 0$, l'induction magnétique peut s'exprimer comme le rotationnel d'un \emph{potentiel vecteur} $\overrightarrow{A}$, soit $\overrightarrow{B} = \vec{\nabla} \times \overrightarrow{A}$, ce qui permet de réécrire l'équation précédente sous la forme $\vec{\nabla}\times\big(\overrightarrow{E} + \frac{\partial\overrightarrow{A}}{\partial t}\big) = 0$. Tout champ de rotationnel nul dérivant d'un potentiel scalaire $V$, il vient :
+\[ \overrightarrow{E} = -\vec{\nabla} V - \frac{\partial \overrightarrow{A}}{\partial t}. \]
 \begin{marginfigure}
 \begin{center}
 	\includegraphics[width=0.7\linewidth]{figs/ch2_figs/tensionch2}
 \end{center}
 \caption{Tension et d.d.p.} \label{fig:int_ligne}
 \end{marginfigure}
-L'intégrale de ligne de ce champ fournit par définition la tension. Ainsi, par exemple,
-dans le cas de la Figure~\ref{fig:int_ligne} , la tension $u_{12}$ entre les nœuds $1$ et $2$ s'exprime par :
- \[u_{12}= \int_1^2\overrightarrow{E}.\overrightarrow{d\ell} = v_1-v_2 - 
-\frac{\partial}{\partial t}\int_1^2
-\overrightarrow{A}.\overrightarrow{d\ell}\]
-Dans le cas général, tension et différence de potentiel ne coïncident pas.
-Une des conséquences pratiques de la prise en considération du terme $\frac{\partial \overrightarrow{A}}{\partial t}$ réside dans le fait que la mesure à l'aide d'un voltmètre de la tension entre deux nœuds n'est pas univoquement évaluée, mais dépend de la longueur et de la forme des fils
-électriques reliant ces nœuds au voltmètre.
+Par définition, la tension $u_{12}$ entre les nœuds $1$ et $2$ le long d'un chemin (Figure~\ref{fig:int_ligne}) est l'intégrale de ligne du champ électrique :
+\[ u_{12} = \int_1^2 \overrightarrow{E}\cdot\overrightarrow{d\ell} = V_1 - V_2 - \frac{\partial}{\partial t}\int_1^2 \overrightarrow{A}\cdot\overrightarrow{d\ell}. \]
+Dans le cas général, tension et différence de potentiel ne coïncident donc pas : lorsque $\frac{\partial\overrightarrow{B}}{\partial t} \neq 0$, l'intégrale $\int_1^2 \overrightarrow{A}\cdot\overrightarrow{d\ell}$ dépend du chemin suivi, et la mesure au voltmètre dépend de la longueur et de la forme des fils reliant les nœuds à l'appareil.
 
-Sur un parcours fermé $123$ (Figure~\ref{fig:int_contour}), on dérive :
-\begin{eqnarray*}
-u_{12}+u_{23}+u_{31} & = & 
-\oint_{\cal C} \vec{E} . \vec{d\ell} = \int_S (\vec{\nabla} \times \vec{E}).\vec{dS}\\
- & = & 
-- \frac{\partial}{\partial t}\int_S  \overrightarrow{B}.\overrightarrow{dS}
-=  -\frac{\partial \phi}{\partial t}
-\end{eqnarray*}
-Or si on est en régime à courant continu, $\frac{d}{dt}=0$, et sinon, sous l'hypothèse des circuits localisés,  $\frac{\partial
-\overrightarrow{B}}{\partial t}\simeq 0$ en dehors des éléments.
+Considérons maintenant une maille fermée $\mathcal{C}$ (par exemple le parcours $123$ sur la Figure~\ref{fig:int_contour}) bordant une surface $S$. Par le \emph{théorème de Stokes} et l'équation de Maxwell-Faraday, la somme algébrique des tensions le long de la maille vaut :
+\begin{align*}
+\sum_{b\in\mathcal{M}} u_b(t) &= \oint_{\mathcal{C}} \overrightarrow{E}\cdot\overrightarrow{d\ell} = \int_S \big(\vec{\nabla} \times \overrightarrow{E}\big)\cdot\overrightarrow{dS} \\
+&= - \frac{d}{dt}\int_S \overrightarrow{B}\cdot\overrightarrow{dS} = -\frac{d\phi}{dt},
+\end{align*}
+où $\phi(t)$ désigne le flux magnétique total traversant la surface $S$ délimitée par la maille.
 \begin{marginfigure}
 	\begin{center}
 	\includegraphics[width=0.7\linewidth]{figs/ch2_figs/contour_ferme}
 	\end{center}
 	\caption{Contour fermé.} \label{fig:int_contour}
 \end{marginfigure}
+
+Or, en régime continu ($\frac{d}{dt}=0$) comme en régime quasi-stationnaire sous l'hypothèse des circuits localisés ($\frac{\partial\overrightarrow{B}}{\partial t} \simeq 0$ à l'extérieur des éléments, les champs magnétiques variables étant confinés à l'intérieur des bobines et transformateurs), aucun flux magnétique variable ne traverse la surface $S$ extérieure aux composants : $\frac{d\phi}{dt} = 0$. La tension entre deux nœuds devient alors indépendante du chemin suivi ($u_{12} = V_1 - V_2$), et l'on obtient la seconde loi de Kirchhoff :
+\[ \sum_{b\in\mathcal{M}} u_b(t) = 0. \]
+\begin{flushright}
+$\blacksquare$
+\end{flushright}
 
 \paragraph{Règle d'application de la SLK à une maille.}
 \begin{enumerate}
@@ -331,6 +311,52 @@ situé à l'extérieur de ses éléments localisés), en parcourant la maille da
 circulation choisi et en comptant positivement la d.d.p. aux bornes des éléments chaque
 fois que l'on rencontre d'abord la borne "$-$", négativement dans le cas contraire.
 \end{enumerate}
+
+\begin{testexample}[SLK.]
+Par exemple, dans la figure ci-dessous 
+\begin{center}
+	\begin{circuitikz}[american voltages, scale=1, transform shape]
+		\coordinate (a) at (0,1.6);
+		\coordinate (b) at (3.0,1.6);
+		\coordinate (c) at (6.0,1.6);
+		\coordinate (d) at (3.0,0);
+
+		% Branche 1 (haut) : - à gauche, + à droite
+		\draw (a) -- (0,2.9) to[generic] (6.0,2.9) -- (c);
+		\draw (2.2,3.25) to[open, v_<=$u_1$] (3.8,3.25);
+		% Branche 2 (milieu gauche) : - à gauche, + à droite
+		\draw (a) to[generic, *-*] (b);
+		\draw (0.7,1.95) to[open, v_<=$u_2$] (2.3,1.95);
+		% Branche 5 (milieu droite) : + à gauche, - à droite
+		\draw (b) to[generic, *-*] (c);
+		\draw (3.7,1.95) to[open, v^=$u_5$] (5.3,1.95);
+		% Branche 3 (verticale milieu) : + en haut, - en bas
+		\draw (b) to[generic, *-*] (d);
+		\draw (3.4,1.35) to[open, v=$u_3$] (3.4,0.25);
+		% Branche 4 (verticale gauche) : - en haut, + en bas
+		\draw (a) to[generic] (0,0) -- (d);
+		\draw (-0.4,1.35) to[open, v_<=$u_4$] (-0.4,0.25);
+		% Branche 6 (verticale droite) : + en haut, - en bas
+		\draw (c) to[generic] (6.0,0) -- (d);
+		\draw (6.4,1.35) to[open, v=$u_6$] (6.4,0.25);
+
+		% Flèches de mailles (horaires)
+		\draw[->, elecBlue, dashed, thick] (1.5,0.8) ++(130:0.48) arc (130:-170:0.48);
+		\node[font=\small\bfseries\color{elecBlue}] at (1.5,0.8) {I};
+		\draw[->, elecBlue, dashed, thick] (4.5,0.8) ++(130:0.48) arc (130:-170:0.48);
+		\node[font=\small\bfseries\color{elecBlue}] at (4.5,0.8) {II};
+		\draw[->, elecBlue, dashed, thick] (3.0,2.25) ++(150:0.38) arc (150:-150:0.38);
+		\node[font=\small\bfseries\color{elecBlue}] at (3.0,2.25) {III};
+	\end{circuitikz}
+\end{center}
+on a 
+\[ \begin{array}{lrcl}
+\text{maille I :~}&-u_4+u_2-u_3& =& 0 \\
+\text{maille II :}&u_3-u_5-u_6 & = & 0 \\
+\text{maille III :}&-u_2+u_1+u_5& = & 0  
+\end{array}\]
+\end{testexample}
+
 
 \section{Loi d'Ohm}
 \label{sec:ohm}
@@ -345,23 +371,58 @@ avec
 	\begin{tabular}{rl}
 		$n$& le nombre d'électrons par unité de volume \\
 		$e$& la charge de l'électron \\
-		$\lambda$& le libre parcours moyen des électrons \\
+		$\lambda$& le libre parcours moyen des électrons (à ne pas confondre avec la longueur d'onde du Chapitre~1) \\
 		$v$&la vitesse moyenne des électrons \\
 		$m$&la masse de l'électron. \\
 	\end{tabular}
 \end{center}
 
-La loi d'Ohm globale s'en déduit aisément : pour un conducteur de longueur $\ell$, de section (constante) $S$ et de conductivité $\sigma$, parcouru par un courant continu $I$, on trouve (voir Figure~\ref{fig:ohm-globale}) :
+La loi d'Ohm globale s'en déduit directement. Considérons un conducteur de longueur $\ell$, de section droite constante $S$ et de conductivité uniforme $\sigma$, parcouru par un courant continu $I$ de $A$ vers $B$ (voir Figure~\ref{fig:ohm-globale}).
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=\linewidth]{figs/ch2_figs/resis.jpg}
+	\begin{tikzpicture}[scale=0.85, transform shape, >=stealth]
+		% Corps du conducteur (arc courbé)
+		\draw[fill=elecBg, draw=elecNavy, thick]
+			(-2.2,-0.35) .. controls (-0.8,0.45) and (0.8,0.45) .. (2.2,-0.35)
+			-- (2.2,-1.05) .. controls (0.8,-0.25) and (-0.8,-0.25) .. (-2.2,-1.05) -- cycle;
+		% Extrémités A et B (ellipses de section)
+		\draw[fill=elecBlue!25, draw=elecNavy, thick] (-2.2,-0.7) ellipse (0.14cm and 0.35cm);
+		\draw[fill=elecBlue!25, draw=elecNavy, thick] (2.2,-0.7) ellipse (0.14cm and 0.35cm);
+		\node[left, font=\small\bfseries, elecNavy] at (-2.38,-0.7) {$A$};
+		\node[right, font=\small\bfseries, elecNavy] at (2.38,-0.7) {$B$};
+		% Axe central et vecteur J
+		\draw[dash dot, gray] (-2.2,-0.7) .. controls (-0.8,0.1) and (0.8,0.1) .. (2.2,-0.7);
+		\draw[->, elecRed, very thick] (-1.65,-0.42) -- (-1.0,-0.17) node[above left, yshift=3pt, font=\small]{$\vec{J}$};
+		% Tranche d\ell et section S (centrées sur y = -0.10 à x = 0)
+		\draw[dashed, elecNavy] (-0.55,-0.49) -- (-0.55,0.21);
+		\draw[dashed, elecNavy] (0.55,-0.49) -- (0.55,0.21);
+		\draw[elecBlue, ultra thick] (0,-0.45) -- (0,0.25);
+		\node[above, font=\small, elecNavy] at (0,0.27) {$S$};
+		\draw[->, elecNavy, thick] (0,-0.10) -- (0.9,-0.10) node[below, font=\small]{$\vec{n}$};
+		% Cote d\ell
+		\draw[thin, gray] (-0.55,0.21) -- (-0.55,0.75);
+		\draw[thin, gray] (0.55,0.21) -- (0.55,0.75);
+		\draw[<->, elecNavy] (-0.55,0.62) -- (0.55,0.62) node[midway, above, font=\small]{$d\ell$};
+	\end{tikzpicture}
 	\caption{Loi d'Ohm globale.} \label{fig:ohm-globale}
 \end{marginfigure}
-$$U=V_A-V_B=\int_A^B \overrightarrow{E}.\overrightarrow{d\ell}= RI 
-$$
-où 
-$$R = \displaystyle \frac{\ell}{\sigma S}$$ est la résistance de l'élément.\footnote{Par extension, la loi d'Ohm est utilisée en régime quasi-stationnaire, où cependant l'effet pelliculaire peut introduire des modifications non négligeables. Notons également qu'appliquée au cas d'un semi-conducteur ou d'un plasma plongé dans une induction
-	magnétique, la loi d'Ohm doit être corrigée pour tenir compte de l'effet Hall.}
+
+En régime stationnaire, le champ électrique dérive d'un potentiel ($\overrightarrow{E} = -\overrightarrow{\nabla} V$), de sorte que la différence de potentiel entre les bornes $A$ et $B$ s'écrit :
+$$U = V_A - V_B = \int_A^B \overrightarrow{E} \cdot \overrightarrow{d\ell}.$$
+Pour évaluer cette intégrale linéique, on relie d'abord $\overrightarrow{E}$ au courant total $I$ :
+\begin{enumerate}
+	\item \emph{Répartition uniforme du courant sur la section $S$.} En régime continu dans un conducteur homogène de section constante, les lignes de courant sont parallèles à l'axe du conducteur (vecteur unitaire tangent $\overrightarrow{n}$) et la densité de courant $\overrightarrow{J} = J\,\overrightarrow{n}$ est uniforme sur toute section droite $S$. Le courant $I$ traversant $S$ dans le sens de $A$ vers $B$ vaut alors :
+	$$I = \iint_S \overrightarrow{J} \cdot \overrightarrow{n}\,dS = J\,S \implies \overrightarrow{J} = \frac{I}{S}\,\overrightarrow{n}.$$
+	\item \emph{Champ électrique via la loi d'Ohm locale.} En injectant cette expression dans $\overrightarrow{J} = \sigma \overrightarrow{E}$, on obtient le champ électrique en tout point du conducteur :
+	$$\overrightarrow{E} = \frac{\overrightarrow{J}}{\sigma} = \frac{I}{\sigma S}\,\overrightarrow{n}.$$
+	\item \emph{Intégration le long de l'axe de $A$ vers $B$.} En choisissant le chemin d'intégration le long de l'axe central, l'élément de longueur orienté est $\overrightarrow{d\ell} = d\ell\,\overrightarrow{n}$. Comme le courant $I$ est conservé tout au long du conducteur ($\operatorname{div}\overrightarrow{J} = 0$) et que $\sigma$ et $S$ sont constants, le facteur $\frac{I}{\sigma S}$ sort de l'intégrale :
+	\begin{align*}U &= V_A - V_B = \int_A^B \overrightarrow{E} \cdot \overrightarrow{d\ell} = \int_A^B \left(\frac{I}{\sigma S}\,\overrightarrow{n}\right) \cdot \left(d\ell\,\overrightarrow{n}\right) \\ 
+		 &= \frac{I}{\sigma S} \int_0^\ell d\ell = \frac{\ell}{\sigma S}\,I = R\,I,
+	\end{align*}
+\end{enumerate}
+où
+$$R = \frac{\ell}{\sigma S}$$
+est la résistance de l'élément.\footnote{Par extension, la loi d'Ohm est utilisée en régime quasi-stationnaire, où cependant l'effet pelliculaire peut introduire des modifications non négligeables (la densité de courant n'est alors plus uniforme sur la section $S$). Si la section $S$ ou la conductivité $\sigma$ varie lentement le long de l'abscisse curviligne, le même raisonnement conduit à $R = \int_0^\ell \frac{d\ell}{\sigma(\ell)\,S(\ell)}$. Notons également qu'appliquée au cas d'un semi-conducteur ou d'un plasma plongé dans une induction magnétique, la loi d'Ohm doit être corrigée pour tenir compte de l'effet Hall.}
 
 \section{La résistance}
 
@@ -375,10 +436,9 @@ Une résistance peut être linéaire ou non, variante ou invariante (quatre comb
 
 En toute généralité on a $R=f(u,i,t)$, et les cas particuliers suivants : 
 \begin{itemize}
-	\item $R=f(u,i)$ : résistance {\em autonome} ou {\em invariante}
-	les caractéristiques de l'élément ne dépendent pas du temps
-	\item $R=f(t)$ : résistance {\em linéaire} (Figure \ref{fig:RL})
-	\item $R = \text{constante}$ : résistance {\em linéaire et invariante}.
+	\item $R=f(u,i)$ : résistance \emph{autonome} (ou \emph{invariante}) mais \emph{non linéaire} : ses caractéristiques ne dépendent pas du temps ;
+	\item $R=f(t)$ : résistance \emph{linéaire} mais \emph{variante dans le temps} (Figure~\ref{fig:RL} à $t$ fixé) ;
+	\item $R = \text{constante}$ : résistance \emph{linéaire et invariante}.
 \end{itemize}
 
 %\begin{marginfigure}
@@ -406,12 +466,16 @@ $G$ s'exprime en siemens (S).
 Deux résistances en série s'additionnent. Considérons le circuit de la Figure~\ref{fig:serie}.
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=0.98\linewidth]{figs/ch2_figs/serie}
+	\begin{circuitikz}[american voltages, scale=0.85, transform shape]
+		\draw (0,0) to[short, o-, i=$i$] (0.7,0)
+		to[R, l=$R_1$] (2.1,0)
+		to[R, l=$R_2$, -o] (3.5,0);
+	\end{circuitikz}
 	\caption{Association en série.}
 	\label{fig:serie}
 \end{marginfigure}
 Le courant $i$ traverse les deux résistances. La résistance équivalente $R_{eq}$ doit provoquer la même chute de tension que la mise en série des deux résistances.
-On a $v_{R_1} = R_1 i$ et $v_{R_2} = R_2 i$. La chute de tension aux bornes de la résistance équivalente  est $$v_{R_{eq}} = R_{eq} i = v_{R_1} + v_{R_2} = (R_1+R_2) i.$$ 
+On a $u_{R_1} = R_1 i$ et $u_{R_2} = R_2 i$. La chute de tension aux bornes de la résistance équivalente est $$u_{R_{eq}} = R_{eq} i = u_{R_1} + u_{R_2} = (R_1+R_2) i.$$ 
 Donc $$R_{eq} = R_{1} + R_2.$$
 Plus généralement, la résistance équivalente $R_{eq}$ à $n$ résistances en série $R_1, R_2, ..., R_n$ est égale à $$R_{eq} = \sum_{i=1}^n R_i.$$
 Si on utilise la conductance des (éléments) résistances, on a alors 
@@ -420,14 +484,19 @@ $$G_{eq} = \left(\sum_{i=1}^n \frac{1}{G_i}\right)^{-1} = R_{eq}^{-1}.$$
 \paragraph{Association en parallèle.}
 
 Deux conductances en parallèle s'additionnent. Considérons le circuit de la Figure~\ref{fig:parallele}.
-Soit $G_1 = R_1^{-1}$ et $G_2 = R_2^{-1}$. Par définition de la mise en parallèle, la différence de potentiel $v$ est la même aux bornes des deux éléments.  La résistance équivalente $R_{eq}$ doit être traversée par le même courant  que la mise en parallèle des deux résistances.
+Soit $G_1 = R_1^{-1}$ et $G_2 = R_2^{-1}$. Par définition de la mise en parallèle, la différence de potentiel $u$ est la même aux bornes des deux éléments. La résistance équivalente $R_{eq}$ doit être traversée par le même courant que la mise en parallèle des deux résistances.
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=0.98\linewidth]{figs/ch2_figs/parallele}
+	\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+		\draw (0,0) to[short, o-, i=$i$] (0.9,0) coordinate (N1)
+		-- (0.9,0.75) to[R, l=$R_1$] (2.4,0.75) to[short, i=$i_1$] (3.0,0.75) -- (3.0,0) coordinate (N2)
+		to[short, -o] (3.6,0);
+		\draw (N1) -- (0.9,-0.75) to[R, l_=$R_2$] (2.4,-0.75) to[short, i_=$i_2$] (3.0,-0.75) -- (N2);
+	\end{circuitikz}
 	\caption{Association en parallèle.}
 	\label{fig:parallele}
 \end{marginfigure}
-On a $i_1 = G_1 v$ et $i_2 = G_2 v$. Le courant dans la résistance équivalente  est $$i = G_{eq} v = i_1 + i_2 = (G_1+G_2) v.$$ 
+On a $i_1 = G_1 u$ et $i_2 = G_2 u$. Le courant dans la résistance équivalente est $$i = G_{eq} u = i_1 + i_2 = (G_1+G_2) u.$$ 
 Donc $$G_{eq} = G_{1} + G_2, $$
 ou $$R_{eq} = \left(\frac{1}{R_1}+\frac{1}{R_2}\right)^{-1} = \frac{R_1R_2}{R_1+R_2}.$$
 Plus généralement, la conductance équivalente $G_{eq}$ à $n$ conductances en parallèle $G_1, G_2, ..., G_n$ est égale à $$G_{eq} = \sum_{i=1}^n G_i.$$
@@ -451,72 +520,86 @@ Les résistances se déclinent en pratique selon de nombreuses formes, comme par
 
 \section{L'inductance}
 
-Un noyau magnétique entouré d'une bobine de $N$ spires parcourue par un courant continu $I$ fait naître dans la bobine un flux $\phi$ (flux total embrassé par toutes les spires).
+Un courant $i$ circulant dans une bobine de $N$ spires enroulée autour d'un noyau magnétique y crée un champ magnétique, et donc un flux total $\phi$ embrassé par l'ensemble des spires (Figure~\ref{fig:bobine-tore}).
 
-Une inductance est un dipôle électrique caractérisé par le fait qu'à tout instant le courant
-le parcourant et le flux magnétique associé sont reliés par une courbe dans le plan
-$(\phi, i)$, c'est précisément la courbe caractéristique de l'inductance à l'instant $t$ :
+Plus généralement, une \emph{inductance} (ou bobine) est un dipôle dont le comportement est caractérisé à chaque instant $t$ par une relation entre le courant $i(t)$ qui le traverse et le flux magnétique total $\phi(t)$ qu'il produit :
 $$\phi(t) = f[i(t)].$$
+Dans le plan $(\phi, i)$, cette relation définit la courbe caractéristique de l'inductance à l'instant $t$.
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=4cm]{figs/figs_reg_trans/bobine.pdf}
-	\caption{Bobine.}
+	\begin{tikzpicture}[scale=0.85, transform shape, >=stealth]
+		% Noyau magnétique toroïdal avec enroulement complet
+		\begin{scope}[shift={(1.65,0)}]
+			% 1. Brins arrière des spires (cachés derrière le noyau)
+			\foreach \ang in {150, 125, 100, 75, 50, 25, 0, -25, -50, -75, -100, -125} {
+				\draw[elecNavy, thick, line cap=round]
+					(\ang-12.5:0.49cm) .. controls (\ang-15.5:0.65cm) and (\ang-22:0.95cm) .. (\ang-25:1.06cm);
+			}
+			% 2. Corps du noyau magnétique
+			\filldraw[fill=elecBg, draw=elecNavy, thick, even odd rule]
+				(0,0) circle (1.00cm) (0,0) circle (0.54cm);
+			% 3. Flux magnétique phi dans l'ouverture à gauche (sens horaire)
+			\draw[->, elecBlue, thick, dashed] (208:0.77cm) arc (208:152:0.77cm);
+			\node[left, font=\small, elecBlue] at (180:0.92cm) {$\phi$};
+			% 4. Brins avant des spires (passant devant le noyau)
+			\foreach \ang in {150, 125, 100, 75, 50, 25, 0, -25, -50, -75, -100, -125} {
+				\draw[elecNavy, thick, line cap=round]
+					(\ang:1.06cm) .. controls (\ang-3:0.95cm) and (\ang-9.5:0.65cm) .. (\ang-12.5:0.49cm);
+			}
+			% 5. Raccordements vers la source
+			\draw[elecNavy, thick] (150:1.06cm) .. controls (165:1.15cm) and (-1.3,0.95) .. (-1.95,0.95);
+			\draw[elecNavy, thick] (-150:1.06cm) .. controls (-165:1.15cm) and (-1.3,-0.95) .. (-1.95,-0.95);
+		\end{scope}
+		% Source de courant I à gauche
+		\draw[elecNavy, thick] (-0.3,-0.95) -- (-0.3,-0.32);
+		\draw[elecNavy, thick] (-0.3,0.32) -- (-0.3,0.95);
+		\draw[fill=white, draw=elecNavy, thick] (-0.3,0) circle (0.32cm);
+		\draw[->, elecRed, thick] (-0.3,-0.20) -- (-0.3,0.20);
+		\node[left, font=\small, elecRed] at (-0.65,0) {$I$};
+		\node[above, font=\scriptsize, elecNavy] at (-0.3,0.95) {$+$};
+		\node[below, font=\scriptsize, elecNavy] at (-0.3,-0.95) {$-$};
+	\end{tikzpicture}
+	\caption{Bobine.} \label{fig:bobine-tore}
 \end{marginfigure}
-Le coefficient de self-induction d'une bobine de (ou simplement d'un) fil électrique
-parcouru par un courant est défini à un instant donné comme étant le rapport entre les
-valeurs du flux induit par le courant et de ce courant lui-même :
-$$\phi(t) = L(t) i(t).$$
-En fait, cette relation est une relation linéaire du point de vue électrique et $L(t)$
-représente une inductance linéaire ; sa courbe caractéristique est une droite passant par
-l'origine, mais dont le coefficient angulaire peut être temporellement variable.
 
-En pratique, dans ce cours, nous allons toujours considérer l'inductance $L$ linéaire et invariante, c'est-à-dire constante.
-La tension $u(t)$ s'exprime par
-$$u(t)=\frac{d\phi(t)}{dt}$$
-Donc 
-$$u(t)=L\frac{di(t)}{dt}$$
-ou encore
-$$i(t)=\frac{1}{L}\int_{-\infty}^t u(\tau) d\tau$$
-Ces relations sont établies selon le sens conventionnel (Figure~\ref{fig:inductance}).
+Lorsque le flux est proportionnel au courant, l'inductance est dite \emph{linéaire} : sa courbe caractéristique est une droite passant par l'origine, dont la pente définit le coefficient d'auto-induction (ou inductance) $L(t)$ :
+$$\phi(t) = L(t)\,i(t).$$
+Cette pente peut encore varier au cours du temps si les propriétés du composant évoluent.
+
+Dans la suite de ce cours, nous considérerons sauf mention contraire une inductance $L$ \emph{linéaire et invariante}, c'est-à-dire constante. D'après la loi d'induction de Faraday, toute variation du flux magnétique engendre aux bornes de la bobine une tension :
+$$u(t) = \frac{d\phi(t)}{dt}.$$
+Dans le cas d'une inductance constante, on en déduit immédiatement la relation différentielle caractéristique du dipôle :
+$$u(t) = L\,\frac{di(t)}{dt},$$
+ou, sous forme intégrale :
+$$i(t) = i(t_0) + \frac{1}{L}\int_{t_0}^t u(\tau)\,d\tau = \frac{1}{L}\int_{-\infty}^t u(\tau)\,d\tau.$$
+Ces expressions supposent l'adoption de la convention récepteur illustrée à la Figure~\ref{fig:inductance}.
+
+\paragraph{Continuité du courant.}
+De cette forme intégrale découle une propriété essentielle : tant que la tension $u(t)$ aux bornes d'une inductance reste bornée, le courant $i(t)$ qui la traverse est une fonction \textbf{continue} du temps. En particulier, lors d'un changement brutal dans un circuit à $t = 0$, on a $i_L(0^+) = i_L(0^-)$ ; une discontinuité instantanée du courant exigerait en effet une tension infinie (nous reviendrons sur ces aspects et leurs conséquences pratiques au Chapitre~3).
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=2cm]{figs/figs_reg_trans/symbole_bobine_et_sens.pdf}
+	\begin{circuitikz}[american voltages, scale=0.9, transform shape]
+		\draw (0,0) to[L, l=$L$, i=$i$, o-o] (2.6,0);
+		\draw (0,-0.55) to[open, v=$u$] (2.6,-0.55);
+	\end{circuitikz}
 	\caption{Symbole et sens conventionnel d'une bobine.} \label{fig:inductance}
 \end{marginfigure}
 
-Il existe cependant plusieurs causes de non-linéarité telles que l'hystérésis ou la saturation.
-En toute généralité, on aura donc $L=f(u,i,t)$.
-Cas particuliers:
+En pratique, des phénomènes tels que la saturation magnétique ou l'hystérésis introduisent des non-linéarités. De manière plus générale, l'inductance peut donc dépendre de l'état électrique et du temps, $L = f(u,i,t)$, avec deux cas particuliers courants :
 \begin{itemize}
-	\item $L=f(u,i)$ : inductance  {\em autonome} ou {\em invariante}
-	\[u(t)=L(u,i)\frac{di(t)}{dt},\]
-	relation non-linéaire.
-	\item $L=f(t)$ : inductance {\em linéaire}
-	\[u(t)=\frac{dL(t)}{dt}i(t)+L(t)\frac{di(t)}{dt}\]
+	\item $L = f(u,i)$ : inductance \emph{autonome} (invariante dans le temps, mais non linéaire), pour laquelle $u(t) = L(u,i)\,\frac{di(t)}{dt}$ ;
+	\item $L = f(t)$ : inductance \emph{linéaire variante dans le temps}, pour laquelle la dérivation du produit $\phi(t) = L(t)\,i(t)$ donne :
+	\[u(t) = \frac{dL(t)}{dt}\,i(t) + L(t)\,\frac{di(t)}{dt}.\]
 \end{itemize}
 
-Le coefficient de self-induction s'exprime, en fonction des paramètres physiques de la bobine par 
-$$L=\mu \frac{N^2S}{\ell}$$
-où $\mu$ est la perméabilité magnétique du noyau, $S$ est la surface d'une spire et $\ell$ est la longueur de la bobine.
-Le coefficient de self-induction s'exprime en henrys (H).
+Pour une bobine de longueur $\ell$ et de section droite $S$ comportant $N$ spires enroulées sur un noyau de perméabilité magnétique $\mu$, l'inductance s'exprime en fonction des paramètres géométriques et matériels par :
+$$L = \mu\,\frac{N^2 S}{\ell}.$$
+L'unité d'inductance dans le Système International est le henry ($\si{\henry}$).
 
-\subsection{En régime non stationnaire}
-Une variation du courant et donc du flux implique l'apparition d'une force
-contre-électromotrice aux bornes de la bobine (loi de Lenz).
-Au niveau de la bobine :
-\begin{itemize}
-	\item le flux qui traverse les spires est variable
-	\item selon la loi de Lenz, une {\em force
-		contre-électromotrice} $\frac{d\phi}{dt}$ apparaît
-	\item l'induction magnétique est variable à l'intérieur de la bobine
-	\[\vec{\nabla} \times \overrightarrow{E}  = -
-	\frac{\partial \overrightarrow{B}}{\partial t}\]
-\end{itemize}
-Ce flux et cette induction magnétique variables  sont
-"confinés" à l'intérieur de l'élément, car on a fait l'hypothèse des circuits
-localisés.
+\paragraph{En régime non stationnaire.}
+Lorsque le courant varie, l'induction magnétique $\overrightarrow{B}$ et le flux $\phi$ à l'intérieur de la bobine varient également ($\vec{\nabla} \times \overrightarrow{E} = -\frac{\partial \overrightarrow{B}}{\partial t}$). Conformément à la loi de Lenz, une \emph{force contre-électromotrice} $e = -\frac{d\phi}{dt}$ s'oppose alors à la variation du courant et se manifeste par la tension $u(t) = -e = \frac{d\phi}{dt}$ aux bornes du dipôle. Conformément à l'hypothèse des circuits localisés, ce flux et ce champ magnétique variables demeurent confinés à l'intérieur de l'élément.
 
-Comme illustré à la Figure~\ref{fig:inductors}, il existe beaucoup d'implémentations physiques d'inductances, telles que le solénoïde, un enroulement en cuivre sur matériau ferromagnétique.
+Comme l'illustre la Figure~\ref{fig:inductors}, les inductances prennent en pratique des formes très variées, allant du simple solénoïde à l'enroulement de cuivre sur noyau ferromagnétique.
 \begin{figure}[tb]
 	\centering
 	\includegraphics[width=0.68\linewidth]{figs/ch2_figs/inductors}
@@ -533,7 +616,17 @@ Une  technique consiste à modéliser l'inductance avec noyau par un circuit $RL
 courbe caractéristique "moyenne" de l'inductance réelle.
 \begin{marginfigure}
 \centering
-\includegraphics[width=0.9\linewidth]{figs/ch2_figs/hysteresis}
+\begin{tikzpicture}[scale=0.85, transform shape, >=stealth]
+	\draw[->, gray] (-2.2,0) -- (2.3,0) node[right, black] {$i$};
+	\draw[->, gray] (0,-1.5) -- (0,1.6) node[above, black] {$\varphi$};
+	% Courbe de première aimantation avec flèche sur la courbe
+	\draw[elecBlue, dashed, thick, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow[elecBlue]{stealth}}}]
+		(0,0) .. controls (0.6,0.5) and (1.2,0.9) .. (1.8,1.1);
+	% Boucle d'hystérésis avec flèches tangentes sur la courbe
+	\draw[elecNavy, thick, postaction={decorate}, decoration={markings, mark=at position 0.23 with {\arrow{stealth}}, mark=at position 0.73 with {\arrow{stealth}}}]
+		(1.8,1.1) .. controls (0.8,1.05) and (-0.2,0.75) .. (-1.8,-1.1)
+		.. controls (-0.8,-1.05) and (0.2,-0.75) .. (1.8,1.1);
+\end{tikzpicture}
 \caption{Courbe d'hystérésis d'une bobine.}
 \label{fig:hysteresis}
 \end{marginfigure}
@@ -561,12 +654,18 @@ Comme le courant $i(t)$ est défini par
 $$i(t)=\frac{dq(t)}{dt}$$
 on a 
 $$i(t)=C\frac{du(t)}{dt}$$
-ou encore 
-$$ \quad u(t) = \frac{1}{C}\int_{-\infty}^t i(\tau) d\tau.$$
+ou encore
+$$u(t) = u(t_0) + \frac{1}{C}\int_{t_0}^t i(\tau)\,d\tau = \frac{1}{C}\int_{-\infty}^t i(\tau)\,d\tau.$$
 Ces relations sont établies selon le sens conventionnel (Figure~\ref{fig:capa_sens}).
+
+\paragraph{Continuité de la tension.}
+Par dualité avec l'inductance, la forme intégrale ci-dessus montre que, tant que le courant $i(t)$ reste borné, la tension $u(t)$ aux bornes d'un condensateur est une fonction \textbf{continue} du temps. En particulier, lors d'une commutation à $t = 0$, on a $u_C(0^+) = u_C(0^-)$ ; une variation instantanée de la tension nécessiterait un courant infini (ce point sera approfondi au Chapitre~3).
 \begin{marginfigure}
 	\centering
-	\includegraphics[width=2cm]{figs/figs_reg_trans/symbole_condensateur_et_sens.pdf}
+	\begin{circuitikz}[american voltages, scale=0.9, transform shape]
+		\draw (0,0) to[C, l=$C$, i=$i$, o-o] (2.6,0);
+		\draw (0,-0.65) to[open, v=$u$] (2.6,-0.65);
+	\end{circuitikz}
 	\caption{Symbole et sens conventionnel d'un condensateur.}\label{fig:capa_sens}
 \end{marginfigure}
 La propriété de linéarité dépend des caractéristiques du diélectrique.
@@ -575,9 +674,7 @@ En toute généralité, $C$ est fonction de la tension à ses bornes, du courant
 $$C=f(u,i,t).$$
 Si on considère le condensateur linéaire mais variant dans le temps, on a
 $$ i(t)=C(t)\frac{du(t)}{dt} + \frac{dC(t)}{dt}u(t).$$
-S'il est invariant mais fonction de la tension à ses bornes et du courant, on a $C=f(u,i)$ et 
-$$ i(t)=C(u,i)\frac{du(t)}{dt}.$$
-La relation entre $i(t)$ et $u(t)$ devient donc non-linéaire.
+S'il est invariant mais non linéaire, sa charge s'écrit $q = f(u)$ et le courant vaut $i(t) = \frac{dq}{dt} = \frac{df(u)}{du}\frac{du(t)}{dt} = C_{\text{diff}}(u)\frac{du(t)}{dt}$, où $C_{\text{diff}}(u)$ est la capacité différentielle. La relation entre $i(t)$ et $u(t)$ devient donc non-linéaire.
 
 
 La capacité s'exprime, en fonction des paramètres physiques du condensateur par 
@@ -612,16 +709,23 @@ Comme illustré à la Figure~\ref{fig:capacitors}, il existe beaucoup d'impléme
 \section{La diode idéale}
 \label{sec:diode}
 Contrairement aux autres éléments passifs présentés, les résistances, con\-den\-sateurs et bobines, une diode (Figure~\ref{fig:Diode}) est par essence un composant non-linéaire. Une diode laisse passer le courant selon sa polarisation, i.e. le sens et l'amplitude de la tension à ses bornes. Lorsqu'une tension positive est appliquée entre l'anode et la cathode de la diode, le courant circule (de l'anode à la cathode). Si une tension négative est appliquée entre l'anode et la cathode, aucun courant ne circule\footnote{Sauf si cette tension inverse est d'amplitude assez importante, i.e. supérieure à la tension de claquage. Mais nous n'étudierons pas ce cas d'utilisation dans ce cours.}.
-\begin{marginfigure}[-8cm]
+\begin{marginfigure}
 	\centering
-	\includegraphics[width=0.7\linewidth]{figs/ch2_figs/Diode}
+	\begin{circuitikz}[american voltages, scale=0.9, transform shape]
+		\draw (0,0) to[diode, i=$i$, o-o] (2.6,0);
+		\draw (0,-0.55) to[open, v=$u$] (2.6,-0.55);
+	\end{circuitikz}
 	\caption{Symbole d'une diode.}
 	\label{fig:Diode}
 \end{marginfigure}
-La caractéristique d'une diode idéale est représentée à la Figure~\ref{fig:caracteristique_diode}. En pratique, selon les matériaux utilisés, la tension de polarisation est supérieure à $0V$, et la courbe $i$-$u$ suit une exponentielle et est dépendante de la température.
+La caractéristique d'une diode idéale est représentée à la Figure~\ref{fig:caracteristique_diode}. En pratique, selon les matériaux utilisés, il existe une tension de seuil supérieure à $0\text{ V}$ (typiquement $\approx 0{,}7\text{ V}$ pour le silicium), et la courbe $i$-$u$ suit une exponentielle dépendante de la température.
 \begin{marginfigure}
 \centering
-\includegraphics[width=0.7\linewidth]{figs/ch2_figs/caracteristique_diode}
+\begin{tikzpicture}[scale=0.85, transform shape, >=stealth]
+	\draw[->, gray] (-1.8,0) -- (1.6,0) node[right, black] {$u$};
+	\draw[->, gray] (0,-0.4) -- (0,1.9) node[above, black] {$i$};
+	\draw[elecNavy, ultra thick] (-1.5,0) -- (0,0) -- (0,1.6);
+\end{tikzpicture}
 \caption{Caractéristique d'une diode idéale.}
 \label{fig:caracteristique_diode}
 \end{marginfigure}
@@ -641,7 +745,12 @@ Une source idéale de tension (Figure~\ref{fig:source_de_tension}) est un dipôl
 
 \begin{marginfigure}
 	\centering
-\includegraphics[width=0.9\linewidth]{figs/ch2_figs/sourceIndepV}
+	\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+		\draw (0,2.2) to[american voltage source, l_=$e(t)$, o-] (0,0) to[short, -o] (0,-0.2);
+		\draw (0,2.2) to[short, o-, i=$i(t)$] (0,2.9);
+		\draw (2.2,2.2) to[battery1, l=$E$, o-] (2.2,0) to[short, -o] (2.2,-0.2);
+		\draw (2.2,2.2) to[short, o-, i=$i(t)$] (2.2,2.9);
+	\end{circuitikz}
 	\caption[Représentations d'une source indépendante de tension.] {Représentations d'une source indépendante de tension : générique (gauche) et continue (droite).}
 	\label{fig:source_de_tension}
 \end{marginfigure}
@@ -653,7 +762,12 @@ On peut rendre compte de ces pertes à l'aide d'une résistance interne $R_i$ et
 $$U= E -R_i I.$$
 \begin{marginfigure}
 	\centering
-\includegraphics[width=0.7\linewidth]{figs/ch2_figs/SourceReelleV}
+	\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+		\draw (0,2) to[american voltage source, l_=$E$] (0,0) coordinate (B);
+		\draw (0,2) to[R, l=$R_i$] (2.0,2) to[short, i=$I$, -o] (2.5,2) coordinate (A);
+		\draw (B) to[short, -o] (2.5,0) coordinate (A');
+		\draw (A) to[open, v^=$U$] (A');
+	\end{circuitikz}
 	\caption[Source indépendante de tension réelle] {Représentation d'une source indépendante de tension réelle.}
 	\label{fig:source_de_tension_reelle}
 \end{marginfigure}
@@ -689,11 +803,17 @@ La Figure~\ref{fig:source_de_courant} représente une telle source de courant ai
 De nouveau, le produit $j(t) e(t)$ représente, avec ce sens, la
 puissance fournie par la source, lorsque celle-ci est connectée à un "dipôle de charge".
 
-Une source réelle de courant possède rarement cette caractéristique d'indépendance entre courant et d.d.p. à ses bornes. On la modélise usuellement par une source idéale de courant en parallèle avec sa conductance interne. La Figure~\ref{fig:source_courant} représente une source réelle de courant, aux bornes de laquelle est connectée une "conductance de charge" $G_L$. On vérifie aisément que cette source réelle se rapproche de la source idéale lorsque $G_i \ll G_L$. En effet,
+Une source réelle de courant possède rarement cette caractéristique d'indépendance entre courant et d.d.p. à ses bornes. On la modélise usuellement par une source idéale de courant $J$ en parallèle avec sa conductance interne $G_i$. La Figure~\ref{fig:source_courant} représente une source réelle de courant, aux bornes de laquelle est connectée une «~conductance de charge~» $G_L$. On vérifie aisément que cette source réelle se rapproche de la source idéale lorsque $G_i \ll G_L$. En effet,
 $$i=G_L u = G_L \frac{J}{G_L+G_i} = \frac{J}{1+G_i/G_L}.$$
-\begin{marginfigure}[-2cm]
+\begin{marginfigure}
 \centering
-\includegraphics[width=0.98\linewidth]{figs/ch2_figs/sourceDeCourantReelle}
+\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+	\draw (0,0) to[american current source, l=$J$] (0,2) -- (1.4,2)
+	to[R, l_=$G_i$, *-*] (1.4,0) -- (0,0);
+	\draw (1.4,2) to[short, i=$i$, -o] (2.6,2) coordinate (A);
+	\draw (1.4,0) to[short, -o] (2.6,0) coordinate (B);
+	\draw (A) to[open, v^=$u$] (B);
+\end{circuitikz}
 \caption{Source réelle de courant.}
 \label{fig:source_courant}
 \end{marginfigure}
@@ -716,15 +836,43 @@ de ses accès est celui qui exerce la commande (accès de commande), l'autre est
 On distingue les quatre types de sources commandées idéales illustrées à la Figure~\ref{fig:VVT}.
 \begin{figure}[tb]
 	\centering
-	\includegraphics[width=\linewidth]{figs/ch2_figs/SourcesCommandees}
+	\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+		% VVT (haut gauche)
+		\draw (0,4.6) coordinate (A1') to[open, v=$u_1$, o-o] (0,2.8) coordinate (A1);
+		\draw (A1') -- (0.8,4.6); \draw (A1) -- (0.8,2.8);
+		\draw (2.5,4.6) -- (1.8,4.6) to[american controlled voltage source, l=$\mu u_1$] (1.8,2.8) -- (2.5,2.8);
+		\draw (2.5,4.6) to[open, o-o] (2.5,2.8);
+		\node[below, font=\scriptsize\sffamily] at (1.25,2.5) {VVT (tension-tension)};
+
+		% CVT (haut droite)
+		\begin{scope}[xshift=6.0cm]
+			\draw (0,4.6) to[short, o-, i=$i_1$] (0.8,4.6) -- (0.8,2.8) to[short, -o] (0,2.8);
+			\draw (2.5,4.6) -- (1.8,4.6) to[american controlled voltage source, l=$\rho i_1$] (1.8,2.8) -- (2.5,2.8);
+			\draw (2.5,4.6) to[open, o-o] (2.5,2.8);
+			\node[below, font=\scriptsize\sffamily] at (1.25,2.5) {CVT (courant-tension)};
+		\end{scope}
+
+		% VCT (bas gauche)
+		\begin{scope}[yshift=-3.3cm]
+			\draw (0,4.6) coordinate (B1') to[open, v=$u_1$, o-o] (0,2.8) coordinate (B1);
+			\draw (B1') -- (0.8,4.6); \draw (B1) -- (0.8,2.8);
+			\draw (2.5,2.8) -- (1.8,2.8) to[american controlled current source, l_=$\alpha u_1$] (1.8,4.6) -- (2.5,4.6);
+			\draw (2.5,4.6) to[open, o-o] (2.5,2.8);
+			\node[below, font=\scriptsize\sffamily] at (1.25,2.5) {VCT (tension-courant)};
+		\end{scope}
+
+		% CCT (bas droite)
+		\begin{scope}[xshift=6.0cm, yshift=-3.3cm]
+			\draw (0,4.6) to[short, o-, i=$i_1$] (0.8,4.6) -- (0.8,2.8) to[short, -o] (0,2.8);
+			\draw (2.5,2.8) -- (1.8,2.8) to[american controlled current source, l_=$\beta i_1$] (1.8,4.6) -- (2.5,4.6);
+			\draw (2.5,4.6) to[open, o-o] (2.5,2.8);
+			\node[below, font=\scriptsize\sffamily] at (1.25,2.5) {CCT (courant-courant)};
+		\end{scope}
+	\end{circuitikz}
 	\caption{Sources commandées : tension-tension, courant-tension $[\rho] = \frac{[V]}{[I]}=[\Omega]$, tension-courant $[\alpha] = \frac{[I]}{[V]}=[S]$, courant-courant.}
 	\label{fig:VVT}
 \end{figure}
-Pour une source commandée tension-tension (VVT : \textit{voltage to voltage transducer}), 
-$v_s$ n'est déterminé à l'instant $t$ que si la valeur $v_x(t)$ est connue.
-$v_x$ est la tension de commande et $v_s$ la tension commandée.
-Le coefficient multiplicatif $\mu$ ($\neq 0$) est sans dimension.
-De manière similaire, les trois autres combinaisons sont courant-tension (CVT), tension-courant (VCT) et  courant-courant (CCT).
+Pour une source commandée tension-tension (VVT : \textit{voltage to voltage transducer}), la tension commandée $\mu u_1$ à l'accès de sortie n'est déterminée à l'instant $t$ que si la tension de commande $u_1(t)$ est connue, où le coefficient multiplicatif $\mu$ ($\neq 0$) est sans dimension. De manière similaire, les trois autres combinaisons sont courant-tension (CVT, de transrésistance $\rho$), tension-courant (VCT, de transconductance $\alpha$) et courant-courant (CCT, de gain en courant $\beta$).
 
 Puisque les relations de dépendance introduites ci-dessus sont linéaires, ces sources commandées sont des éléments linéaires. Les sources dépendantes ne sont pas des excitations. 
 Elles sont analogues à des éléments résistifs et introduisent un couplage entre
@@ -744,17 +892,23 @@ p_R(t)&  =& u(t)i(t) \\
 et en utilisant la \textbf{convention générateur}:
 \begin{eqnarray*}
 p_R(t)&  =& -u(t)i(t) \\
-& =& Ri(t)i(t) = Ri^2(t) \geq 0.
+& =& -(-Ri(t))i(t) = Ri^2(t) \geq 0.
 \end{eqnarray*}
-\begin{marginfigure}%[-3cm]
-	\begin{center}
-		\includegraphics[width=0.5\linewidth]{figs/ch2_figs/convention_moteur}
-	\end{center}
+\begin{marginfigure}
+	\centering
+	\begin{circuitikz}[american voltages, scale=0.82, transform shape]
+		\draw (0,0) to[R, l=$R$, i<=$i$, o-o] (0,2.2);
+		\draw (0.55,2.2) to[open, v=$u$] (0.55,0);
+		\node[below, font=\scriptsize\sffamily] at (0.15,-0.3) {Moteur};
+		\draw (2.4,0) to[R, l=$R$, i=$i$, o-o] (2.4,2.2);
+		\draw (2.95,2.2) to[open, v=$u$] (2.95,0);
+		\node[below, font=\scriptsize\sffamily] at (2.55,-0.3) {Générateur};
+	\end{circuitikz}
 \caption{Conventions moteur et générateur pour un dipôle résistif. \label{fig:conv_r}}
 \end{marginfigure}
 L'énergie dissipée vaut  \[w_R(t)=\int_{-\infty}^t
-p(\tau)\, d\tau > 0.\]
-Une \textbf{résistance} $R$ est donc un élément \textbf{passif} car $w_R(t)>0$, et \textbf{dissipatif} car $p_R(t) \geq 0 $.
+p(\tau)\, d\tau \geq 0.\]
+Une \textbf{résistance} $R$ est donc un élément \textbf{passif} car $w_R(t)\geq 0$, et \textbf{dissipatif} car $p_R(t) \geq 0 $.
 
 Pour des bobines ($L$) et des condensateurs ($C$) linéaires on a (avec la convention moteur) : 
 \begin{center}
@@ -776,13 +930,43 @@ Li(t)\frac{di(t)}{dt}\\[3mm]
 & = \frac{1}{2}L\,i^2(t) \geq 0
 \end{align*}
 \end{minipage}
-$L$ et $C$ sont donc des éléments \textbf{passifs} ($w(t) \geq 0$), mais \textbf{non dissipatifs},
-ils restituent de la puissance quand $p(t) < 0$.
 
-On peut donc au final classer les éléments comme indiqué à la Figure~\ref{fig:classification}.
-\begin{figure}
+$L$ et $C$ sont donc des éléments \textbf{passifs} ($w(t) \geq 0$), mais \textbf{non dissipatifs} : ils stockent de l'énergie lorsque $p(t) > 0$ et la restituent au circuit lorsque $p(t) < 0$.
+
+À l'inverse, les \textbf{sources indépendantes} (de tension ou de courant) sont capables de fournir de l'énergie nette au reste du circuit : en convention moteur, leur énergie $w(t)$ peut devenir négative ($w(t) \gtreqless 0$ selon le fonctionnement du circuit). On parle alors d'éléments \textbf{actifs}. Enfin, certains dipôles idéaux n'échangent aucune puissance à tout instant ($p(t) \equiv 0$, d'où $w(t) \equiv 0$) : c'est le cas du court-circuit ($u \equiv 0$) et du circuit ouvert ($i \equiv 0$), qualifiés d'éléments \textbf{non énergétiques}.
+
+On peut donc classer les éléments du point de vue énergétique comme indiqué à la Figure~\ref{fig:classification}.
+\begin{figure}[htb]
 	\centering
-	\includegraphics{figs/ch2_figs/puissclassi.pdf}
+	\begin{tikzpicture}[
+		>=stealth,
+		node/.style={font=\small\sffamily, align=center},
+		box/.style={draw=elecNavy, fill=elecBg, text=elecNavy, rounded corners=3pt, inner sep=5pt, font=\small\sffamily\bfseries},
+		leaf/.style={draw=elecNavy!50, fill=white, text=black, rounded corners=3pt, inner sep=4pt, font=\small\sffamily, align=center},
+		edge_lbl/.style={midway, fill=white, inner sep=1.5pt, font=\footnotesize}
+	]
+		% Racine
+		\node[box] (w) at (0,0) {$w(t)$};
+
+		% Niveau 1 : passif, actif, non énergétique
+		\node[box] (passif) at (-3.6,-1.8) {passif};
+		\node[leaf] (actif) at (0.3,-1.8) {\textbf{actif}\\{\footnotesize(sources indép.)}};
+		\node[leaf] (nonenerg) at (4.3,-1.8) {\textbf{non énergétique}\\{\footnotesize(court-circuit, circuit ouvert)}};
+
+		\draw[elecNavy, thick] (w) -- (passif) node[edge_lbl] {$\geq 0$};
+		\draw[elecNavy, thick] (w) -- (actif) node[edge_lbl] {$\gtreqless 0$};
+		\draw[elecNavy, thick] (w) -- (nonenerg) node[edge_lbl] {$\equiv 0$};
+
+		% Sous-niveau de passif : p(t)
+		\node[font=\small] (p) at (-3.6,-2.7) {$p(t)$};
+		\draw[elecNavy, thick] (passif) -- (p);
+
+		\node[leaf] (diss) at (-5.4,-4.2) {\textbf{dissipatif}\\{\footnotesize(résistance)}};
+		\node[leaf] (nondiss) at (-1.8,-4.2) {\textbf{non dissipatif}\\{\footnotesize($L$, $C$)}};
+
+		\draw[elecNavy, thick] (p) -- (diss) node[edge_lbl] {$\geq 0$};
+		\draw[elecNavy, thick] (p) -- (nondiss) node[edge_lbl] {$\gtreqless 0$};
+	\end{tikzpicture}
 	\caption{Classification énergétique des éléments.}
 	\label{fig:classification}
 \end{figure}
@@ -815,16 +999,63 @@ du cours lorsque les notions théoriques correspondantes sont introduites.
 En supposant que le signal désiré est reçu (ce qui sera expliqué dans le Chapitre~\ref{cha:filtres}), il faut le démoduler pour l'utiliser. 
 Bien que le récepteur à cristal soit extrêmement simple, il est l'élément le plus important du circuit.
 C'est la diode qui va extraire la modulation, c'est-à-dire le signal audio (signal modulant, voir Figure~\ref{fig:modulation_AM}a), du signal radio. La démodulation consiste à détecter l'enveloppe du signal modulé. 
-\begin{figure}[h!]
-  	\centering
-  	\includegraphics[width=10cm]{figs/RadioAM/demod.png}
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}
+		% Schéma-bloc en haut
+		\draw[->, thick, elecNavy] (0,3.2) -- node[above, font=\scriptsize\sffamily]{Signal AM} (1.6,3.2);
+		\draw[fill=elecBg, draw=elecBlue, thick, rounded corners=2pt] (1.6,2.75) rectangle (4.0,3.65);
+		\node[align=center, font=\scriptsize\sffamily\bfseries, elecNavy] at (2.8,3.2) {Redresseur\\(diode)};
+		\draw[->, thick, elecNavy] (4.0,3.2) -- (5.5,3.2);
+		\draw[fill=elecAmBg, draw=elecRed, thick, rounded corners=2pt] (5.5,2.75) rectangle (8.3,3.65);
+		\node[align=center, font=\scriptsize\sffamily\bfseries, elecRed] at (6.9,3.2) {Détecteur\\d'enveloppe ($RC$)};
+		\draw[->, thick, elecNavy] (8.3,3.2) -- node[above, font=\scriptsize\sffamily]{Sortie $m(t)$} (10.1,3.2);
+
+		% Flèches de renvoi vers (a), (b), (c)
+		\draw[->, dashed, elecBlue] (0.8,3.2) -- (0.8,2.25) node[above right, font=\scriptsize\bfseries]{(a)};
+		\draw[->, dashed, elecBlue] (4.75,3.2) -- (4.75,2.25) node[above right, font=\scriptsize\bfseries]{(b)};
+		\draw[->, dashed, elecBlue] (9.2,3.2) -- (9.2,2.25) node[above right, font=\scriptsize\bfseries]{(c)};
+
+		% (a) Signal AM d'entrée
+		\begin{axis}[
+			at={(0,0)}, width=3.6cm, height=3.1cm,
+			domain=0:2, samples=300, xmin=0, xmax=2, ymin=-1.8, ymax=1.8,
+			xtick=\empty, ytick=\empty, axis lines=middle,
+			title={\scriptsize\sffamily (a) Signal AM d'entrée},
+			title style={at={(0.5,-0.22)}, anchor=north}
+		]
+			\addplot[elecBlue, thin] {(1+0.55*cos(deg(2*pi*x)))*cos(deg(2*pi*10*x))};
+		\end{axis}
+
+		% (b) Signal redressé
+		\begin{axis}[
+			at={(3.7cm,0)}, width=3.6cm, height=3.1cm,
+			domain=0:2, samples=350, xmin=0, xmax=2, ymin=-0.3, ymax=1.8,
+			xtick=\empty, ytick=\empty, axis lines=left,
+			title={\scriptsize\sffamily (b) Signal redressé},
+			title style={at={(0.5,-0.22)}, anchor=north}
+		]
+			\addplot[elecBlue, thin] {max(0, (1+0.55*cos(deg(2*pi*x)))*cos(deg(2*pi*10*x)))};
+		\end{axis}
+
+		% (c) Enveloppe extraite
+		\begin{axis}[
+			at={(7.4cm,0)}, width=3.6cm, height=3.1cm,
+			domain=0:2, samples=120, xmin=0, xmax=2, ymin=-0.3, ymax=1.8,
+			xtick=\empty, ytick=\empty, axis lines=left,
+			title={\scriptsize\sffamily (c) Signal démodulé},
+			title style={at={(0.5,-0.22)}, anchor=north}
+		]
+			\addplot[elecRed, thick] {1+0.55*cos(deg(2*pi*x))};
+		\end{axis}
+	\end{tikzpicture}
   	\caption{Principe de la démodulation d'un signal radio.}
   	\label{fig:demod}
 \end{figure}
-La Figure~\ref{fig:demod} nous montre que la démodulation s'effectue en deux étapes:
+La Figure~\ref{fig:demod} nous montre que la démodulation s'effectue en deux étapes :
 \begin{enumerate}
-  	\item le redressement du signal \textit{(Rectifier)},
-  	\item la détection de l'enveloppe \textit{(Envelope Detector)}.
+  	\item le redressement du signal (par la diode),
+  	\item la détection de l'enveloppe (par le circuit $RC$).
 \end{enumerate}
 
 La diode s'occupe par définition de l'étape 1 (Figure~\ref{fig:RadioAM_diode}). 
@@ -846,7 +1077,7 @@ La position du curseur permet de diviser la tension arrivant du détecteur, not�
 selon une relation linéaire, avant de la transmettre à un amplificateur 
 (Chapitre~\ref{cha:AO}). 
 Le signal de tension transmis à l'amplificateur sera donc compris entre 
-0\volt et $V_d$. 
+0\text{ V} et $V_d$. 
 
 \begin{figure*}[p]
 	\centering
@@ -854,6 +1085,8 @@ Le signal de tension transmis à l'amplificateur sera donc compris entre
 	\caption{Schéma détaillé d'une radio AM. Coupe 2: Démodulateur AM.}
 	\label{fig:RadioAM_diode}
 \end{figure*}
+
+\newpage
 
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 2 : Lois fondamentales et dipôles]
