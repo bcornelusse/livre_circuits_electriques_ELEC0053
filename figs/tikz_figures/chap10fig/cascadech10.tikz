@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (3.58,6.40444) node[text=black,anchor=base] {$Q^{a}$};
 \path (7.9,6.40444) node[text=black,anchor=base] {$Q^{b}$};
 \path (10.02667,6.41778) node[text=black,anchor=base west] {$\bar{U}_{2}=\bar{U}_{2}^{b}$};

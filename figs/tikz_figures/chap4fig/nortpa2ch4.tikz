@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[arrows=-triangle 45,black] (4.12889,3.7) -- (4.12889,3.24444);
 \draw[arrows=-triangle 45,black] (2.41111,2.64444) -- (2.41111,2.18889);
 \filldraw[black] (5.28889,4.28889) circle (0.06667cm);
@@ -26,17 +26,17 @@
 \path (5.6,1.76667) node[text=black,anchor=base] {+};
 \path (5.6,2.53333) node[text=black,anchor=base] {+};
 \path (5.52222,4.28) node[text=black,anchor=base] {-};
-\path (4.55556,3.62222) node[text=black,anchor=base west] {$i_{s{\bf b}}$};
+\path (4.55556,3.62222) node[text=black,anchor=base west] {$i_{s\mathbf{b}}$};
 \path (1.26222,2) node[text=black,anchor=base] {+};
 \path (3.50667,2.84444) node[text=black,anchor=base] {+};
 \path (1.24,4.14444) node[text=black,anchor=base] {-};
 \path (3.49556,4.15556) node[text=black,anchor=base] {-};
-\path (1.25556,2.41111) node[text=black,anchor=base east] {$u_{\bf a}$};
-\path (3.56667,3.68889) node[text=black,anchor=base east] {$u_{\bf b}$};
-\path (1.69556,1.36667) node[text=black,anchor=base] {$i_{\bf a}$};
-\path (3.52889,2.2) node[text=black,anchor=base] {$i_{\bf b}=0$};
-\path (2.6,3) node[text=black,anchor=base west] {$i_{s{\bf a}}$};
-\path (6.71111,2.4) node[text=black,anchor=base] {${\bf G}_N$};
+\path (1.25556,2.41111) node[text=black,anchor=base east] {$u_\mathbf{a}$};
+\path (3.56667,3.68889) node[text=black,anchor=base east] {$u_\mathbf{b}$};
+\path (1.69556,1.36667) node[text=black,anchor=base] {$i_\mathbf{a}$};
+\path (3.52889,2.2) node[text=black,anchor=base] {$i_\mathbf{b}=0$};
+\path (2.6,3) node[text=black,anchor=base west] {$i_{s\mathbf{a}}$};
+\path (6.71111,2.4) node[text=black,anchor=base] {$\mathbf{G}_N$};
 \path (6.6,3.2) node[text=black,anchor=base] {Circuit};
 \path (6.6,3.63333) node[text=black,anchor=base] {passifie};
 \draw[black] (4.13111,3.46889) circle (0.33111cm);

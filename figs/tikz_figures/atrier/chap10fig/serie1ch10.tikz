@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (5.97333,9.24222) node[text=black,anchor=base west] {2'};
 \path (6.05111,5.80222) node[text=black,anchor=base west] {2};
 \path (1.14889,9.21556) node[text=black,anchor=base east] {1'};

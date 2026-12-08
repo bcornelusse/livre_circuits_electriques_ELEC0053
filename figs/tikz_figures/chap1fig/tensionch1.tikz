@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[arrows=-triangle 45,black] (3.69543,4.35652) +(59:1.22302) arc (59:160:1.22302);
 \filldraw[black] (4.63333,4.66667) circle (0.06667cm);
 \filldraw[black] (2.76667,4.03333) circle (0.06667cm);

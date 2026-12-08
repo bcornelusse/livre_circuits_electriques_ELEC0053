@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (4.71111,8.71556) node[text=black,anchor=base] {$I_2$};
 \path (5.46,7.43111) node[text=black,anchor=base west] {$\frac{I_{1}+I_{2}}{2}$};
 \path (1.57556,7.43111) node[text=black,anchor=base east] {$\frac{I_{1}+I_{2}}{2}$};

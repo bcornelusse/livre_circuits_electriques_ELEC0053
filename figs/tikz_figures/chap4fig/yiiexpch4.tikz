@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (6.5,2.2) node[text=black,anchor=base] {Circuit};
 \path (6.5,2.63333) node[text=black,anchor=base] {passifie};
 \draw[black] (2.41556,2.90444) circle (0.33111cm);
@@ -19,7 +19,7 @@
 \path (5.6,1.76667) node[text=black,anchor=base] {+};
 \path (5.6,2.53333) node[text=black,anchor=base] {+};
 \path (5.52222,4.28) node[text=black,anchor=base] {-};
-\path (6.42444,3.17333) node[text=black,anchor=base] {${\bf G}_N$};
+\path (6.42444,3.17333) node[text=black,anchor=base] {$\mathbf{G}_N$};
 \path (4.12444,1.40667) node[text=black,anchor=base] {$i_{i}$};
 \path (3.57778,3.68889) node[text=black,anchor=base west] {$v_{j}=0$};
 \path (2.42,3.19556) node[text=black,anchor=base] {-};

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (8.82667,3.96444) node[text=black,anchor=base west] {$Z_{e2}=Z_{c2}$};
 \path (4.38,4.00444) node[text=black,anchor=base east] {$Z_{c2}$};
 \draw[arrows=-triangle 45,black] (8.66222,3.93333) -- (8.20444,3.93333);

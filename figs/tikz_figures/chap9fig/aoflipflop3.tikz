@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (3.62222,5.25556) node[text=black,anchor=base west] {P$_{2}(t=t_{2}^{+})$};
 \definecolor{penColor}{rgb}{0.56471,0,0.56471}
 \filldraw[penColor] (5.1,1.96667) ellipse (0.06667cm and 0.06667cm);

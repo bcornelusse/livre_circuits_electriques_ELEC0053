@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[arrows=-triangle 45,black] (4.42329,4.27166) +(-54:1.45015) arc (-54:-123:1.45015);
 \draw[black] (3.99556,3.66889) circle (0.33111cm);
 \path (3.92444,3.66889) node[text=black,anchor=base,rotate=90.0] {+};

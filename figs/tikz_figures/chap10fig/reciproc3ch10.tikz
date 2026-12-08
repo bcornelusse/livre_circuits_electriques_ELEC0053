@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (9.62444,3.02222) node[text=black,anchor=base west] {$u_{s2}$};
 \draw[arrows=-triangle 45,black] (3.07111,2.25111) -- (2.31333,2.25111);
 \draw[black] (3.22,2.42667) -- (3.22,3.48222);

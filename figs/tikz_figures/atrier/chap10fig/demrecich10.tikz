@@ -1,9 +1,9 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (4.46667,4.17333) node[text=black,anchor=base east] {$\hat{i}_1$};
-\path (6.94667,5.29111) node[text=black,anchor=base] {état électrique $\hat{\bf u}, \hat{\bf i}$};
+\path (6.94667,5.29111) node[text=black,anchor=base] {tat lectrique $\hat{\mathbf{u}}, \hat{\mathbf{i}}$};
 \draw[arrows=-triangle 45,black] (4.56222,3.77556) -- (4.56222,4.47778);
-\path (1.28889,5.29111) node[text=black,anchor=base] {état électrique ${\bf u}, {\bf i}$};
+\path (1.28889,5.29111) node[text=black,anchor=base] {tat lectrique $\mathbf{u}, \mathbf{i}$};
 \path (6.96444,4.21111) node[text=black,anchor=base] {Q};
 \path (1.23111,4.21111) node[text=black,anchor=base] {Q};
 \path (9.68889,4.18) node[text=black,anchor=base west] {$e_0$};

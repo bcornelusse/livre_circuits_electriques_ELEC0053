@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (2.48444,7.76889) ellipse (0.30222cm and 0.50222cm);
 \draw[black] (3.2,7.36222) ellipse (0.25556cm and 0.33333cm);
 \draw[black] (3.72889,6.95333) ellipse (0.17778cm and 0.21111cm);

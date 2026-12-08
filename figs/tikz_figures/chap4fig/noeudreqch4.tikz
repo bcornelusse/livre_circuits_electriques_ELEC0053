@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (1.95556,3.02222) node[text=black,anchor=base east] {$i_{sN1}$};
 \draw[arrows=-triangle 45,black] (2.41111,3.14444) -- (2.41111,2.68889);
 \draw[arrows=-triangle 45,black] (3.43333,3.7) -- (3.43333,3.24444);
@@ -23,7 +23,7 @@
 \path (5.75556,2.75556) node[text=black,anchor=base west] {$v_{N2}$};
 \path (5.82222,1.83333) node[text=black,anchor=base west] {$v_{N1}$};
 \path (3.14444,3.78889) node[text=black,anchor=base east] {$i_{sN2}$};
-\path (6.6,4.1) node[text=black,anchor=base] {${\bf G}_N$};
+\path (6.6,4.1) node[text=black,anchor=base] {$\mathbf{G}_N$};
 \draw[black] (2.41333,2.91333) circle (0.33111cm);
 \draw[black] (3.43556,3.46889) circle (0.33111cm);
 

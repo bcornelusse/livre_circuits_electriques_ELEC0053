@@ -1,763 +1,796 @@
 \chapter{Régimes transitoires}
 \label{cha:RLC}
 
-\textit{Ce chapitre s'intéresse à l'analyse de circuits comportant  des éléments linéaires et invariants $R$, $L$, $C$ et des sources indépendantes d'énergie.
-Nous traitons quelques problèmes simples, relatifs à des circuits
-localisés, linéaires et invariants du premier et du deuxième ordre, soumis à une excitation.
-Nous avons délibérément opté pour la résolution directe des équations intégro-différentielles\footnote{Une autre approche consiste à utiliser la transformée de Laplace, qui offre certains avantages, dont notamment la détermination des conditions initiales qui devient automatique.} régissant ces circuits, la détermination des constantes d'intégration s'obtenant à partir des conditions aux limites dictées par la physique des phénomènes. }
+\textit{Lorsqu'un circuit ne contient que des résistances et des sources, toute variation d'excitation ou basculement d'interrupteur produit une réponse instantanée. En présence d'éléments capables de stocker de l'énergie --- les condensateurs ($C$) et les bobines ($L$) --- cette transition n'est plus immédiate : le circuit passe progressivement d'un état d'équilibre à un autre à travers un \textbf{régime transitoire}.}
 
-\textit{Les phénomènes transitoires sont des variations de
-courant et/ou de tension dues à des variations brusques des tensions ou des
-courants des sources d'alimentation (réponse forcée), ou dues au fait que l'énergie emmagasinée dans les inductances (sous forme magnétostatique) et les condensateurs (sous forme électrostatique) est subitement relâchée et dissipée dans un circuit résistif (réponse libre).}
+\textit{Ce chapitre analyse les circuits localisés, linéaires et invariants du premier ordre ($RC$, $RL$) et du deuxième ordre ($RLC$). Nous privilégions la résolution directe des équations différentielles dans le domaine temporel\footnote{Une autre approche consiste à utiliser la transformée de Laplace, qui automatise notamment la prise en compte des conditions initiales.}, en nous appuyant constamment sur l'intuition physique et énergétique pour fixer les conditions initiales et vérifier les résultats.}
 
+\section{Pourquoi existe-t-il des régimes transitoires ?}
 
-\section{Propriétés des éléments L et C linéaires et invariants}
+\paragraph{Mémoire et énergie emmagasinée.}
+Au Chapitre~2, nous avons vu que la tension aux bornes d'un condensateur et le courant dans une inductance s'écrivent sous forme intégrale :
+\[
+u_C(t) = u_C(t_0) + \frac{1}{C}\int_{t_0}^t i_C(\tau)\,d\tau, \qquad
+i_L(t) = i_L(t_0) + \frac{1}{L}\int_{t_0}^t u_L(\tau)\,d\tau.
+\]
+Ces grandeurs résument toute «~l'histoire~» passée du composant jusqu'à l'instant $t_0$ : $C$ et $L$ sont des \textbf{éléments à mémoire}. Sur le plan physique, cette mémoire correspond à l'énergie électrostatique ou magnétostatique emmagasinée dans l'élément (Table~\ref{tab:energie_LC}).
 
-\paragraph{Mémoire. }$C$ et $L$ ont une mémoire.
-	Soit un condensateur excité par un courant $i(t)$. On a 
-	\[u(t)=\frac{1}{C}\int_{-\infty}^ti(x)dx\]
-	$u(t)$ dépend non seulement de $i$ à l'instant $t$ mais aussi de
-	$i(x)$ pour $x< t$, soit de toute «~l'histoire~» du système.
-	
-	On a aussi :
-	{\small \[u(t)=u(t_0)+\frac{1}{C}\int_{t_0}^t i(x)dx\]}
-	$u(t_0)$ résume tout le passé du système sur $[-\infty,t_0]$.
-		De même, pour une inductance excitée par une tension $u(t)$
-	\[
-	i(t)=\frac{1}{L}\int_{-\infty}^tu(x)dx, \qquad
-	i(t)=i(t_0)+\frac{1}{L}\int_{t_0}^tu(x)dx.\]
-
-\paragraph{Continuité de la tension aux bornes d'un condensateur.}
-	Si le courant $i(t)$ induit par un condensateur est borné 
-	$\forall t$, alors la tension aux bornes de ce condensateur est une grandeur continue.
-	Ceci découle de la relation 
-	\[u=\frac{1}{C}\int_{-\infty}^ti(x)dx.\]
-	$u$ ne peut varier de manière instantanée aux bornes d'un
-	condensateur.
-	Sinon, cela donne lieu à un courant infini (cas de l'impulsion de Dirac !).
-	Il faut donc éviter de mettre sous tension brusquement un condensateur, ou de le court-circuiter.
-
-	On suppose ici des \textbf{éléments idéaux}, c'est-à-dire \textbf{sans pertes} (voir point suivant). En tenant compte des pertes, le courant lors d'une mise sous tension brusque est très important, mais reste borné !
-	
-\paragraph{Continuité du courant dans une bobine.}
-	Si la tension $u(t)$ aux bornes d'une inductance est bornée $\forall t$, 
-	alors le courant dans cette inductance est une grandeur continue.
-	Ceci découle de la relation \[i=\frac{1}{L}\int_{-\infty}^tu(x)dx,\]
-	$i$ ne peut varier de manière instantanée aux bornes d'une inductance.
-	Sinon, il apparaît en théorie une tension infinie (cas de l'impulsion de Dirac !), et en pratique un arc de courant si on tente d'ouvrir le circuit.
-	Il faut donc en général prendre des mesures spéciales pour couper le courant dans un circuit inductif.
-
-\paragraph{$C$ et $L$ sont des éléments non dissipatifs.}
-	La puissance consommée par un condensateur est $$ 
-	p_C(t)=u(t)i(t)=Cu\frac{du}{dt}.$$
-	L'énergie fournie au condensateur dans l'intervalle $t_1$, $t_2$ est donc
-	\[w_C(t_1,t_2)=\int_{t_1}^{t_2}p(x)dx=\frac{1}{2}C(u^2(t_2)-u^2(t_1))\]
-	et est indépendante de la forme du signal $u(t)$ dans l'intervalle
-	$[t_1,t_2]$ ; 
-	$w_C(t_1,t_2)$ dépend seulement de la valeur de $u$ aux instants $t_1$ et $t_2$.
-	
-	Si l'on considère un signal $u$ périodique de période $T$, alors
-	\[w_C(t_1,t_1+T) = 0\]
-	Ceci implique que l'élément ne dissipe pas d'énergie : 
-	\begin{itemize}
-		\item durant une partie de la période, $p(t)>0$, le condensateur
-		stocke l'énergie qui lui est fournie,
-		\item durant le reste de la période, $p(t)<0$, le condensateur
-		restitue l'énergie qu'il a stockée.
-	\end{itemize}
-	Pour une inductance, on observe les mêmes propriétés :
-	\begin{align*}
-	p_L(t)&=Li\frac{di}{dt}\\
-	w_L(t_1,t_2)& =\frac{1}{2}L(i^2(t_2)-i^2(t_1))
-	\end{align*}
-	Et pour un signal périodique, on a donc également
-	\[w_L(t_1,t_1+T) = 0.\]
-	
-	
-\begin{testexample}[Bobine soumise à une excitation en courant.]
-Une inductance de 100 mH est alimentée par une source de courant délivrant un signal de courant de la forme (cf. Figure~\ref{fig:ex_ind}) :
-$$i(t)=
-	\left\{\begin{array}{ll}0 & t<0\\
-	10te^{-5t}& t>0
-	\end{array}\right.$$
-L'évolution de la tension est donnée par
-$$u(t)=
-	\left\{\begin{array}{ll} 0 & t<0\\
-	e^{-5t}(1-5t)& t>0
-	\end{array}\right.$$
-celle de la puissance par 
-$$p(t)=
-\left\{\begin{array}{ll}0 & t<0\\
-10t(1-5t)e^{-10t}& t>0
-\end{array}\right.$$
-et celle de l'énergie par 
-$$w(t)=
-\left\{\begin{array}{ll}0 & t<0\\
-5t^2e^{-10t}& t>0
-\end{array}\right.$$
-Dans l'intervalle $[0,0.2]$ s, l'inductance stocke une certaine énergie ;
-dans l'intervalle $[0.2,\infty]$ s, cette énergie est restituée.
-On a  :
-\begin{itemize}
-	\item $w(t) \geq 0 \quad \forall t$ : élément passif
-	\item $w(\infty)=0$ : finalement aucune énergie n'est dissipée.
-\end{itemize}
-\end{testexample}
-\begin{figure*}[bt]
-	\centering
-	\subfloat[Courant (excitation)]{\includegraphics[width=0.3\textwidth]{figs/figs_reg_trans/bobine_transitoire_courant.pdf}} 
-	\subfloat[Tension]{\includegraphics[width=0.3\textwidth]{figs/figs_reg_trans/bobine_transitoire_tension.pdf}} \\
-	\subfloat[Puissance]{\includegraphics[width=0.3\textwidth]{figs/figs_reg_trans/bobine_transitoire_puissance.pdf}} 
-	\subfloat[Énergie]{\includegraphics[width=0.3\textwidth]{figs/figs_reg_trans/bobine_transitoire_energie.pdf}}
-	\caption{Évolution des différentes grandeurs à travers ou aux bornes de la bobine en fonction du temps\label{fig:ex_ind}.}
-\end{figure*}
-	
-\paragraph{Énergie emmagasinée.}
-Soit un condensateur $C$ porté initialement (en $t=0$) au potentiel
-$V$.
-On le connecte à un circuit extérieur $\cal R$ et il reçoit durant l'intervalle
-$[0 , t_2]$, une quantité d'énergie :
-\[w_C(0,t_2)=\frac{1}{2}C(u^2(t_2)-V^2)\]
-Si $u(t_2)<V$, $w_C(0,t_2)<0$, cela  signifie que l'énergie emmagasinée
-initialement dans le condensateur est rendue au circuit extérieur $\cal
-R$.
-L'énergie maximale qui peut être extraite du condensateur est 
-\[\max|w_C(0,t_2)|=\frac{1}{2}CV^2.\]
-
-Il est donc essentiel de retenir les constatations de la Table~\ref{tab:energie_LC} 
-
-\begin{table}[h]
+\begin{table}[htb]
 	\caption{Énergie emmagasinée dans un condensateur ou dans une bobine.\label{tab:energie_LC}}
-	\begin{boxedminipage}{\linewidth}
-		L'énergie emmagasinée dans
+	\begin{modernbox}
+		L'énergie emmagasinée dans :
 		\begin{itemize}
-			\item un condensateur initialement porté au potentiel $V$ est $\frac{1}{2}CV^2$.
-			\item une inductance initialement parcourue par un courant $I$ est $\frac{1}{2}LI^2$.
+			\item un condensateur de capacité $C$ porté à la tension $V$ est $w_C = \frac{1}{2}CV^2$ ;
+			\item une inductance $L$ parcourue par un courant $I$ est $w_L = \frac{1}{2}LI^2$.
 		\end{itemize}
-	\end{boxedminipage}
+	\end{modernbox}
 \end{table}
+
+\paragraph{Continuité et conséquences pratiques.}
+Dans tout circuit réel, la puissance instantanée $p(t) = dw(t)/dt$ reste finie. L'énergie emmagasinée dans un condensateur ou une bobine ne peut donc pas varier de manière discontinue. On retrouve ainsi les deux règles fondamentales de continuité :
+\begin{itemize}
+	\item \textbf{Tension aux bornes d'un condensateur :} tant que le courant $i_C(t)$ reste borné, $u_C(t)$ est continue ($u_C(0^+) = u_C(0^-)$). Tenter d'imposer un saut de tension brutal (mise sous tension directe ou court-circuit d'un condensateur chargé) provoquerait en théorie une impulsion de courant infinie (Dirac) ; en pratique, le pic de courant n'est limité que par les résistances parasites des fils et de la source.
+	\item \textbf{Courant dans une bobine :} tant que la tension $u_L(t)$ reste bornée, $i_L(t)$ est continu ($i_L(0^+) = i_L(0^-)$). Ouvrir brusquement un circuit parcouru par un courant inductif provoquerait en théorie une tension infinie ; en pratique, il apparaît une forte surtension et un arc électrique aux bornes de l'interrupteur. C'est pourquoi on protège souvent les charges inductives (relais, moteurs) par une \emph{diode de roue libre} offrant un chemin au courant lors de l'ouverture.
+\end{itemize}
+
+\paragraph{Éléments non dissipatifs : stockage et restitution.}
+Sur un intervalle $[t_1, t_2]$, l'énergie échangée par un condensateur ou une bobine ne dépend que des états initial et final :
+\[
+w_C(t_1,t_2) = \frac{1}{2}C\big(u^2(t_2)-u^2(t_1)\big), \qquad
+w_L(t_1,t_2) = \frac{1}{2}L\big(i^2(t_2)-i^2(t_1)\big).
+\]
+Pour tout signal périodique de période $T$, le bilan sur une période est nul ($w(t_1, t_1+T) = 0$) : l'élément stocke de l'énergie lorsque $p(t) > 0$, puis la restitue intégralement au circuit lorsque $p(t) < 0$. L'exemple suivant illustre ce mécanisme sur un signal transitoire.
+
+\begin{testexample}[Bobine soumise à une impulsion de courant.]
+Une inductance $L = \SI{100}{\milli\henry}$ initialement relaxée est alimentée par une source de courant délivrant, pour $t > 0$ :
+\[
+i(t) = 10\,t\,e^{-5t}\;\text{A}.
+\]
+On en déduit successivement la tension, la puissance instantanée et l'énergie emmagasinée (Figure~\ref{fig:ex_ind}) :
+\begin{align*}
+u(t) &= L\frac{di}{dt} = e^{-5t}(1 - 5t)\;\text{V}, \\
+p(t) &= u(t)\,i(t) = 10\,t\,(1 - 5t)\,e^{-10t}\;\text{W}, \\
+w(t) &= \frac{1}{2}L\,i^2(t) = 5\,t^2\,e^{-10t}\;\text{J}.
+\end{align*}
+Physiquement, on observe deux phases distinctes autour de $t = \SI{0.2}{\second}$ (maximum du courant) :
+\begin{itemize}
+	\item pour $t \in [0 ; \SI{0.2}{\second}]$, le courant croît, $u(t) > 0$ et $p(t) > 0$ : la bobine \textbf{emmagasine} de l'énergie magnétique jusqu'à $w_{\max} = \SI{36.8}{\milli\joule}$ ;
+	\item pour $t > \SI{0.2}{\second}$, le courant décroît, $u(t)$ s'inverse ($u(t) < 0$) et $p(t) < 0$ : la bobine \textbf{restitue} intégralement cette énergie à la source.
+\end{itemize}
+À tout instant, $w(t) \geq 0$ (élément passif) et $\lim_{t\to\infty} w(t) = 0$ (aucune énergie dissipée).
+\end{testexample}
+
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			name=ax1,
+			width=0.45\textwidth, height=3.8cm,
+			axis lines=middle,
+			xlabel={$t$ (s)}, ylabel={$i(t)$ (A)},
+			xmin=0, xmax=1.05, ymin=0, ymax=0.88,
+			xtick={0,0.2,0.5,1.0},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (a) Courant $i(t)$},
+		]
+			\addplot[elecNavy, very thick, domain=0:1.0, samples=120] {10*x*exp(-5*x)};
+			\draw[dashed, gray] (axis cs:0.2,0) -- (axis cs:0.2,0.736);
+		\end{axis}
+
+		\begin{axis}[
+			name=ax2,
+			at={(ax1.east)}, anchor=west, xshift=1.4cm,
+			width=0.45\textwidth, height=3.8cm,
+			axis lines=middle,
+			xlabel={$t$ (s)}, ylabel={$u(t)$ (V)},
+			xmin=0, xmax=1.05, ymin=-0.22, ymax=1.1,
+			xtick={0,0.2,0.5,1.0},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (b) Tension $u(t)$},
+		]
+			\addplot[elecRed, very thick, domain=0:1.0, samples=120] {exp(-5*x)*(1-5*x)};
+			\draw[dashed, gray] (axis cs:0.2,-0.2) -- (axis cs:0.2,0.2);
+		\end{axis}
+
+		\begin{axis}[
+			name=ax3,
+			at={(ax1.south)}, anchor=north, yshift=-1.4cm,
+			width=0.45\textwidth, height=3.8cm,
+			axis lines=middle,
+			xlabel={$t$ (s)}, ylabel={$p(t)$ (W)},
+			xmin=0, xmax=1.05, ymin=-0.15, ymax=0.35,
+			xtick={0,0.2,0.5,1.0},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (c) Puissance $p(t)$},
+		]
+			\addplot[elecBlue, very thick, domain=0:1.0, samples=120] {10*x*(1-5*x)*exp(-10*x)};
+			\node[font=\scriptsize, elecBlue, right] at (axis cs:0.20,0.10) {stockage};
+			\node[font=\scriptsize, elecRed] at (axis cs:0.52,-0.15) {restitution};
+		\end{axis}
+
+		\begin{axis}[
+			name=ax4,
+			at={(ax2.south)}, anchor=north, yshift=-1.4cm,
+			width=0.45\textwidth, height=3.8cm,
+			axis lines=middle,
+			xlabel={$t$ (s)}, ylabel={$w(t)$ (mJ)},
+			xmin=0, xmax=1.05, ymin=0, ymax=44,
+			xtick={0,0.2,0.5,1.0},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (d) Énergie $w(t)$},
+		]
+			\addplot[darkgreen, very thick, domain=0:1.0, samples=120] {5000*x*x*exp(-10*x)};
+			\draw[dashed, gray] (axis cs:0.2,0) -- (axis cs:0.2,36.8);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Évolution des grandeurs électriques et énergétiques aux bornes de la bobine de \SI{100}{\milli\henry} excitée par $i(t) = 10\,t\,e^{-5t}$.\label{fig:ex_ind}}
+\end{figure}
 
 
 \section{Les circuits du premier ordre}
-\subsection{Circuit RC}
-\begin{figure}[htb]
-\centering
-\input{figs/tikz_figures/chap5fig/rcseriech7.tikz}
-\caption{Circuit illustrant les réponses forcées et libres d'un circuit RC.}
-\label{fig:rcserie}
-\end{figure}
-Soit le circuit de la Figure~\ref{fig:rcserie}.
+
+Un circuit est dit du \textbf{premier ordre} lorsqu'il ne comporte qu'un seul élément réactif indépendant ($C$ ou $L$). Son évolution est alors régie par une équation différentielle linéaire du premier ordre, dont la dynamique est entièrement caractérisée par une \emph{constante de temps} $\tau$.
+
+\subsection{Circuit \texorpdfstring{$RC$}{RC}}
+
+Considérons le circuit commuté de la Figure~\ref{fig:rcserie}, comportant un condensateur $C$, une source de tension continue $V_s$ et deux résistances $R_s$ et $R$ :
 \begin{enumerate}
-	\item Si l'interrupteur bascule en position 1 : {\em réponse forcée}, le 
-	condensateur se charge. Porté finalement  au potentiel $V_s$, il emmagasine une
-	énergie
-	\[w_C=\frac{1}{2}CV_s^2\]
-	\item Si maintenant l'interrupteur bascule en position 2 : {\em réponse libre}, le condensateur se décharge, l'énergie emmagasinée dans $C$ est progressivement relâchée et dissipée dans la résistance.
+	\item \textbf{Position 1 (réponse forcée) :} la source charge le condensateur jusqu'à $u(\infty) = V_s$, où il emmagasine l'énergie $w_C = \frac{1}{2}CV_s^2$.
+	\item \textbf{Position 2 (réponse libre) :} la source est déconnectée et le condensateur se décharge dans la résistance $R$, qui dissipe progressivement l'énergie stockée.
 \end{enumerate}
 
+\begin{figure}[htb]
+	\centering
+	\input{figs/tikz_figures/chap5fig/rcseriech7.tikz}
+	\caption{Circuit illustrant les réponses forcée (position~1) et libre (position~2) d'un circuit $RC$.}
+	\label{fig:rcserie}
+\end{figure}
 
 \paragraph{Charge du condensateur : réponse forcée.}
 \begin{marginfigure}
 	\centering
 	\input{figs/tikz_figures/chap5fig/rcforceech7.tikz}
-	\caption{Partie gauche de la figure \ref{fig:rcserie}}
+	\caption{Circuit $RC$ en charge (position~1 de la Figure~\ref{fig:rcserie}).}
 \end{marginfigure}
-On suppose le condensateur initialement relaxé (il ne porte aucune énergie).
-En $t=0$, l'interrupteur bascule en position 1 (cf. Figure~\ref{fig:rcserie}).
-Pour $t<0$, $u(t)=0$.
-Ensuite, en appliquant la PLK au nœud $1$, on a 
-$$C\frac{du}{dt}+\frac{u-V_s}{R_s}=0,$$
-ou encore 
-$$\frac{du}{dt}+\frac{u}{CR_s}=\frac{V_s}{CR_s}.$$
-Il s'agit d'une équation différentielle du premier ordre à coefficients constants, qui admet une solution du type
-\[u(t)=Ke^{-t/\tau_s}+V_s.\]
-Reste à déterminer la constante $K$. Or, $u(0-)=0$, donc $u(0+)=0$ par continuité de $u$ et finalement 
-$$ K=-V_s$$
-Il vient finalement (cf. Figure \ref{fig:RC_u})
+Supposons le condensateur initialement déchargé ($u(0^-) = 0$) et basculons l'interrupteur en position~1 à $t = 0$. En appliquant la PLK au nœud~1 pour $t > 0$, on obtient :
+\[
+C\frac{du}{dt} + \frac{u - V_s}{R_s} = 0
+\quad \Longleftrightarrow \quad
+\tau_s\frac{du}{dt} + u = V_s,
+\quad \text{avec } \tau_s = R_s C.
+\]
+La solution générale de cette équation différentielle à coefficients constants est de la forme :
+\[
+u(t) = K e^{-t/\tau_s} + V_s.
+\]
+La continuité de la tension aux bornes du condensateur impose $u(0^+) = u(0^-) = 0$, soit $K + V_s = 0 \implies K = -V_s$. Il vient donc, pour $t > 0$ :
 \begin{center}
-	\fbox{
-		$u(t)=V_s(1- e^{-t/\tau_s}),\qquad 
-		t > 0$}
+	\fbox{$u(t) = V_s\big(1 - e^{-t/\tau_s}\big), \qquad i(t) = C\frac{du}{dt} = \frac{V_s}{R_s}\,e^{-t/\tau_s}.$}
 \end{center}
-\begin{figure}[tb]
-	\centering
-	\includegraphics[width=0.7\textwidth]{figs/figs_reg_trans/RC_rep_forcee.pdf}
-	\caption{Réponse forcée d'un circuit RC: tension. \label{fig:RC_u}}
-\end{figure}
-On peut également réécrire l'évolution de $u(t)$ pour mettre en évidence le \textit{régime permanent}, et le \textit{régime transitoire}: 
-\begin{eqnarray*}
-	u(t)& = & V_s - V_s e^{-t/\tau_s}\\
-	& = & \text{régime permanent (DC)~} + \text{~régime transitoire}.
-\end{eqnarray*}
+On reconnaît la superposition du \textbf{régime permanent} ($V_s$, atteint asymptotiquement) et du \textbf{régime transitoire} ($-V_s e^{-t/\tau_s}$, qui s'éteint exponentiellement). Contrairement à la tension, le courant n'est pas tenu d'être continu et saute instantanément de $i(0^-) = 0$ à $i(0^+) = V_s/R_s = i_0$ : à $t = 0^+$, le condensateur déchargé ($u = 0$) se comporte momentanément comme un court-circuit.
 
-La \textit{constante de temps} $\tau_s=R_s C$ caractérise la vitesse de la
-charge. Au-delà de $5\tau_s$, le régime transitoire est négligeable et
-$u(t)\simeq V_s$.
-Quant au courant de charge, on le déduit simplement (cf. Figure~\ref{fig:RC_i})
-\[i(t)=C\frac{du}{dt}=\frac{V_s}{R_s}e^{-t/\tau_s}\]
-\[i(0-)=0,\quad i(0+)=\frac{V_s}{R_s}=i_0.\]
-\begin{figure}[ht]
+La \textbf{constante de temps} $\tau_s = R_s C$ (en secondes) fixe l'échelle de temps de la charge (Figure~\ref{fig:RC_u}) :
+\begin{itemize}
+	\item la tangente à l'origine de $u(t)$ a pour pente $V_s/\tau_s$ et coupe l'asymptote $u = V_s$ en $t = \tau_s$ ;
+	\item à $t = \tau_s$, le condensateur atteint $1 - e^{-1} \simeq \SI{63.2}{\%}$ de sa charge finale ;
+	\item à $t = 5\tau_s$, il atteint $1 - e^{-5} \simeq \SI{99.3}{\%}$ de $V_s$ : le régime transitoire est pratiquement terminé.
+\end{itemize}
+
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.6\textwidth]{figs/figs_reg_trans/RC_courant_charge.pdf}
-	\caption{Réponse forcée d'un circuit RC: courant.\label{fig:RC_i}}
+	\begin{tikzpicture}
+		\begin{axis}[
+			name=rcu,
+			width=0.46\textwidth, height=4.4cm,
+			axis lines=middle,
+			xlabel={$t / \tau_s$}, ylabel={$u(t) / V_s$},
+			xmin=0, xmax=5.6, ymin=0, ymax=1.18,
+			xtick={0,1,2,3,4,5},
+			ytick={0,0.632,1},
+			yticklabels={$0$,$0{,}632$,$1$},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (a) Tension $u(t)/V_s$},
+		]
+			\addplot[elecNavy, very thick, domain=0:5.5, samples=100] {1 - exp(-x)};
+			\addplot[dashed, elecRed, thick, domain=0:1.25] {x};
+			\addplot[dashed, elecBlue] coordinates {(0,1) (5.5,1)};
+			\draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,1);
+			\draw[dotted, gray] (axis cs:0,0.632) -- (axis cs:1,0.632);
+			\fill[elecNavy] (axis cs:1,0.632) circle (2pt);
+			\fill[elecRed] (axis cs:1,1) circle (2pt);
+			\node[font=\scriptsize, elecRed, below right] at (axis cs:0.42,0.44) {tangente en $0$};
+		\end{axis}
+
+		\begin{axis}[
+			name=rci,
+			at={(rcu.east)}, anchor=west, xshift=1.3cm,
+			width=0.46\textwidth, height=4.4cm,
+			axis lines=middle,
+			xlabel={$t / \tau_s$}, ylabel={$i(t) / i_0$},
+			xmin=0, xmax=5.6, ymin=0, ymax=1.18,
+			xtick={0,1,2,3,4,5},
+			ytick={0,0.368,1},
+			yticklabels={$0$,$0{,}368$,$1$},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (b) Courant $i(t)/i_0$},
+		]
+			\addplot[elecRed, very thick, domain=0:5.5, samples=100] {exp(-x)};
+			\addplot[dashed, elecNavy, thick, domain=0:1.1] {1 - x};
+			\draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,0.368) -- (axis cs:0,0.368);
+			\fill[elecRed] (axis cs:1,0.368) circle (2pt);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Réponse forcée normalisée d'un circuit $RC$ ($i_0 = V_s/R_s$, $\tau_s = R_s C$). \label{fig:RC_u}\label{fig:RC_i}}
 \end{figure}
 
-\paragraph{Bilan énergétique.}
-On peut s'intéresser au bilan énergétique de l'opération de charge avec ce circuit:
+\paragraph{Bilan énergétique et paradoxe de la charge.}
+Calculons les énergies mises en jeu sur $[0, \infty[$ lors de la charge à tension constante $V_s$ :
 \begin{enumerate}
-	\item 	Énergie dissipée dans la résistance $R_s$ :
-	\[p_R(t)=\frac{V_s^2}{R_s}e^{-2t/R_sC}, \quad w_R(\infty)=\int_0^\infty
-	p_R(t)dt= \frac{V_s^2C}{2}\]
-	Cette quantité est indépendante de $R_s$ !
-	\item Énergie emmagasinée dans le condensateur :
-	\[p_C(t)=\frac{V_s^2}{R_s}e^{-t/R_sC}(1-e^{-t/R_sC}), \quad 
-	w_C(\infty)=\int_0^\infty
-	p_C(t)dt= \frac{V_s^2C}{2} = w_R \text{~!!}\]
-	\item Énergie fournie par la source :\\
-	\[w_V=w_R+w_C=V_s\int_0^\infty i(t)dt=V_s^2C\]
-	\item Le \textit{rendement} de l'opération de charge est  $\eta=\frac{w_C}{w_V}=0.5$, indépendant de $R_s$ et de $C$ !
+	\item Énergie dissipée dans $R_s$ :
+	\[
+	w_R(\infty) = \int_0^\infty R_s\,i^2(t)\,dt = \int_0^\infty \frac{V_s^2}{R_s}e^{-2t/\tau_s}\,dt = \frac{1}{2}CV_s^2.
+	\]
+	\item Énergie stockée dans le condensateur :
+	\[
+	w_C(\infty) = \frac{1}{2}CV_s^2 = w_R(\infty).
+	\]
+	\item Énergie totale fournie par la source : $w_V = w_R(\infty) + w_C(\infty) = CV_s^2$.
 \end{enumerate}
+Le rendement de la charge sous tension constante vaut donc $\eta = \frac{w_C}{w_V} = \SI{50}{\%}$, \textbf{indépendamment de $R_s$ et de $C$}. Diminuer $R_s$ accélère la charge (courant initial plus élevé) mais ne réduit pas les pertes totales : la moitié de l'énergie fournie par la source est toujours perdue par effet Joule dans la résistance (ou rayonnée par le circuit si $R_s \to 0$). Pour charger un condensateur avec un meilleur rendement, on utilise plutôt une source de courant ou un convertisseur à découpage.
 
-\paragraph{Décharge du condensateur, réponse libre.}
+\paragraph{Décharge du condensateur : réponse libre.}
 \begin{marginfigure}
 	\centering
 	\input{figs/tikz_figures/chap5fig/rclibrech7.tikz}
-	\caption{Partie droite de la figure \ref{fig:rcserie}.}
+	\caption{Circuit $RC$ en décharge (position~2).}
 \end{marginfigure}
-Après un temps suffisamment long (supposé infini, donc $u(t)= V_s$),
-l'interrupteur bascule en position $2$. Soit $t=0$ cet instant. On a alors
-\[C\frac{du}{dt}+\frac{u}{R}=0,\]
-ou encore 
-\[\frac{du}{u}=-\frac{dt}{RC}\]
-et donc
-\[u(t)=Ke^{-t/RC}=Ke^{-t/\tau}.\]
-On détermine la constante $K$ en utilisant le fait que $u(0-)=V_s$, donc $u(0+)=V_s$ par continuité de $u$, et $K=V_s$.
-On a donc finalement
+Une fois le condensateur chargé à $V_s$, basculons l'interrupteur en position~2 à un nouvel instant pris comme origine $t = 0$. La PLK donne l'équation homogène :
+\[
+C\frac{du}{dt} + \frac{u}{R} = 0
+\quad \Longleftrightarrow \quad
+\tau\frac{du}{dt} + u = 0,
+\quad \text{avec } \tau = RC.
+\]
+Par continuité de la tension, $u(0^+) = u(0^-) = V_s$, d'où pour $t > 0$ (Figure~\ref{fig:RC_decharge}) :
 \begin{center}
-	\fbox{
-		$u(t)=V_s e^{-t/RC}\,, \quad i(t)=\frac{V_s}{R}e^{-t/RC} \, , \qquad  t> 0$}
+	\fbox{$u(t) = V_s e^{-t/\tau}, \qquad i(t) = \frac{V_s}{R}e^{-t/\tau}.$}
 \end{center}
 \begin{marginfigure}
-\centering
-\includegraphics[width=0.98\textwidth]{figs/figs_reg_trans/RC_tension_decharge.pdf}
-\caption{Réponse libre d'un circuit RC: tension.}
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=\linewidth, height=3.8cm,
+			axis lines=middle,
+			xlabel={$t/\tau$}, ylabel={$u/V_s$},
+			xmin=0, xmax=5.4, ymin=0, ymax=1.15,
+			xtick={0,1,5},
+			ytick={0,0.368,1},
+			yticklabels={$0$,$0{,}368$,$1$},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+		]
+			\addplot[elecNavy, very thick, domain=0:5.2, samples=80] {exp(-x)};
+			\addplot[dashed, elecRed, thick, domain=0:1.05] {1 - x};
+			\draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,0.368) -- (axis cs:0,0.368);
+			\fill[elecNavy] (axis cs:1,0.368) circle (2pt);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Réponse libre d'un circuit $RC$ : décroissance exponentielle.\label{fig:RC_decharge}}
 \end{marginfigure}
-On peut à nouveau définir la constante de temps comme
-\begin{center}
-	\fbox{$\tau=RC$}
-\end{center}
-\begin{itemize}
-	\item après $\tau$ s, la tension est réduite d'un facteur $e$ ($\simeq 0.368 V_s$)
-	\item après $5\tau$ s, la tension est réduite à moins de $1$\% de sa valeur initiale
-	\item $\frac{V_s}{\tau}$ = la pente de la tangente en $t=0$ de la courbe $u(t)$ 
-	\item $-\frac{1}{\tau}$, la racine du polynôme caractéristique, est  appelée la {\em fréquence naturelle}   du circuit.
-\end{itemize}
-La puissance absorbée par la résistance est
-\[p(t)=Ri^2(t)=\frac{V_s^2}{R}e^{-2t/\tau} \, > \, 0 \quad \forall t\]
-L'énergie dissipée dans l'intervalle $[0,t]$ est
-\[w(t)=\int_0^t p(x)dx=\int_0^t\frac{V_s^2}{R}e^{-2x/\tau}dx=\frac{1}{2}CV_s^2(1-e^{-2t/\tau}),\]
-et 
-\[\lim_{t\rightarrow \infty}w(t)=\frac{1}{2}CV_s^2.\]
-L'énergie initialement emmagasinée dans le condensateur est
-finalement entièrement dissipée dans la résistance  à une vitesse
-fixée par la constante de temps $\tau$.
+La racine du polynôme caractéristique, $s = -1/\tau = -1/(RC)$, est appelée la \textbf{fréquence naturelle} du circuit. La totalité de l'énergie initialement stockée ($\frac{1}{2}CV_s^2$) est dissipée dans $R$ à une vitesse dictée par $\tau = RC$.
 
-
-Intéressons-nous maintenant au cas où le condensateur est mis sous tension brusque alors qu'il est initialement chargé.
-En $t=0$, le condensateur porte une charge initiale
-$q_0$, c'est-à-dire présente une d.d.p. $u_0=q_0/C$, et 
+\paragraph{Condensateur initialement chargé.}
 \begin{marginfigure}
-\centering
-\input{figs/tikz_figures/chap5fig/rcforceech7.tikz}
-\caption{Partie gauche de la figure \ref{fig:rcserie}.}
+	\centering
+	\input{figs/tikz_figures/chap5fig/equivacch7.tikz}
+	\caption{Modélisation d'un condensateur initialement chargé.}
 \end{marginfigure}
-\begin{eqnarray*}
-	V_s & =& R_si+\frac{1}{C}\int_{-\infty}^t i\,  dx\\
-	& = & R_s i+u_0+\frac{1}{C}\int_{0}^t i\,  dx
-\end{eqnarray*}
-\begin{marginfigure}
-\centering
-\input{figs/tikz_figures/chap5fig/equivacch7.tikz}
-\caption{Modélisation d'un condensateur initialement chargé.}
-\end{marginfigure}
-Le condensateur initialement chargé peut être remplacé par un
-condensateur initialement relaxé en série avec une source de tension
-constante $u_0$.
-On peut vérifier que la tension aux bornes du condensateur est donnée par :
-\begin{align*}
-	u(t) & = V_s(1- e^{-t/\tau_s}) + u_0 e^{-t/\tau_s} \\ 
-	&= \text{réponse forcée~}+ \text{~réponse libre}.
-\end{align*}
+Si le condensateur porte déjà une tension initiale $u(0^-) = u_0$ lorsque la source $V_s$ est appliquée (position~1), on peut décomposer sa relation intégrale en :
+\[
+u(t) = u_0 + \frac{1}{C}\int_0^t i(\tau)\,d\tau,
+\]
+ce qui équivaut à un condensateur initialement relaxé en série avec une source de tension constante $u_0$. Par linéarité, la réponse totale est simplement la somme de la réponse forcée (à partir de zéro) et de la réponse libre (à partir de $u_0$) :
+\[
+u(t) = \underbrace{V_s\big(1 - e^{-t/\tau_s}\big)}_{\text{réponse forcée}} + \underbrace{u_0\,e^{-t/\tau_s}}_{\text{réponse libre}} = V_s + (u_0 - V_s)\,e^{-t/\tau_s}.
+\]
 
+\subsection{Circuit \texorpdfstring{$RL$}{RL} : dualité avec le circuit \texorpdfstring{$RC$}{RC}}
 
-\subsection{Circuit RL}
-
-\begin{figure}[htb]
-\centering
-\input{figs/tikz_figures/chap5fig/rlseriech7.tikz}
-\caption{Circuit illustrant les réponses forcées et libres d'un circuit RL.}
-\label{figRLserie}
-\end{figure}
-Soit le circuit de la Figure~\ref{figRLserie}.
+Le circuit $RL$ de la Figure~\ref{figRLserie} est le \textbf{dual} exact du circuit $RC$ : les rôles de la tension $u$ et du courant $i$ sont échangés ($C \leftrightarrow L$, $R \leftrightarrow 1/R$). L'inductance oppose une «~inertie magnétique~» aux variations brusques de courant :
 \begin{enumerate}
-	\item Si l'interrupteur bascule en position 1 : {\em réponse forcée}, un
-	courant dans l'inductance s'établit : $i_{\infty}=\frac{V_s}{R_s}$. L'énergie
-	magnétique emmagasinée vaut :
-	\[w_L=\frac{1}{2}Li_{\infty}^2\]
-	\item Si maintenant l'interrupteur bascule en position 2 : {\em réponse libre}, l'énergie
-	emmagasinée dans $L$ est progressivement relâchée et dissipée dans la
-	résistance.
+	\item \textbf{Position 1 (réponse forcée) :} le courant s'établit progressivement jusqu'à $i_\infty = \frac{V_s}{R_s}$ (où $L$ se comporte en régime continu comme un court-circuit), stockant l'énergie $w_L = \frac{1}{2}Li_\infty^2$.
+	\item \textbf{Position 2 (réponse libre) :} la source est retirée et le courant décroît en dissipant l'énergie magnétique dans $R$.
 \end{enumerate}
 
+\begin{figure}[htb]
+	\centering
+	\input{figs/tikz_figures/chap5fig/rlseriech7.tikz}
+	\caption{Circuit illustrant les réponses forcée (position~1) et libre (position~2) d'un circuit $RL$.}
+	\label{figRLserie}
+\end{figure}
 
 \paragraph{Établissement du courant : réponse forcée.}
-On suppose l'inductance initialement relaxée. En $t=0$,
-l'interrupteur bascule en position 1. Le système répond donc à un échelon de tension.
 \begin{marginfigure}
-\centering
-\resizebox{\linewidth}{!}{\input{figs/figs_reg_trans/RL_reponse_forcee.tikz}}
-\caption{Réponse forcée d'un circuit RL.}
+	\centering
+	\resizebox{\linewidth}{!}{\input{figs/figs_reg_trans/RL_reponse_forcee.tikz}}
+	\caption{Circuit $RL$ en réponse forcée.}
 \end{marginfigure}
-Pour $t<0$, $i(t)=0$. Ensuite par la SLK dans la maille d'intérêt, 
-\[L\frac{di}{dt}+R_s\, i=V_s,\]
-ou encore 
-\[i(t)=Ke^{-t/\tau_s}+\frac{V_s}{R_s}.\]
-Pour déterminer la constante $K$, on sait que 
-$i(0-)=0$, donc $i(0+)=0$ par continuité de $i$, et 
+L'inductance étant initialement relaxée ($i(0^-) = 0$), on bascule en position~1 à $t = 0$. La SLK dans la maille donne :
+\[
+L\frac{di}{dt} + R_s\,i = V_s
+\quad \Longleftrightarrow \quad
+\tau_s\frac{di}{dt} + i = i_\infty,
+\quad \text{avec } \tau_s = \frac{L}{R_s}, \; i_\infty = \frac{V_s}{R_s}.
+\]
+Par continuité du courant dans l'inductance, $i(0^+) = i(0^-) = 0$, d'où pour $t > 0$ (Figure~\ref{fig:RL_forcee}) :
 \begin{center}
-	\fbox{
-		$i(t)=\frac{V_s}{R_s}(1- e^{-t/\tau_s})=i_{\infty}(1-
-		e^{-t/\tau_s})\quad t>0$}
-	
-	$\lim_{t\rightarrow \infty}i(t)=\frac{V_s}{R_s}=i_{\infty}$
+	\fbox{$i(t) = i_\infty\big(1 - e^{-t/\tau_s}\big), \qquad u(t) = L\frac{di}{dt} = V_s\,e^{-t/\tau_s}.$}
 \end{center}
-\begin{figure}[h]
+À $t = 0^+$, l'inductance s'oppose à l'apparition du courant ($i(0^+) = 0$) et supporte donc toute la tension de la source ($u(0^+) = V_s$), comme un circuit ouvert. Au contraire, lorsque $t \gg 5\tau_s$, $u(t) \to 0$ et l'inductance se comporte comme un fil idéal (court-circuit).
+
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.6\textwidth]{figs/figs_reg_trans/RL_courant_reponse_forcee.pdf}
-	\caption{Réponse forcée d'un circuit RL, courant.}
-\end{figure}
-L'inductance ``freine'' l'établissement  du courant.
-La rapidité de cet établissement  est dictée par la constante
-de temps $\tau_s=\frac{L}{R_s}$.
-\begin{eqnarray*}
-	i(t)& =& i_{\infty}(1- e^{-t/\tau_s})\\
-	& = & i_{\infty} - i_{\infty} e^{-t/\tau_s}\\
-	& = & \text{régime permanent (DC)~} + \text{~régime transitoire}
-\end{eqnarray*}
-La tension aux bornes de l'inductance est 
-\[u(t)=L\frac{di}{dt}=V_s e^{-t/\tau_s}, \]
-avec
-\[u(0-)=0\quad u(0+)=V_s.\]
-\begin{figure}[h]
-	\centering
-	\includegraphics[width=0.6\textwidth]{figs/figs_reg_trans/RL_tension_reponse_forcee.pdf}
-	\caption{Réponse forcée d'un circuit RL, tension.}
+	\begin{tikzpicture}
+		\begin{axis}[
+			name=rli,
+			width=0.46\textwidth, height=4.2cm,
+			axis lines=middle,
+			xlabel={$t / \tau_s$}, ylabel={$i(t) / i_\infty$},
+			xmin=0, xmax=5.6, ymin=0, ymax=1.18,
+			xtick={0,1,2,3,4,5},
+			ytick={0,0.632,1},
+			yticklabels={$0$,$0{,}632$,$1$},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (a) Courant $i(t)/i_\infty$},
+		]
+			\addplot[elecNavy, very thick, domain=0:5.5, samples=100] {1 - exp(-x)};
+			\addplot[dashed, elecRed, thick, domain=0:1.2] {x};
+			\addplot[dashed, elecBlue] coordinates {(0,1) (5.5,1)};
+			\draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,0.632) -- (axis cs:0,0.632);
+			\fill[elecNavy] (axis cs:1,0.632) circle (2pt);
+		\end{axis}
+
+		\begin{axis}[
+			name=rlu,
+			at={(rli.east)}, anchor=west, xshift=1.3cm,
+			width=0.46\textwidth, height=4.2cm,
+			axis lines=middle,
+			xlabel={$t / \tau_s$}, ylabel={$u(t) / V_s$},
+			xmin=0, xmax=5.6, ymin=0, ymax=1.18,
+			xtick={0,1,2,3,4,5},
+			ytick={0,0.368,1},
+			yticklabels={$0$,$0{,}368$,$1$},
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (b) Tension $u(t)/V_s$},
+		]
+			\addplot[elecRed, very thick, domain=0:5.5, samples=100] {exp(-x)};
+			\draw[dotted, gray] (axis cs:1,0) -- (axis cs:1,0.368) -- (axis cs:0,0.368);
+			\fill[elecRed] (axis cs:1,0.368) circle (2pt);
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Réponse forcée normalisée d'un circuit $RL$ ($i_\infty = V_s/R_s$, $\tau_s = L/R_s$). \label{fig:RL_forcee}}
 \end{figure}
 
-\paragraph{Réponse libre.}
+\paragraph{Réponse libre et courant initial.}
 \begin{marginfigure}
 	\centering
 	\resizebox{\linewidth}{!}{\input{figs/figs_reg_trans/RL_reponse_libre.tikz}}
-	\caption{Réponse libre d'un circuit RL.}
+	\caption{Circuit $RL$ en réponse libre.}
 \end{marginfigure}
-Après un temps suffisamment long (supposé infini, $i(t)= \frac{V_s}{R_s}=i_{\infty}$),
-l'interrupteur bascule en position 2. Soit $t=0$ cet instant.
-On a 
-\[L\frac{di}{dt}+R\, i=0\]
-\[\frac{di}{i}=-\frac{R\,dt}{L}\]
-\[i(t)=Ke^{-(R/L)t}=Ke^{-t/\tau}\]
-Détermination de la constante K :
-\begin{itemize}
-	\item $i(0-)=i_{\infty}\quad \rightarrow \quad i(0+)=i_{\infty}$ (continuité de $i$)
-	\item $u(0-)=0,\quad u(0+)=R\, i_{\infty}$
-\end{itemize}
+Lorsque l'interrupteur bascule en position~2 avec un courant initial $i(0^-) = i_\infty$, l'équation homogène $L\frac{di}{dt} + R\,i = 0$ (constante de temps $\tau = L/R$, fréquence naturelle $-R/L$) donne, par continuité $i(0^+) = i_\infty$ :
 \begin{center}
-	\fbox{
-		$i(t)=i_{\infty}e^{-(R/L)t},\qquad u(t)=- R\, i_{\infty} e^{-(R/L)t} \quad t>0$}
+	\fbox{$i(t) = i_\infty\,e^{-t/\tau}, \qquad u(t) = -R\,i_\infty\,e^{-t/\tau} \quad (t > 0).$}
 \end{center}
-
-\begin{marginfigure}
-\centering
-\includegraphics[width=0.98\textwidth]{figs/figs_reg_trans/RL_courant_reponse_libre.pdf}
-\caption{Réponse libre d'un circuit RL: courant.}
-\end{marginfigure}
-La constante de temps est 
-$$\boxed{\tau=\frac{L}{R}}$$
-\[i(t)=i_{\infty} e^{-t/\tau}\]
-\[u(t)=i_{\infty}\, Re^{-t/\tau}\]
-La fréquence naturelle du circuit est  $-\frac{1}{\tau}=-\frac{R}{L}$
-
-
-En ce qui concerne l'énergie dissipée dans la résistance, la puissance absorbée par la résistance vaut
-\[p(t)=Ri^2(t)=R\, i_{\infty}^2 e^{-2t/\tau} \, > \, 0 \quad \forall t.\]
-Donc l'énergie dissipée dans l'intervalle $[0,t]$ est 
-\[w(t)=\int_0^t p(x)dx=\frac{1}{2}L\,i_{\infty}^2(1-e^{-2t/\tau})\]
-\[\lim_{t\rightarrow \infty}w(t)=\frac{1}{2}L\, i_{\infty}^2\]
-L'énergie initialement emmagasinée dans l'inductance est
-finalement entièrement dissipée dans la résistance à une vitesse
-fixée par la constante de temps $\tau$.
-
+Notez le changement de signe de la tension : $u(0^+) = -R\,i_\infty$ (en convention récepteur sur $L$), car la bobine agit désormais en générateur pour entretenir le courant dans $R$ jusqu'à épuisement de son énergie $\frac{1}{2}Li_\infty^2$.
 \begin{marginfigure}
 	\centering
 	\input{figs/tikz_figures/chap5fig/equivalch7.tikz}
-	\caption{Modélisation d'une inductance initialement parcourue par un courant.}
+	\caption{Modélisation d'une inductance parcourue par un courant initial $i_0$.}
 \end{marginfigure}
-Si on s'intéresse à l'établissement du courant dans une inductance parcourue par un courant initial $i_0$, on a
-\begin{eqnarray*}
-	\frac{V_s}{R_s} & =& \frac{u}{R_s}+\frac{1}{L}\int_{-\infty}^t u\,  dx\\
-	& = & \frac{u}{R_s}+i_0+\frac{1}{L}\int_{0}^t u\,  dx
-\end{eqnarray*}
-L'inductance initialement parcourue par un courant peut être remplacée par une
-inductance initialement relaxée en parallèle avec une source de courant
-constante $i_0$.
-On peut vérifier que le courant parcourant l'inductance est donné par 
-\begin{eqnarray*}
-	i(t) & = & \frac{V_s}{R_s}(1- e^{-t/\tau_s}) + i_0 e^{-t/\tau_s}= 
-	\text{réponse forcée~}+ \text{~réponse libre}.
-\end{eqnarray*}
+Plus généralement, si l'inductance est parcourue par un courant initial $i_0$ lors du passage en position~1, elle équivaut à une inductance relaxée en parallèle avec une source de courant $i_0$, et la réponse totale vaut :
+\[
+i(t) = \underbrace{\frac{V_s}{R_s}\big(1 - e^{-t/\tau_s}\big)}_{\text{réponse forcée}} + \underbrace{i_0\,e^{-t/\tau_s}}_{\text{réponse libre}} = i_\infty + (i_0 - i_\infty)\,e^{-t/\tau_s}.
+\]
 
+\begin{testexample}[Protection d'un interrupteur par diode de roue libre.]
+Un relais de résistance interne $R = \SI{120}{\ohm}$ et d'inductance $L = \SI{100}{\milli\henry}$ est alimenté par une source $V_s = \SI{12}{\volt}$ via un interrupteur $K$ (Figure~\ref{fig:roue_libre}). Une diode idéale $D$ (\emph{diode de roue libre}) est placée en antiparallèle aux bornes de la bobine.
+
+\begin{center}
+	\begin{circuitikz}[american voltages, scale=0.9, transform shape]
+		\draw (0,0) to[V, v=$V_s$, invert] (0,2.6)
+			to[nos, l=$K$] (2.0,2.6) -- (4.2,2.6)
+			to[R, l=$R$, i=$i_L$, *-*] (4.2,1.3)
+			to[L, l=$L$] (4.2,0) -- (0,0);
+		% Diode de roue libre en antiparallèle (cathode en haut)
+		\draw (2.2,0) to[diode, l=$D$, i=$i_D$, *-*] (2.2,2.6);
+	\end{circuitikz}
+\end{center}
+\captionsetup{hypcap=false}
+\captionof{figure}{Protection d'une charge inductive ($R$, $L$) par une diode de roue libre $D$.\label{fig:roue_libre}}
+
+\begin{itemize}
+	\item \textbf{Pour $t < 0$ ($K$ fermé en régime établi) :} le nœud supérieur est à $+V_s = \SI{12}{\volt}$, donc $D$ est polarisée en inverse (bloquée, $i_D = 0$). Le courant dans la bobine vaut $I_0 = \frac{V_s}{R} = \SI{100}{\milli\ampere}$.
+	\item \textbf{À $t = 0$ ($K$ s'ouvre) :}
+	\begin{itemize}
+		\item \emph{Sans diode $D$ :} l'ouverture de $K$ forcerait $i_L$ à passer brutalement de $\SI{100}{\milli\ampere}$ à $0$, ce qui induirait une surtension $u_L = L\frac{di_L}{dt} \ll 0$ et provoquerait un arc électrique destructeur aux bornes de $K$.
+		\item \emph{Avec la diode $D$ :} par continuité du courant dans l'inductance, $i_L(0^+) = I_0 = \SI{100}{\milli\ampere}$. Ce courant se reboucle alors dans $D$ ($i_D(0^+) = I_0$), qui devient passante ($u_D \simeq 0\text{ V}$). La tension aux bornes de $K$ est ainsi limitée à $V_s = \SI{12}{\volt}$, et le courant décroît doucement en réponse libre :
+		\[
+		i_L(t) = I_0\,e^{-t/\tau}, \qquad \tau = \frac{L}{R} \simeq \SI{0.83}{\milli\second} \quad (t > 0),
+		\]
+		dissipant sans danger l'énergie magnétique ($\frac{1}{2}LI_0^2 = \SI{0.5}{\milli\joule}$) dans $R$.
+	\end{itemize}
+\end{itemize}
+\end{testexample}
+
+\subsection{Forme canonique et méthode unifiée}
+
+Tous les circuits du premier ordre soumis à des excitations constantes sur un intervalle obéissent à la même équation canonique pour la variable d'état $x(t)$ ($u_C$ ou $i_L$) :
+\begin{modernbox}
+	\textbf{Forme canonique du 1\textsuperscript{er} ordre :}
+	\[
+	\tau\,\frac{dx(t)}{dt} + x(t) = x_\infty \quad (t > 0)
+	\quad \Longrightarrow \quad
+	\boxed{x(t) = x_\infty + \big[x(0^+) - x_\infty\big]\,e^{-t/\tau}}
+	\]
+	où :
+	\begin{itemize}
+		\item $x(0^+) = x(0^-)$ est fixé par \textbf{continuité} de $u_C$ ou $i_L$ ;
+		\item $x_\infty$ est la valeur de \textbf{régime permanent} ($t \to \infty$, où $C$ est un circuit ouvert et $L$ un court-circuit) ;
+		\item $\tau = R_{\text{eq}} C$ (ou $\tau = L / R_{\text{eq}}$), où $R_{\text{eq}}$ est la résistance équivalente vue des bornes de $C$ (ou $L$) lorsque toutes les sources indépendantes sont éteintes.
+	\end{itemize}
+\end{modernbox}
 
 
 \section{Les circuits du deuxième ordre}
-\subsection{Réponse libre}
+
+Lorsqu'un circuit contient deux éléments réactifs indépendants (typiquement une inductance $L$ et un condensateur $C$), son comportement est décrit par une équation différentielle du \textbf{deuxième ordre}. Contrairement au premier ordre, l'énergie peut désormais être échangée entre $L$ et $C$, ce qui rend possibles des \textbf{oscillations}.
+
+\subsection{Analogie mécanique et sens physique des paramètres}
+
 \begin{marginfigure}
 	\centering
 	\input{figs/tikz_figures/chap5fig/rlcseriech8.tikz}
-	\caption{Circuit RLC série.} \label{fig:RLC}
+	\caption{Circuit $RLC$ série en réponse libre.} \label{fig:RLC}
 \end{marginfigure}
-Soit le circuit de la Figure~\ref{fig:RLC} avec comme conditions initiales le condensateur $C$ chargé à $u_{C0}$ $V$ et l'inductance relaxée ($i_0 = 0$). Par la SLK, on a à tout instant
-\[L\frac{di}{dt}+R\, i-u_{C0}+\frac{1}{C}\int_0^t i\, dx = 0.\]
-En dérivant, 
-$$L\frac{d^2i}{dt^2}+R\frac{di}{dt}+\frac{1}{C} i = 0$$
-et en divisant par $L$, on obtient 
-$$\frac{d^2i}{dt^2}+\frac{R}{L}\frac{di}{dt}+\frac{1}{LC} i = 0$$
-\textit{A priori}, le système a une solution du type 
-\[K_1e^{s_1 t}+K_2e^{s_2 t}\]
-où $s_1$ et $s_2$ sont les racines de l'équation caractéristique
-\[s^2 + \frac{R}{L} s + \frac{1}{LC} = 0.\]
-Si on pose
-\begin{center}
-\begin{boxedminipage}{0.4\linewidth}
-	\begin{align*}
-	\alpha & =  \frac{R}{2L}\\
-	\omega_0 & =  \frac{1}{\sqrt{LC}}
-	\end{align*}
-\end{boxedminipage}
-\end{center}
-alors
-\begin{align*}
-s_1 &= -\alpha + \sqrt{\alpha^2 - \omega_0^2}\\
-s_2 & =  -\alpha - \sqrt{\alpha^2 - \omega_0^2}
-\end{align*}
-$s_1$ et $s_2$ sont les fréquences naturelles du circuit.
-Il existe trois formes de solutions selon que $\alpha^2 - \omega_0^2 > 0,  \, \alpha^2 - \omega_0^2 < 0, \,\text{ ou } \alpha^2 - \omega_0^2= 0$.
-
-
-\paragraph{Régime apériodique.} 
-$$\alpha^2 - \omega_0^2 > 0 $$
-$s_1$ et $s_2$ sont deux nombres réels {\em strictement négatifs} :
-	{ \[s_{1,2}=-\alpha \pm \sqrt{\alpha^2-\omega_0^2}= -\alpha \pm \alpha_1 < 0\]}
-	Forme générale de la solution :
-	{\[i(t)=K_1 e^{-\alpha t}e^{\alpha_1 t} + K_2 e^{-\alpha t}e^{-\alpha_1 t}\]}
-	Les constantes $K_1$ et $K_2$ sont fixées par les conditions initiales:
-	\begin{itemize}
-		\item {$i(0-)=0\, \rightarrow \, i(0+)=0$ ($i$ continu dans $L$)
-			\[K_1+K_2=0, \quad K_2=-K_1\]}
-		\item {$u_R(0+)=0 \quad \text{puisque~} i(0+)=0 \rightarrow u_L(0+)=u_C(0+)=u_{C0}$
-			\[u_L(0+)=\left.L\frac{di}{dt}\right|_{t=0}=\left.L(K_1s_1e^{s_1t}-K_1s_2e^{s_2t})\right|_{t=0}
-			=2\alpha_1K_1L=u_{C0}\]}
-	\end{itemize}
-	Il vient finalement 
-	\begin{center}
-		\fbox{
-			$i(t)=\frac{u_{C0}}{\alpha_1 L}\, e^{-\alpha t}\sinh (\alpha_1 t)\quad
-			t\geq 0$}
-	\end{center}
-	
-\paragraph{Régime oscillatoire amorti.} 
-$$\alpha^2 - \omega_0^2 < 0 $$
-	$s_1$ et $s_2$ sont deux nombres complexes conjugués {\em à partie réelle négative}  :
-	{\[s_{1,2}=-\alpha \pm j\sqrt{\omega_0^2-\alpha^2}= -\alpha \pm j\omega_d \]}
-	Forme générale de la solution :
-	{\[i(t)=K_1 e^{-\alpha t}e^{j\omega_d t} + K_2 e^{-\alpha t}e^{-j\omega_d t}
-		= e^{-\alpha t}(K_1^{'}\cos \omega_d t + K_2^{'}\sin \omega_d t) \]}
-	En appliquant les conditions initiales, 
-	\[i(0+)=0 \, \rightarrow K_1^{'}=0 \qquad u_L(0+)=u_{C0}\, \rightarrow K_2^{'}=\frac{u_{C0}}{L\omega_d}\]
-	il vient finalement 
-	\begin{center}
-		\fbox{
-			$i(t)=\frac{u_{C0}}{\omega_d L}\, e^{-\alpha t}\sin (\omega_d t) \quad
-			t\geq 0$}
-	\end{center}
-
-\noindent\underline{Remarque :}
-\[\text{Si} \quad R\rightarrow 0 \text{, alors}\quad 
-\left\{
-\begin{array}{l}
-\alpha \rightarrow 0\\
-\omega_d \rightarrow \omega_0
-\end{array}\right.\]
-On a alors un circuit LC, et un régime oscillatoire non amorti, $\omega_0$ est la
-fréquence de résonance du circuit.
-	
-\paragraph{Régime apériodique critique.} $$\alpha^2 - \omega_0^2 = 0 $$
-L'équation caractéristique possède une seule racine de multiplicité $2$ :
-	{ \[s_{1}=s_2=-\alpha < 0\]}
-On doit donc plutôt chercher une solution de la forme
-	{ \[i(t)=K_1 te^{-\alpha t}+K_2e^{-\alpha t}\]}
-En appliquant les conditions initiales, 
-	\[i(0+)=0 \, \rightarrow K_2=0 \qquad u_L(0+)=u_{C0}\, \rightarrow K_1=\frac{u_{C0}}{L}\]
-il vient finalement 
-	\begin{center}
-		\fbox{
-			$i(t)=\frac{u_{C0}}{L}\, t\, e^{-\alpha t} \quad t\geq  0$}
-	\end{center}
-
-\begin{testexample}[Régime oscillatoire amorti.] 
-	Soit un circuit RLC série avec 
-\[\left.\begin{array}{rl}
-L=100 & \text{mH}\\
-C=0.1 & \mu\text{F}\\
-R=560 & \Omega\\
-\end{array}\right\}\rightarrow \omega_0^2=\frac{1}{LC}=10^8 \quad \alpha=\frac{R}{2L}=2800
+Considérons le circuit $RLC$ série de la Figure~\ref{fig:RLC}, avec un condensateur initialement chargé à $u_C(0^-) = u_{C0}$ et une inductance relaxée ($i(0^-) = 0$). La SLK s'écrit pour $t > 0$ :
+\[
+L\frac{di}{dt} + R\,i - u_{C0} + \frac{1}{C}\int_0^t i(\tau)\,d\tau = 0.
 \]
-\[\alpha^2 < \omega_0^2 \rightarrow \quad \text{Régime oscillatoire amorti}\]
-Fréquence d'oscillation : $\omega_d=\sqrt{\omega_0^2-\alpha^2}=9600$ rad/s.\\
-Amortissement : $\alpha=2800$ rad/s.\\
-Charge initiale du condensateur : $u_{C0}=$ 100 V.\\
-
-\[i(t)=\frac{u_{C0}}{L\omega_d}e^{-\alpha t}\sin\omega_d t = 0.1042e^{-2800 t}
-	\sin 9600 t\quad t\geq 0\]
-\begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_oscillatoire_amorti}
-\end{center}
-Calcul des tensions aux bornes des différents éléments :
-\begin{align*}
-u_R(t) &=Ri(t)\\
-u_L(t)& = L\frac{di}{dt}\\
-& = -\frac{\alpha u_{C0}}{\omega_d}e^{-\alpha t}\sin \omega_d t
-+ u_{C0}e^{-\alpha t} \cos \omega_d t\\
-& = -29.17e^{-2800 t}\sin 9600 t + 100e^{-2800 t}\cos 9600 t \quad t > 0
-\end{align*}
-On vérifie que $u_L(0+)=u_{C0}=100$ :
-\begin{align*}
-u_C(t)&=u_R(t)+u_L(t)\\
-& = \frac{\alpha u_{C0}}{\omega_d}e^{-\alpha t}\sin \omega_d t
-+ u_{C0}e^{-\alpha t} \cos \omega_d t\\
-& = 29.17e^{-2800 t}\sin 9600 t + 100e^{-2800 t}\cos 9600 t \quad t \geq 0
-\end{align*}
-On vérifie que $u_C(0+)=u_{C0}=100$ :
-\begin{gather*}
-	u_L(t)=-29.17e^{-2800 t}\sin 9600 t + 100e^{-2800 t}\cos 9600 t \quad t \geq 0 \quad \text{(rouge)}\\
-	u_C(t)=29.17e^{-2800 t}\sin 9600 t + 100e^{-2800 t}\cos 9600 t \quad t \geq 0 \quad \text{(bleu)}
-\end{gather*}
-\begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_oscillatoire_amorti_u}
-\end{center}
-Calcul des puissances consommées par les différents éléments :
-\begin{align*}
-p_R(t) &=Ri^2(t)=6.08e^{-5600 t}\sin^2 9600 t \quad > 0 \text{~~!}\\
-p_L(t) &=u_L(t)i(t) \\ &= -3.04e^{-5600 t}\sin^2 9600 t + 10.41 e^{-5600 t}\cos 9600 t \sin  9600 t\\
-p_C(t)&= -u_C(t)i(t) \\ & = -3.04e^{-5600 t}\sin^2 9600 t - 10.41 e^{-5600 t}\cos 9600 t \sin  9600 t.
-\end{align*}
-\begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/echange_energie_L_et_C}
-\end{center}
-\end{testexample}
-	
-\begin{testexample}[Régime apériodique.]
-Soit un circuit RLC série avec 
-\[\left.\begin{array}{rl}
-L=100 & \text{mH}\\
-C=0.1 & \mu\text{F}\\
-R=5600 & \Omega\\
-\end{array}\right\}
-\rightarrow \omega_0^2=\frac{1}{LC}=10^8 \quad \alpha=\frac{R}{2L}=28000
+En dérivant par rapport au temps et en divisant par $L$, on obtient l'équation différentielle homogène :
+\[
+\frac{d^2i}{dt^2} + \frac{R}{L}\frac{di}{dt} + \frac{1}{LC}\,i = 0
+\quad \Longleftrightarrow \quad
+\frac{d^2i}{dt^2} + 2\alpha\frac{di}{dt} + \omega_0^2\,i = 0,
 \]
-\[\alpha^2 > \omega_0^2 \rightarrow \quad \text{régime apériodique}\]
-Il y a deux fréquences naturelles réelles négatives :
-\begin{align*}
-s_1 &=-\alpha + \sqrt{\alpha^2-\omega^2}=-1846.6\\
-s_2 &=-\alpha - \sqrt{\alpha^2-\omega^2}=-54153.3
-\end{align*}
-Charge initiale du condensateur : $u_{C0}=$ $100$ V.
+en posant les deux paramètres physiques fondamentaux :
+\begin{center}
+\begin{modernbox}
+	\[
+	\alpha = \frac{R}{2L}\;(\si{\per\second}\text{, amortissement}), \qquad
+	\omega_0 = \frac{1}{\sqrt{LC}}\;(\si{\radian\per\second}\text{, pulsation propre}).
+	\]
+\end{modernbox}
+\end{center}
 
-{\small 
-	\begin{align*}
-	i(t)&=\frac{u_{C0}}{2L\sqrt{\alpha^2-\omega_0^2}}e^{s_1 t}- 
-	\frac{u_{C0}}{2L\sqrt{\alpha^2-\omega_0^2}}e^{s_2 t}\\
-	& = 0.01912e^{-1846.6 t} - 0.01912e^{-54153.3 t}
-	\end{align*}}
+Cette équation est formellement identique à celle d'un \textbf{système mécanique masse–ressort–amortisseur} ($m\ddot{x} + b\dot{x} + kx = 0$, avec la correspondance $L \leftrightarrow m$, $R \leftrightarrow b$, $1/C \leftrightarrow k$ et $i \leftrightarrow \dot{x}$) :
+\begin{itemize}
+	\item sans résistance ($R = 0 \implies \alpha = 0$), le condensateur et l'inductance forment un oscillateur sans perte qui échange indéfiniment son énergie à la \textbf{pulsation propre} $\omega_0$ ;
+	\item la résistance $R$ joue le rôle d'un frein (frottement visqueux) qui dissipe l'énergie avec un \textbf{taux d'amortissement} $\alpha$.
+\end{itemize}
+Toute la dynamique du circuit résulte de la compétition entre ces deux effets : l'amortissement ($\alpha$) et l'oscillation ($\omega_0$).
+
+\subsection{Les trois régimes de réponse libre}
+
+L'équation caractéristique associée s'écrit :
+\[
+s^2 + 2\alpha s + \omega_0^2 = 0
+\quad \Longrightarrow \quad
+s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}.
+\]
+Les racines $s_1, s_2$ sont les \textbf{fréquences naturelles} du circuit. Le signe du discriminant $\alpha^2 - \omega_0^2$ détermine trois régimes distincts (résumés à la Table~\ref{tab:rlc_regimes}), pour lesquels les constantes d'intégration sont fixées par les deux conditions initiales en $t = 0^+$ :
+\[
+i(0^+) = i(0^-) = 0 \qquad \text{et} \qquad u_L(0^+) = u_C(0^+) - R\,i(0^+) = u_{C0} \implies \left.\frac{di}{dt}\right|_{0^+} = \frac{u_{C0}}{L}.
+\]
+
+\begin{table}[htb]
+	\centering
+	\caption{Synthèse des trois régimes de réponse libre du circuit $RLC$ série ($i(0^+)=0$, $u_C(0^+)=u_{C0}$).\label{tab:rlc_regimes}}
+	\small
+	\begin{tabular}{@{}llll@{}}
+		\toprule
+		\textbf{Régime} & \textbf{Condition} & \textbf{Racines $s_{1,2}$} & \textbf{Comportement physique} \\
+		\midrule
+		Apériodique (sur-amorti) & $\alpha > \omega_0$ & Réelles, distinctes ($<0$) & Retour lent sans oscillation (porte très freinée) \\
+		Apériodique critique & $\alpha = \omega_0$ & Double ($s = -\alpha < 0$) & Retour le plus rapide sans dépassement \\
+		Oscillatoire amorti & $\alpha < \omega_0$ & Complexes conjuguées & Échanges $L \leftrightarrow C$ amortis (suspension souple) \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{1. Régime apériodique ($\alpha > \omega_0$).}
+Les deux fréquences naturelles sont réelles et strictement négatives : $s_{1,2} = -\alpha \pm \alpha_1$, avec $\alpha_1 = \sqrt{\alpha^2 - \omega_0^2}$. En appliquant $i(0^+) = 0$ et $L\frac{di}{dt}|_{0^+} = u_{C0}$ à $i(t) = K_1 e^{s_1 t} + K_2 e^{s_2 t}$, on trouve $K_2 = -K_1 = -\frac{u_{C0}}{2\alpha_1 L}$, soit :
 \begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_aperiodique}
+	\fbox{$i(t) = \frac{u_{C0}}{\alpha_1 L}\,e^{-\alpha t}\sinh(\alpha_1 t) = \frac{u_{C0}}{2\alpha_1 L}\big(e^{s_1 t} - e^{s_2 t}\big) \qquad (t \geq 0).$}
 \end{center}
-Calcul des tensions aux bornes des différents éléments :
-\begin{align*}
-u_R(t) &=Ri(t)\\
-u_L(t)& = L\frac{di}{dt}\\
-& =-3.53e^{-1846.6 t} +103.53e^{-54153.3 t} \quad t > 0
-\end{align*}
-On vérifie que $u_L(0+)=u_{C0}=100$ :
-\begin{align*}
-u_C(t)&=u_R(t)+u_L(t)\\
-& =103.53e^{-1846.6 t} -3.53e^{-54153.3 t}  \quad t \geq 0
-\end{align*}
-On vérifie que $u_C(0+)=u_{C0}=100$ :
-{\small \begin{gather*}
-	u_L(t)=-3.53e^{-1846.6 t} +103.53e^{-54153.3 t} \quad t>0 \quad \text{(rouge)}\\
-	u_C(t)= 103.53e^{-1846.6 t} -3.53e^{-54153.3 t} \quad t \geq 0 \quad \text{(bleu)}
-	\end{gather*}}
+L'amortissement domine : le courant croît brièvement puis décroît monotonement vers zéro sans jamais changer de signe.
+
+\paragraph{2. Régime oscillatoire amorti ($\alpha < \omega_0$).}
+Les racines sont complexes conjuguées à partie réelle négative : $s_{1,2} = -\alpha \pm j\omega_d$, où $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$ est la \textbf{pseudo-pulsation} d'oscillation. La solution générale réelle s'écrit $i(t) = e^{-\alpha t}(K_1'\cos\omega_d t + K_2'\sin\omega_d t)$. Les conditions initiales imposent $K_1' = 0$ et $K_2' = \frac{u_{C0}}{\omega_d L}$, d'où :
 \begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_aperiodique_u}
+	\fbox{$i(t) = \frac{u_{C0}}{\omega_d L}\,e^{-\alpha t}\sin(\omega_d t) \qquad (t \geq 0).$}
 \end{center}
-Calcul des puissances consommées par les différents éléments :
-\begin{align*}
-p_R(t) &=Ri^2(t) \quad > 0 \text{~~!}\\
-p_L(t) &=u_L(t)i(t) \\ &= -0.067e^{-3693.2 t}-1.98e^{-1.083\, 10^5 t}  +
-2.05e^{-56000 t} \\
-p_C(t)&= -u_C(t)i(t) \\ & =
--1.97e^{-3693.2 t}-0.067e^{-1.083\, 10^5 t}  +
-2.05e^{-56000 t} 
-\end{align*}
+Lorsque $R \to 0$, $\alpha \to 0$ et $\omega_d \to \omega_0$ : on retrouve un circuit $LC$ pur, siège d'oscillations sinusoïdales non amorties de pulsation $\omega_0$.
+
+\paragraph{3. Régime apériodique critique ($\alpha = \omega_0$).}
+L'équation caractéristique admet une racine double $s_1 = s_2 = -\alpha < 0$, ce qui conduit à chercher la solution sous la forme $i(t) = (K_1 t + K_2)e^{-\alpha t}$. Les conditions initiales donnent $K_2 = 0$ et $K_1 = \frac{u_{C0}}{L}$ :
 \begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_aperiodique_p}
+	\fbox{$i(t) = \frac{u_{C0}}{L}\,t\,e^{-\alpha t} \qquad (t \geq 0).$}
 \end{center}
+C'est le compromis optimal lorsque l'on souhaite dissiper l'énergie le plus rapidement possible sans provoquer d'oscillations.
+
+\begin{testexample}[Comparaison des trois régimes sur un même circuit $RLC$.]
+Considérons un circuit $RLC$ série avec $L = \SI{100}{\milli\henry}$, $C = \SI{0.1}{\micro\farad}$ ($\omega_0 = \frac{1}{\sqrt{LC}} = \SI{10000}{\radian\per\second}$) et une tension initiale $u_{C0} = \SI{100}{\volt}$. La résistance critique vaut $R_c = 2\sqrt{L/C} = \SI{2000}{\ohm}$. Faisons varier $R$ autour de cette valeur :
+\begin{itemize}
+	\item \textbf{$R = \SI{560}{\ohm}$ ($\alpha = \SI{2800}{\per\second} < \omega_0$) — oscillatoire amorti :} $\omega_d = \SI{9600}{\radian\per\second}$,
+	
+	$$i(t) = 0{,}1042\,e^{-2800 t}\sin(9600 t)\;\text{A},$$
+	$$u_C(t) = e^{-2800 t}\big[100\cos(9600 t) + 29{,}17\sin(9600 t)\big]\;\text{V}.$$
+	\item \textbf{$R = \SI{2000}{\ohm}$ ($\alpha = \SI{10000}{\per\second} = \omega_0$) — critique :}
+	$$ i(t) = 1000\,t\,e^{-10000 t}\;\text{A}, $$
+	$$u_C(t) = e^{-10000 t}(100 + 10^6 t)\;\text{V}.$$
+	\item \textbf{$R = \SI{5600}{\ohm}$ ($\alpha = \SI{28000}{\per\second} > \omega_0$) — apériodique :} $s_1 \simeq \SI{-1847}{\per\second}$, $s_2 \simeq \SI{-54153}{\per\second}$,
+	$$i(t) = 0{,}01912\big(e^{-1847 t} - e^{-54153 t}\big)\;\text{A},$$
+	$$u_C(t) = 103{,}53\,e^{-1847 t} - 3{,}53\,e^{-54153 t}\;\text{V}.$$
+\end{itemize}
+La Figure~\ref{fig:rlc_comparaison} superpose l'évolution de $i(t)$ et $u_C(t)$ pour ces trois valeurs de $R$, ainsi que l'échange d'énergie entre $L$ et $C$ dans le cas oscillatoire amorti ($R = \SI{560}{\ohm}$). On vérifie sur les courbes que $u_C(0^+) = \SI{100}{\volt}$ et $i(0^+) = 0$ dans les trois cas, et que la somme $w_L(t) + w_C(t)$ décroît au fil des oscillations sous l'effet de la dissipation dans $R$.
 \end{testexample}
 
-\begin{testexample}[Régime apériodique critique.]
-On obtient une racine double à l'équation caractéristique si :
-\[\frac{1}{\sqrt{LC}}=\frac{R}{2L}\]
-Pour une même valeur de $L$ et $C$ que dans l'exemple précédent, il faut :
-\[R=2000\,\, \Omega.\]
-Dans ce cas :
-\begin{align*}
-i(t) & =1000te^{-10000t}\\
-u_R(t)& =2\, 10^6te^{-10000t}\\
-u_L(t) & = 100e^{-10000t}-10^6te^{-10000t}\\
-u_C(t) & = 100e^{-10000t}+10^6te^{-10000t}
-\end{align*}
-\begin{center}
-\includegraphics[width=0.8\textwidth]{figs/figs_reg_trans/regime_aperiodique_critique}
-\end{center}
-\end{testexample}
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			name=rlc_i,
+			width=0.46\textwidth, height=4.4cm,
+			axis lines=middle,
+			xlabel={$t$ (ms)}, ylabel={$i(t)$ (mA)},
+			xmin=0, xmax=1.55, ymin=-42, ymax=85,
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			legend style={font=\tiny, at={(0.98,0.98)}, anchor=north east, draw=elecBorder},
+			title={\footnotesize\bfseries (a) Courant $i(t)$},
+		]
+			% R = 560 Ohm (oscillatoire amorti) : i en mA, t=x en ms -> x_s = x*1e-3
+			\addplot[elecRed, very thick, domain=0:1.5, samples=160] {104.2*exp(-2.8*x)*sin(deg(9.6*x))};
+			\addlegendentry{$R=\SI{560}{\ohm}$};
+			% R = 2000 Ohm (critique) : 1000 * (x*1e-3) * exp(-10*x) A = 1000 * x * exp(-10*x) mA
+			\addplot[elecNavy, very thick, domain=0:1.5, samples=120] {1000*x*exp(-10*x)};
+			\addlegendentry{$R=\SI{2000}{\ohm}$};
+			% R = 5600 Ohm (aperiodique)
+			\addplot[elecBlue, very thick, dashed, domain=0:1.5, samples=120] {19.12*(exp(-1.847*x)-exp(-54.15*x))};
+			\addlegendentry{$R=\SI{5600}{\ohm}$};
+		\end{axis}
 
-\subsection{Réponse forcée}
-Les deux éléments accumulateurs d'énergie ($L$ et $C$) sont initialement relaxés.
+		\begin{axis}[
+			name=rlc_u,
+			at={(rlc_i.east)}, anchor=west, xshift=1.3cm,
+			width=0.46\textwidth, height=4.4cm,
+			axis lines=middle,
+			xlabel={$t$ (ms)}, ylabel={$u_C(t)$ (V)},
+			xmin=0, xmax=1.55, ymin=-45, ymax=110,
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			legend style={font=\tiny, at={(0.98,0.98)}, anchor=north east, draw=elecBorder},
+			title={\footnotesize\bfseries (b) Tension $u_C(t)$},
+		]
+			\addplot[elecRed, very thick, domain=0:1.5, samples=160] {exp(-2.8*x)*(100*cos(deg(9.6*x)) + 29.17*sin(deg(9.6*x)))};
+			\addlegendentry{$R=\SI{560}{\ohm}$};
+			\addplot[elecNavy, very thick, domain=0:1.5, samples=120] {exp(-10*x)*(100 + 1000*x)};
+			\addlegendentry{$R=\SI{2000}{\ohm}$};
+			\addplot[elecBlue, very thick, dashed, domain=0:1.5, samples=120] {103.53*exp(-1.847*x) - 3.53*exp(-54.15*x)};
+			\addlegendentry{$R=\SI{5600}{\ohm}$};
+		\end{axis}
+
+		\begin{axis}[
+			name=rlc_w,
+			at={(rlc_i.south)}, anchor=north, xshift=3.7cm, yshift=-1.5cm,
+			width=0.72\textwidth, height=4.2cm,
+			axis lines=middle,
+			xlabel={$t$ (ms)}, ylabel={Énergie (mJ)},
+			xmin=0, xmax=1.25, ymin=0, ymax=0.56,
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			legend style={font=\scriptsize, at={(0.98,0.96)}, anchor=north east, draw=elecBorder},
+			title={\footnotesize\bfseries (c) Échange d'énergie $L \leftrightarrow C$ en régime oscillatoire amorti ($R=\SI{560}{\ohm}$)},
+		]
+			% w_C = 0.5 * 0.1e-6 * u_C^2 en J -> *1000 pour mJ = 0.05e-3 * u_C^2
+			\addplot[elecBlue, very thick, domain=0:1.2, samples=150]
+				{0.00005 * (exp(-2.8*x)*(100*cos(deg(9.6*x)) + 29.17*sin(deg(9.6*x))))^2};
+			\addlegendentry{$w_C(t)$};
+			% w_L = 0.5 * 0.1 * i^2 en J -> i en mA donc *1000 pour mJ = 0.05e-3 * i_mA^2
+			\addplot[elecRed, very thick, domain=0:1.2, samples=150]
+				{0.00005 * (104.2*exp(-2.8*x)*sin(deg(9.6*x)))^2};
+			\addlegendentry{$w_L(t)$};
+			% w_L + w_C
+			\addplot[elecNavy, thick, dashed, domain=0:1.2, samples=150]
+				{0.00005 * ((exp(-2.8*x)*(100*cos(deg(9.6*x)) + 29.17*sin(deg(9.6*x))))^2 + (104.2*exp(-2.8*x)*sin(deg(9.6*x)))^2)};
+			\addlegendentry{$w_C(t)+w_L(t)$};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Comparaison des trois régimes du circuit $RLC$ série ($L=\SI{100}{\milli\henry}$, $C=\SI{0.1}{\micro\farad}$, $u_{C0}=\SI{100}{\volt}$) et transfert d'énergie entre $L$ et $C$.\label{fig:rlc_comparaison}}
+\end{figure}
+
+\subsection{Réponse forcée à un échelon de tension}
+
 \begin{marginfigure}
-\centering
-\input{figs/tikz_figures/chap5fig/rlcserie2ch8.tikz}
-\caption{Circuit RLC série: réponse forcée.}
+	\centering
+	\resizebox{0.92\linewidth}{!}{\input{figs/tikz_figures/chap5fig/rlcserie2ch8.tikz}}
+	\caption{Circuit $RLC$ série en réponse forcée.}
 \end{marginfigure}
-\[L\frac{di}{dt}+R\, i+\frac{1}{C}\int_0^t i\, dx = V_s\]
-En dérivant :
-\begin{gather*}
-L\frac{d^2i}{dt^2}+R\frac{di}{dt}+\frac{1}{C} i = 0\\
-\frac{d^2i}{dt^2}+\frac{R}{L}\frac{di}{dt}+\frac{1}{LC} i = 0
-\end{gather*}
-On obtient la même forme de solution pour le courant $i$ que dans le cas de la réponse libre.
-Dans les différentes expressions, il faut remplacer $u_{C0}$ par $V_s$.
-\begin{align*}
-u_R(t) & =Ri(t) \quad \text{idem réponse libre avec $u_{C0}$ remplacé par $V_s$} \\
-u_L(t) & = L\frac{di}{dt} \quad \text{idem réponse libre avec $u_{C0}$ remplacé par $V_s$} \\
-u_C(t) & = V_s-u_R(t)-u_L(t)
-\end{align*}
-Dans le cas du régime oscillatoire amorti, on trouve :
-\[u_C(t)=V_s-\frac{\alpha V_s}{\omega_d}e^{-\alpha t}\sin \omega_d t - V_se^{-\alpha t}\cos \omega_d t\]
+Lorsque le circuit $RLC$ série est initialement relaxé ($i(0^-) = 0$, $u_C(0^-) = 0$) et soumis à un échelon de tension $V_s$ à $t = 0$, la SLK donne :
+\[
+L\frac{di}{dt} + R\,i + \frac{1}{C}\int_0^t i(\tau)\,d\tau = V_s.
+\]
+En dérivant, le terme constant $V_s$ disparaît et l'on obtient exactement la même équation homogène pour $i(t)$ que en réponse libre, avec les conditions initiales $i(0^+) = 0$ et $u_L(0^+) = V_s$. Les expressions de $i(t)$, $u_R(t)$ et $u_L(t)$ sont donc identiques à celles de la réponse libre en remplaçant $u_{C0}$ par $V_s$, et la tension aux bornes du condensateur vaut $u_C(t) = V_s - u_R(t) - u_L(t)$.
 
-\section{Comment résoudre un exercice en pratique}
-\begin{itemize}
-	\item En fonction de la position d'un ou plusieurs \textbf{interrupteur}(s), de {\bf variations définies des sources} alimentant le circuit, identifier les différentes \textbf{périodes} et les circuits associés.
-	\item Pour chaque période,
-	\begin{enumerate}
-		\item déterminer les \textbf{conditions initiales},
-		\item obtenir l'\textbf{équation différentielle} de la tension (condensateur) ou du courant (inductance) en utilisant les PLK, SLK et les relations $u-i$ aux bornes des éléments,
-		\item résoudre cette équation différentielle.
-	\end{enumerate}
-\end{itemize}
-\textbf{{Conseils}}
-\begin{itemize}
-	\item Utiliser des expressions littérales le plus loin possible, remplacer les valeurs numériques à la fin
-	\item Vérifier la continuité temporelle
-	\item Pour un condensateur : recherche de la tension et puis du courant par dérivation
-	\item Pour une inductance : recherche du courant et puis de la tension par dérivation
-	\item Vérifier les valeurs en fin et début de période par un raisonnement physique
-\end{itemize}
+En régime oscillatoire amorti ($\alpha < \omega_0$), on obtient en particulier :
+\[
+u_C(t) = V_s\left[1 - e^{-\alpha t}\left(\cos\omega_d t + \frac{\alpha}{\omega_d}\sin\omega_d t\right)\right].
+\]
+Comme l'illustre la Figure~\ref{fig:rlc_overshoot}, en régime oscillatoire amorti, la tension $u_C(t)$ dépasse temporairement la valeur finale $V_s$ : c'est le phénomène de \textbf{dépassement} (\emph{overshoot}), dû à l'énergie magnétique accumulée dans $L$ au moment où $u_C$ atteint $V_s$. Ce dépassement peut atteindre près de $100\,\%$ ($2V_s$) lorsque l'amortissement est très faible.
 
-\section{Détection d'enveloppe de la radio AM}
-\label{demodu2}
-\begin{filrouge}[Fil rouge : Radio AM — Démodulation en régime transitoire]
-Nous analysons ici le fonctionnement du détecteur d'enveloppe (coupe~2 de la Figure~\ref{fig:RadioAM_diode}) à l'aide de la réponse transitoire d'un circuit RC du premier ordre.
-\end{filrouge}
-Comme illustré à la Figure~\ref{fig:RadioAM_diode}, le démodulateur AM est 
-composé d'un dipôle RC parallèle (coupe 2). Ce dipôle est utilisé pour lisser le signal 
-et ainsi terminer la démodulation du signal d'entrée. En effet, le circuit 
-peut être vu selon deux modes alternant de l'un à l'autre:
+\begin{figure}[htb]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.88\textwidth, height=6cm,
+			axis lines=middle,
+			xlabel={$t$ (ms)}, ylabel={$u_C(t) / V_s$},
+			xmin=0, xmax=1.55, ymin=0, ymax=1.52,
+			grid=major, grid style={dashed, gray!25},
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			legend style={font=\scriptsize, at={(0.98,0.12)}, anchor=south east, draw=elecBorder},
+		]
+			\addplot[dashed, gray, thick, forget plot] coordinates {(0,1) (1.5,1)};
+			\addplot[elecRed, very thick, domain=0:1.5, samples=160]
+				{1 - exp(-2.8*x)*(cos(deg(9.6*x)) + 0.2917*sin(deg(9.6*x)))};
+			\addlegendentry{oscillatoire amorti ($R=\SI{560}{\ohm}$)};
+			\addplot[elecNavy, very thick, domain=0:1.5, samples=120]
+				{1 - exp(-10*x)*(1 + 10*x)};
+			\addlegendentry{critique ($R=\SI{2000}{\ohm}$)};
+			\addplot[elecBlue, very thick, dashed, domain=0:1.5, samples=120]
+				{1 - 1.0353*exp(-1.847*x) + 0.0353*exp(-54.15*x)};
+			\addlegendentry{apériodique ($R=\SI{5600}{\ohm}$)};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Réponse forcée normalisée $u_C(t)/V_s$ d'un circuit $RLC$ série : mise en évidence du dépassement en régime oscillatoire amorti.\label{fig:rlc_overshoot}}
+\end{figure}
+
+
+\section{Méthode pratique de résolution}
+
+Pour résoudre systématiquement tout exercice de régime transitoire :
 \begin{enumerate}
-	\item Lorsque la diode $D_1$ est passante (= interrupteur fermé) 
-	le circuit se comporte comme une source de tension qui provient de l'antenne en parallèle avec 
-	$C_1$ et $R_{pot}$.
-	Il est important de remarquer que durant cette alternance la tension aux 
-	bornes de ces trois composants sera identique, puisqu'ils sont connectés 
-	aux mêmes nœuds.% et va théoriquement suivre celle de la source de tension vu que ce composant impose cette dernière. 
-	En pratique la diode n'est pas un interrupteur idéal, et le signal de l'antenne n'est pas une source de tension
-	idéale non plus. Ceci donne la poursuite du signal rouge par le noir 
-	illustrée à la Figure~\ref{fig:lissage}, lorsque ce dernier est en phase montante.
-	\item Lorsque la diode $D_1$ est bloquante (= interrupteur ouvert), nous avons
-	un circuit RC en réponse libre. Le choix des valeurs de $C_1$ et $R_{pot}$ 
-	n'est pas un hasard. Raisonnons en termes de constante de temps, 
-	$\tau = R_{pot} C_{1} = 48.4 {\mu s}$. 
-	Or, notre signal porteur a une fréquence comprise entre environ $500$ et $1600$ 
-	kHz, c'est-à-dire une période $T \in [0.625 , 2 ] {\mu s}$. 
-	Comme $\tau \gg  T$, le condensateur n'a jamais le temps de se décharger
-	entièrement entre deux pics de la porteuse et va ainsi éliminer la porteuse 
-	en restant proche de l'enveloppe du signal (Figure~\ref{fig:lissage}). 
+	\item \textbf{Découper le temps en périodes :} identifier les instants de commutation (interrupteurs, variations brusques de sources) et le circuit valable sur chaque intervalle.
+	\item \textbf{Déterminer les conditions initiales en $t_0^+$ :} utiliser la continuité de $u_C$ et de $i_L$ depuis l'instant précédent $t_0^-$ (souvent un régime permanent établi avant la commutation). Pour le 2\textsuperscript{e} ordre, en déduire $\left.\frac{dx}{dt}\right|_{t_0^+}$ via les lois de Kirchhoff.
+	\item \textbf{Écrire et résoudre l'équation différentielle :} travailler en expression littérale le plus loin possible (ou utiliser directement la forme canonique au 1\textsuperscript{er} ordre via $x_\infty$ et $\tau$). Rechercher d'abord $u_C(t)$ (pour $C$) ou $i_L(t)$ (pour $L$), puis en déduire les autres grandeurs par dérivation ou par les lois de Kirchhoff.
+	\item \textbf{Vérifier physiquement le résultat :} contrôler les valeurs limites en $t_0^+$ et $t \to \infty$, ainsi que la cohérence des signes et des ordres de grandeur.
 \end{enumerate}
 
-	On pourrait alors penser qu'augmenter indéfiniment la capacité $C_1$ est idéal pour la démodulation, 
-	mais ce n'est pas le cas. Un signal audio étant lui-même un signal oscillant 
-	à des fréquences comprises entre $5$ et $20000$ Hz, c'est-à-dire une période 
-	$T \in [50, 200000] {\mu s}$, en augmentant trop la constante de 
-	temps du circuit RC, on pourrait perdre ou distordre la partie la plus aigüe
-	d'un signal audio.
-% Comme illustré à la Figure~\ref{fig:RadioAM_filtres}, le premier étage 
-% d'amplification (que nous analyserons au Chapitre~\ref{cha:AO}) est suivi 
-% d'un dipôle RC série (coupe 5). Ce dipôle est utilisé pour lisser le signal 
-% et ainsi terminer la démodulation du signal d'entrée. En effet, sa constante 
-% de temps vaut $\tau = R_4 C_4 = 0,0134$ s. Or, notre signal porteur a une 
-% fréquence comprise entre environ $500$ et $1600$ kHz, c'est-à-dire une 
-% période $T \in [2\times10^{-6}, 6.25\times10^-7 ]$ s. Comme $\tau \gg  T$, 
-% le condensateur n'a jamais le temps de se décharger, et va toujours suivre 
-% le signal. Il va donc "lisser" le signal modulé qui est capté et ainsi fournir 
-% le signal modulant, l'enveloppe.
-% De manière générale, cette étape de la démodulation s'effectue à chaque fois 
-% que l'on rencontre un condensateur (ce qui explique leur présence abondante 
-% dans le circuit). 
+\begin{testexample}[Application guidée de la méthode canonique.]
+Un condensateur $C = \SI{10}{\micro\farad}$, initialement chargé à $u_C(0^-) = \SI{12}{\volt}$, est connecté à $t=0$ à un circuit composé d'une source $E = \SI{5}{\volt}$ en série avec $R_1 = \SI{2}{\kilo\ohm}$, le tout en parallèle avec $R_2 = \SI{2}{\kilo\ohm}$ aux bornes de $C$.
+\begin{enumerate}
+	\item \emph{Condition initiale :} par continuité, $u_C(0^+) = \SI{12}{\volt}$.
+	\item \emph{Régime permanent ($t \to \infty$) :} $C$ se comporte comme un circuit ouvert ; le diviseur de tension entre $R_1$ et $R_2$ donne $u_C(\infty) = \frac{R_2}{R_1+R_2}E = \SI{2.5}{\volt}$.
+	\item \emph{Constante de temps :} en éteignant $E$ (court-circuit), $C$ voit $R_1 \parallel R_2$, soit $R_{\text{eq}} = \SI{1}{\kilo\ohm}$ et $\tau = R_{\text{eq}}C = \SI{10}{\milli\second}$.
+	\item \emph{Solution immédiate :} $u_C(t) = 2{,}5 + (12 - 2{,}5)\,e^{-t/\tau} = 2{,}5 + 9{,}5\,e^{-t/\SI{0.01}{\second}}\;\text{V}$ ($t \geq 0$).
+\end{enumerate}
+\end{testexample}
 
-\begin{figure*}[h!]
+
+\section{Fil rouge : détection d'enveloppe de la radio AM}
+\label{demodu2}
+\begin{filrouge}[Fil rouge : Radio AM — Démodulation en régime transitoire]
+Nous analysons ici le fonctionnement du détecteur d'enveloppe (coupe~2 de la Figure~\ref{fig:RadioAM_diode}) à l'aide de la réponse transitoire d'un circuit $RC$ du premier ordre.
+\end{filrouge}
+Comme illustré à la Figure~\ref{fig:RadioAM_diode}, le démodulateur AM est composé d'un dipôle $RC$ parallèle (coupe~2) placé après la diode de redressement $D_1$. Ce dipôle lisse le signal redressé afin d'en extraire l'enveloppe audio selon deux modes alternés :
+\begin{enumerate}
+	\item \textbf{Diode $D_1$ passante} ($\simeq$ interrupteur fermé) : lorsque la tension de l'antenne dépasse celle du condensateur, $C_1$ se charge rapidement et sa tension suit les crêtes du signal modulé (Figure~\ref{fig:lissage}).
+	\item \textbf{Diode $D_1$ bloquante} ($\simeq$ interrupteur ouvert) : dès que le signal redressé redescend sous la tension du condensateur, la diode se bloque et le dipôle $R_{\text{pot}} C_1$ fonctionne en \textbf{réponse libre} de constante de temps $\tau = R_{\text{pot}} C_1 = \SI{48.4}{\micro\second}$.
+\end{enumerate}
+
+Le choix de $\tau$ résulte d'un compromis entre deux échelles de temps :
+\begin{itemize}
+	\item la porteuse radio a une fréquence comprise entre $\SI{500}{\kilo\hertz}$ et $\SI{1600}{\kilo\hertz}$, soit une période $T_p \in [\SI{0.625}{\micro\second} ; \SI{2}{\micro\second}]$. Comme $\tau \gg T_p$, le condensateur n'a pas le temps de se décharger entre deux crêtes de la porteuse et conserve une tension très proche de l'enveloppe ;
+	\item le signal audio modulant oscille entre $\SI{20}{\hertz}$ et $\SI{20}{\kilo\hertz}$ ($T_m \geq \SI{50}{\micro\second}$). Si l'on augmentait excessivement $C_1$ (et donc $\tau$), la décharge deviendrait trop lente pour suivre les descentes rapides de l'enveloppe, ce qui distordrait les hautes fréquences audio.
+\end{itemize}
+
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.4\textwidth]{figs/RadioAM/lissage_parfait.png}
-	\includegraphics[width=0.58\textwidth]{figs/RadioAM/lissage_imparfait.PNG}
-	\caption{Lissage parfait comparé au lissage imparfait d'un signal par un condensateur.}
+	\begin{tikzpicture}
+		\begin{axis}[
+			name=am1,
+			width=0.44\textwidth, height=4.2cm,
+			axis lines=middle,
+			xlabel={$t$}, ylabel={Tension},
+			xmin=0, xmax=6.5, ymin=0, ymax=1.25,
+			xtick=\empty, ytick=\empty,
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (a) Signal redressé et enveloppe},
+		]
+			% Signal modulé redressé (porteuse haute fréquence * enveloppe)
+			\addplot[elecBlue!70, thin, domain=0:6.28, samples=400]
+				{abs(sin(deg(14*x))) * (0.65 + 0.35*sin(deg(x)))};
+			% Enveloppe idéale
+			\addplot[elecRed, very thick, domain=0:6.28, samples=100]
+				{0.65 + 0.35*sin(deg(x))};
+		\end{axis}
+
+		\begin{axis}[
+			name=am2,
+			at={(am1.east)}, anchor=west, xshift=1.6cm,
+			width=0.44\textwidth, height=4.2cm,
+			axis lines=middle,
+			xlabel={$t$}, ylabel={Tension},
+			xmin=0, xmax=3.2, ymin=0, ymax=1.25,
+			xtick=\empty, ytick=\empty,
+			tick label style={font=\scriptsize},
+			label style={font=\footnotesize},
+			title={\footnotesize\bfseries (b) Lissage réel ($\tau \gg T_p$)},
+		]
+			% Porteuse redressée (zoom)
+			\addplot[elecBlue!55, thin, domain=0:3.14, samples=260]
+				{max(0, sin(deg(9*x))) * (0.7 + 0.3*sin(deg(x)))};
+			% Enveloppe suivie avec légère ondulation en dents de scie calée sur les crêtes
+			\addplot[elecNavy, very thick, domain=0:3.14, samples=260]
+				{0.7 + 0.3*sin(deg(x)) - 0.04*(1 - abs(sin(deg(9*x))))};
+		\end{axis}
+	\end{tikzpicture}
+	\caption{Principe du détecteur d'enveloppe AM : (a) signal porteur redressé et enveloppe modulante ; (b) zoom sur la décharge partielle du condensateur ($\tau \gg T_p$) produisant un léger résidu d'ondulation.}
 	\label{fig:lissage}
-\end{figure*}
+\end{figure}
+
 
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 3 : Régimes transitoires]
 \textbf{Circuits du 1\textsuperscript{er} ordre ($RC$, $RL$)} (Figures~\ref{fig:rcserie} et~\ref{figRLserie}) :
 Équation différentielle canonique : $\tau \frac{dx(t)}{dt} + x(t) = x_{\infty}$ ($t \ge 0^+$), de solution :
-\[ x(t) = x_{\infty} + \big[x(0^+) - x_{\infty}\big]\,e^{-t/\tau} \]
+\[
+x(t) = x_{\infty} + \big[x(0^+) - x_{\infty}\big]\,e^{-t/\tau}
+\]
 \begin{itemize}
-  \item Circuit $RC$ : $\tau = R_{Th} C$ ; \quad Circuit $RL$ : $\tau = \frac{L}{R_{Th}}$ ($R_{Th}$ vue de l'élément réactif).
-  \item $x(0^+)$ déterminé par continuité de $u_C$ ou $i_L$ (Table~\ref{tab:energie_LC}).
+	\item Circuit $RC$ : $\tau = R_{\text{eq}} C$ ; \quad Circuit $RL$ : $\tau = \frac{L}{R_{\text{eq}}}$ ($R_{\text{eq}}$ vue des bornes de l'élément réactif, sources indépendantes éteintes).
+	\item $x(0^+)$ déterminé par continuité de $u_C$ ou $i_L$ (Table~\ref{tab:energie_LC}).
 \end{itemize}
 
 \textbf{Circuits du 2\textsuperscript{e} ordre ($RLC$ série)} (Figure~\ref{fig:RLC}) :
 Équation différentielle : $\frac{d^2 x}{dt^2} + 2\alpha \frac{dx}{dt} + \omega_0^2 x = f(t)$, avec $\omega_0 = \frac{1}{\sqrt{LC}}$ et $\alpha = \frac{R}{2L}$ :
 \begin{itemize}
-  \item Équation caractéristique : $s^2 + 2\alpha s + \omega_0^2 = 0 \implies s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$.
-  \item \textbf{Apériodique / sur-amorti ($\alpha > \omega_0$) :} $x_h(t) = A_1 e^{s_1 t} + A_2 e^{s_2 t}$ ($s_1 \neq s_2 < 0$).
-  \item \textbf{Apériodique critique ($\alpha = \omega_0$) :} $x_h(t) = (A_1 + A_2 t)\,e^{-\alpha t}$.
-  \item \textbf{Oscillatoire amorti ($\alpha < \omega_0$) :} $x_h(t) = e^{-\alpha t}\big[A_1 \cos(\omega_d t) + A_2 \sin(\omega_d t)\big]$, avec $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$.
+	\item Équation caractéristique : $s^2 + 2\alpha s + \omega_0^2 = 0 \implies s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$.
+	\item \textbf{Apériodique / sur-amorti ($\alpha > \omega_0$) :} $x_h(t) = A_1 e^{s_1 t} + A_2 e^{s_2 t}$ ($s_1 \neq s_2 < 0$).
+	\item \textbf{Apériodique critique ($\alpha = \omega_0$) :} $x_h(t) = (A_1 + A_2 t)\,e^{-\alpha t}$.
+	\item \textbf{Oscillatoire amorti ($\alpha < \omega_0$) :} $x_h(t) = e^{-\alpha t}\big[A_1 \cos(\omega_d t) + A_2 \sin(\omega_d t)\big]$, avec $\omega_d = \sqrt{\omega_0^2 - \alpha^2}$.
 \end{itemize}
 Constantes $A_1, A_2$ fixées par $x(0^+)$ et $\left.\frac{dx}{dt}\right|_{0^+}$.
 \end{formulaire}

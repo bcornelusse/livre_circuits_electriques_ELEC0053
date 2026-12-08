@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (4.42667,1.87111) -- (3.62444,3.09333) -- (6.05333,3.08444) -- (6.81111,1.88) -- cycle;
 \path[draw=black,fill=white] (4.42667,1.00889) -- (3.62444,2.23111) -- (6.05333,2.22222) -- (6.81111,1.01778) -- cycle;
 \path (6.20444,1.44) node[text=black,anchor=base] {$+Q$};

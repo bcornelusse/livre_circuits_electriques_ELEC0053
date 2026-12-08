@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (5.43778,5.79111) -- (5.43778,6.83111);
 \path (4.88667,5.44667) node[text=black,anchor=base] {$I^{'}_{2}$};
 \draw[arrows=triangle 45-,black] (5.11333,5.65556) -- (4.45778,5.65556);

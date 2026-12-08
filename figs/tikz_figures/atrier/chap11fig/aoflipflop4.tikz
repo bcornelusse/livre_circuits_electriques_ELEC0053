@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \filldraw (4.64444,2.13333) circle (0.06667cm);
 \definecolor{penColor}{rgb}{0.56471,0,0.56471}
 \filldraw[penColor] (3.11111,5.02222) circle (0.06667cm);

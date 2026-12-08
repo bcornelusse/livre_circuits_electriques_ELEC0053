@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (2.73333,2.15556) node[text=black,anchor=base east] {P$_{1}(t=t_{2}^{-})$};
 \path (4.97778,2.27778) node[text=black,anchor=base west] {P$_{2}(t=t_{2}^{+})$};
 \path (2.76667,5.08889) node[text=black,anchor=base east] {P$_{0}(t=t_{1}^{+})$};

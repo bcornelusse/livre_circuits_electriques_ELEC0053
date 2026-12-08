@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (2.95556,3.51111) circle (0.17778cm);
 \path (2.95556,3.59333) node[text=black,anchor=base] {a};
 \draw[arrows=-triangle 45,black] (3.63333,1.42222) -- (4.45556,1.42222);

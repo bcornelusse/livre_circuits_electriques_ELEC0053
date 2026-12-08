@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \filldraw[blue] (3.5,5.05556) circle (0.06667cm);
 \filldraw[red] (3.5,3.51111) circle (0.06667cm);
 \filldraw[blue] (3.5,1.96667) circle (0.06667cm);

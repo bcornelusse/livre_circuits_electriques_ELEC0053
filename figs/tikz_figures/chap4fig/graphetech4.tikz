@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[arrows=-triangle 45,black] (5.84444,2.92889) -- (5.48222,2.92);
 \draw[arrows=-triangle 45,black] (4.52667,2.92889) -- (4.22667,2.90222);
 \draw[arrows=-triangle 45,black] (3.64889,2.82667) -- (3.88222,2.63556);

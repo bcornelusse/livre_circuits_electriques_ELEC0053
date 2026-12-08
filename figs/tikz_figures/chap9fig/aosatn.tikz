@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (2.94444,3.73333) node[text=black,anchor=base east] {$v_{d}<0$};
 \path (2.27778,4.33333) node[text=black,anchor=base east] {$v_p$};
 \path (2.27778,3.17778) node[text=black,anchor=base east] {$v_n$};

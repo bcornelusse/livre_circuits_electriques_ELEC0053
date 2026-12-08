@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \filldraw[black] (5.33333,4.51778) circle (0.02222cm);
 \filldraw[black] (5.33333,4.64) circle (0.02222cm);
 \filldraw[black] (5.33333,4.78444) circle (0.02222cm);
@@ -44,7 +44,7 @@
 \path (2.09556,1.4) node[text=black,anchor=base] {$i_1$};
 \path (2.09556,2.85556) node[text=black,anchor=base] {$i_2$};
 \path (2.36222,3.74444) node[text=black,anchor=base east] {$u_2$};
-\path (6.4,3.3) node[text=black,anchor=base] {${\bf R}_M$};
+\path (6.4,3.3) node[text=black,anchor=base] {$\mathbf{R}_M$};
 \path (6.4,4) node[text=black,anchor=base] {Circuit};
 \path (6.4,4.43333) node[text=black,anchor=base] {passifie};
 

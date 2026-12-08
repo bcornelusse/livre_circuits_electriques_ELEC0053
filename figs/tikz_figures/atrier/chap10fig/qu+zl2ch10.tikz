@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (7.21111,6.54889) node[text=black,anchor=base west] {$U_2$};
 \path (5.13111,5.5) node[text=black,anchor=base] {$I_{2}^{'}$};
 \draw[arrows=-triangle 45,black] (6.33333,6.51111) +(50:0.76965) arc (50:-64:0.76965);

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path[draw=white,fill=black!20,dashed] (4.46667,0.63333) rectangle (6.71111,4.22222);
 \draw[arrows=-triangle 45,black] (2.98889,4.18889) -- (2.98889,0.56667);
 \draw[arrows=-triangle 45,black] (1.68889,2.77778) -- (6.72222,2.77778);

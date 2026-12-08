@@ -82,15 +82,16 @@ Soit le réseau ci-dessous et sa représentation sous forme de graphe orienté (
 \includegraphics[width=0.9\linewidth]{figs/graphes/circuit_et_graphe}
 \end{center}
 Il comporte $n=5$ nœuds. La PLK en chacun des nœuds s'écrit
-$${\small 
+{\small
+$$
 \begin{array}{rccccccccccccccccl}
 	a & : &  &i_1&  &   &  &   &  &   & - & i_5 & &   & + & i_7 & = & 0\\ 
 	b & : & -&i_1& -&i_2&- &i_3&  &   &   &     & &   &   &     & = & 0\\
 	c & : &  &   &  &i_2&  &   &  &   &   &     &-&i_6& - & i_7 & = & 0\\
 	d & : &  &   &  &   &  &i_3&- &i_4&   &     & &   &   &     & = & 0\\
 	e & : &  &   &  &   &  &   &  &i_4& + & i_5 &+&i_6&   &     & = & 0
-\end{array}}
-$$
+\end{array}
+$$}
 Ce qui conduit à la matrice d'incidence
 $$\mathbf{A}_a = \left[\begin{array}{rrrrrrr}
 	1 & 0 & 0 & 0 & -1 & 0 & 1\\
@@ -109,7 +110,7 @@ En choisissant un nœud de référence puis en éliminant la relation liée à c
   
 \begin{testexample}[Matrice d'incidence réduite.]
 Dans l'exemple précédent, choisissons le nœud $e$ comme nœud de référence. Cela implique que l'on supprime la relation liée à ce nœud, et que $e$ sera considéré comme référentiel de tension, c'est-à-dire que $v_e = 0$. Le rang de cette matrice est $n-1$.
-\[ {\bf A} = 
+\[ \mathbf{A} = 
 \left[\begin{array}{rrrrrrr}
 1 & 0 & 0 & 0 & -1 & 0 & 1\\
 -1&-1 & -1& 0 & 0  & 0 & 0\\
@@ -118,11 +119,11 @@ Dans l'exemple précédent, choisissons le nœud $e$ comme nœud de référence.
 \end{array}\right] \]
 Le rang de la matrice est $4$.
 \end{testexample}
-On peut maintenant écrire $${\bf A}\, {\bf i}_B =  {\bf 0},$$
+On peut maintenant écrire $$\mathbf{A}\, \mathbf{i}_B =  \mathbf{0},$$
 avec $n-1$ relations linéairement indépendantes, où
-${\bf i}_B$ est le vecteur des courants de branches orientés selon le sens que l'on a choisi pour construire ${\bf A}$.
+$\mathbf{i}_B$ est le vecteur des courants de branches orientés selon le sens que l'on a choisi pour construire $\mathbf{A}$.
 
-\subsection{Vecteur d'injections de courant} Nous avons jusqu'à présent considéré le graphe passifié. Considérons maintenant l'impact des sources indépendantes de courant à travers le vecteur ${\bf i}_{sN}$ de taille $n-1$ qui caractérise les courants injectés aux différents nœuds (sauf le nœud de référence) par les sources indépendantes. Une injection est prise avec le signe «~$+$~» si le courant est orienté vers le nœud, «~$-$~» sinon.
+\subsection{Vecteur d'injections de courant} Nous avons jusqu'à présent considéré le graphe passifié. Considérons maintenant l'impact des sources indépendantes de courant à travers le vecteur $\mathbf{i}_{sN}$ de taille $n-1$ qui caractérise les courants injectés aux différents nœuds (sauf le nœud de référence) par les sources indépendantes. Une injection est prise avec le signe «~$+$~» si le courant est orienté vers le nœud, «~$-$~» sinon.
 
 \begin{testexample}[Vecteur $\mathbf{i}_{sN}$.]
 Soit le circuit suivant, où le nœud $d$ est pris comme référence.
@@ -130,7 +131,7 @@ Soit le circuit suivant, où le nœud $d$ est pris comme référence.
 \includegraphics[width=0.8\linewidth]{figs/methodes-generales/exemple_iSN}
 \end{center}
 On a 
-\[ {\bf i}_{sN} = 
+\[ \mathbf{i}_{sN} = 
 \left[
 \begin{array}{c}
 i_{s1}\\
@@ -139,7 +140,7 @@ i_{s3}-i_{s2}
 \end{array} \right] \]
 \end{testexample}
 Avec ces conventions, on a 
-$${\bf A}\, {\bf i}_B =  {\bf i}_{sN}.$$
+$$\mathbf{A}\, \mathbf{i}_B =  \mathbf{i}_{sN}.$$
 
 \subsection{Tensions de branches}
 Par définition, la matrice d'incidence caractérise également la relation entre potentiels de nœuds et tension de branche (d.d.p. entre les extrémités d'une branche) : 
@@ -181,12 +182,12 @@ v_d
 
 \subsection{Matrice de conductance}
 \paragraph{Matrice de conductance de branches.} %
-Appliquer la loi d'Ohm dans chaque branche permet de remplacer les courants de branches ${\bf i}_B$ par les tensions de branche ${\bf u}_B$. Si le circuit comporte uniquement des résistances linéaires, on définit la matrice de conductances de branches ${\bf G}_B$ de dimension $b \times b$ comme la matrice diagonale suivante
-\[{\bf G}_B = \left[
+Appliquer la loi d'Ohm dans chaque branche permet de remplacer les courants de branches $\mathbf{i}_B$ par les tensions de branche $\mathbf{u}_B$. Si le circuit comporte uniquement des résistances linéaires, on définit la matrice de conductances de branches $\mathbf{G}_B$ de dimension $b \times b$ comme la matrice diagonale suivante
+\[\mathbf{G}_B = \left[
 \begin{array}{cccc}
 G_1 & \\
-& G_2 & {\bf 0} & \\
-&  {\bf 0} & \ddots \\
+& G_2 & \mathbf{0} & \\
+&  \mathbf{0} & \ddots \\
 & & & G_b
 \end{array} \right]\]
 
@@ -201,7 +202,7 @@ i_1 =  G_1 u_{1}, \quad
 i_2 =  G_2 u_{2}, \quad 
 \ldots , \quad 
 i_6 =  G_6 u_{6}
-\quad \Longleftrightarrow \quad {\bf i}_B = {\bf G}_B {\bf u}_B
+\quad \Longleftrightarrow \quad \mathbf{i}_B = \mathbf{G}_B \mathbf{u}_B
 \]
 et donc 
 \[\begin{array}{rcl}
@@ -209,12 +210,12 @@ G_1 u_1-G_2 u_2+G_4 u_4 & = & i_{s1}\\
 G_2 u_2-G_3 u_3-G_4 u_4-G_5 u_5 & = & -i_{s3}\\
 G_5 u_5+G_6 u_6 & = & i_{s3}-i_{s2}
 \end{array}
-\quad \Longleftrightarrow \quad {\bf A}\,{\bf G}_B{\bf u}_B = {\bf i}_{sN}
+\quad \Longleftrightarrow \quad \mathbf{A}\,\mathbf{G}_B\mathbf{u}_B = \mathbf{i}_{sN}
 \]
 \end{testexample}
 
 \paragraph{Matrice de conductance aux nœuds.} %
-Comme illustré aux étapes (\ref{eq:MN_5}) et (\ref{eq:MN_6}) de la dérivation de la méthode des nœuds, on peut remplacer les tensions de branches ${\bf u}_B$ par les potentiels de nœuds ${\bf v}_N$ :
+Comme illustré aux étapes (\ref{eq:MN_5}) et (\ref{eq:MN_6}) de la dérivation de la méthode des nœuds, on peut remplacer les tensions de branches $\mathbf{u}_B$ par les potentiels de nœuds $\mathbf{v}_N$ :
 \begin{testexample}[Matrice de conductance aux nœuds.] Pour le même exemple que celui qui a servi à illustrer $\mathbf{G}_B$, on a 
 
 $$u_1 =  v_a, \quad 
@@ -222,7 +223,7 @@ u_2 =  v_b-v_a, \quad
 \ldots, \quad 
 u_6 =  v_c$$
 ou encore 
-$$ {\bf u}_B = {\bf A}^T {\bf v}_N, $$
+$$ \mathbf{u}_B = \mathbf{A}^T \mathbf{v}_N, $$
 et donc 
 \begin{gather*}
 \begin{array}{rcl}
@@ -233,7 +234,7 @@ et donc
 \end{gather*}
 ce qui se traduit sous forme matricielle par
 \begin{center}
-	$\underbrace{{\bf A}\,{\bf G}_B {\bf A}^T}_{{\bf G}_N}{\bf v}_N = {\bf i}_{sN}$
+	$\underbrace{\mathbf{A}\,\mathbf{G}_B \mathbf{A}^T}_{\mathbf{G}_N}\mathbf{v}_N = \mathbf{i}_{sN}$
 \end{center}
 \end{testexample}
 
@@ -241,12 +242,12 @@ Ceci illustre une première manière de construire la matrice de conductance aux
 \begin{enumerate}
 \item construire $\mathbf{A}$,
 \item construire $\mathbf{G}_B$,
-\item calculer $\mathbf{G}_N = {\bf A}\,{\bf G}_B {\bf A}^T$
+\item calculer $\mathbf{G}_N = \mathbf{A}\,\mathbf{G}_B \mathbf{A}^T$
 \end{enumerate}
 Il existe des méthodes parfois plus directes pour construire $\mathbf{G}_N$.
 
-\subsection{Détermination de $\mathbf{G}_N$ par inspection}
-Appliquer $${\bf G}_N= {\bf A} {\bf G}_B {\bf A}^T$$ revient, lorsque $\mathbf{G}_B$ est diagonale\footnote{Ce qui n'est pas le cas avec des sources commandées.}, à appliquer la règle d'inspection du Tableau~\ref{tab:inspectionG} : 
+\subsection{Détermination de \texorpdfstring{$\mathbf{G}_N$}{G\_N} par inspection}
+Appliquer $$\mathbf{G}_N= \mathbf{A} \mathbf{G}_B \mathbf{A}^T$$ revient, lorsque $\mathbf{G}_B$ est diagonale\footnote{Ce qui n'est pas le cas avec des sources commandées.}, à appliquer la règle d'inspection du Tableau~\ref{tab:inspectionG} : 
 \begin{table}
 \caption{Règle d'inspection pour déterminer les éléments de $\mathbf{G}_N$.}\label{tab:inspectionG}
 \begin{boxedminipage}{\textwidth}
@@ -262,7 +263,7 @@ Appliquer $${\bf G}_N= {\bf A} {\bf G}_B {\bf A}^T$$ revient, lorsque $\mathbf{G
 \begin{testexample}[Détermination de $\mathbf{G}_N$ par inspection.]
 Pour l'exemple précédent, on a directement 
 \[
-{\bf G}_N =
+\mathbf{G}_N =
 \left[ \begin{array}{ccc}
 G_1+G_2+G_4 & -(G_2+G_4) & 0 \\
 -(G_2+G_4) & G_2+G_3+G_4+G_5 & -G_5\\
@@ -282,20 +283,20 @@ indépendantes du circuit original (Figure~\ref{fig:reseau_equivalent_MN}).
 	\label{fig:reseau_equivalent_MN}
 \end{figure}
 Il s'agit d'un réseau passifié avec un accès entre chaque nœud et le nœud de
-référence, et une source indépendante de courant agissant à chaque accès, correspondant aux composantes de ${\bf i}_{sN}$.
+référence, et une source indépendante de courant agissant à chaque accès, correspondant aux composantes de $\mathbf{i}_{sN}$.
 \begin{testexample}[Réseau équivalent.]
 	\centering
 	\includegraphics[width=0.9\linewidth]{figs/methodes-generales/ex_reseau_equivalent_MN}
 \end{testexample}
 
-\subsection{Détermination de $\mathbf{G}_N$ par expérimentation}
-La dernière méthode pour déterminer $\mathbf{G}_N$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, ${\bf G}_N$ caractérise le circuit passifié. Les relations $i-u$ aux $n-1$ accès s'écrivent : 
+\subsection{Détermination de \texorpdfstring{$\mathbf{G}_N$}{G\_N} par expérimentation}
+La dernière méthode pour déterminer $\mathbf{G}_N$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, $\mathbf{G}_N$ caractérise le circuit passifié. Les relations $i-u$ aux $n-1$ accès s'écrivent : 
 \begin{eqnarray*}
 	i_{1} & = & G_{11}v_{1} + G_{12}v_{2}+ \ldots \\
 	i_{2} & = & G_{21}v_{1} + G_{22}v_{2}+ \ldots 
 \end{eqnarray*}
-où ${\bf i}$ est le vecteur des courants injectés aux
-accès, ${\bf v}$ est le vecteur des tensions aux accès.
+où $\mathbf{i}$ est le vecteur des courants injectés aux
+accès, $\mathbf{v}$ est le vecteur des tensions aux accès.
 \begin{marginfigure}[-2cm]
 	\centering
 	\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_ii} 
@@ -304,7 +305,7 @@ accès, ${\bf v}$ est le vecteur des tensions aux accès.
 	\label{fig:experimentation}
 \end{marginfigure}
 
-Les éléments de ${\bf G}_N$ sont alors déterminés par des essais
+Les éléments de $\mathbf{G}_N$ sont alors déterminés par des essais
 successifs, cf. Figure~\ref{fig:experimentation} et Tableau~\ref{tab:experimentation_G}. Cette méthode se révèle incontournable quand le circuit comporte des couplages entre branches ou quand, tout simplement, on n'a pas accès aux paramètres du circuit et on l'identifie par des mesures «~physiques~».
 \begin{table}[htb]
 	\caption{Règle d'expérimentation pour déterminer les éléments de $\mathbf{G}_N$.}\label{tab:experimentation_G}
@@ -323,7 +324,7 @@ Soit le circuit de la figure suivante, comportant une source VCT :
 \begin{center}
 	\includegraphics[width=0.7\linewidth]{figs/methodes-generales/ex_exp_0}
 \end{center}
-Calculons quelques éléments de ${\bf G}_N$. Commençons par 
+Calculons quelques éléments de $\mathbf{G}_N$. Commençons par 
 \[G_{31}=i_{3}|_{v_{1}=1,v_{2}=v_{3}=0}\]
 ce qui se traduit par l'expérience suivante : 
 \begin{center}
@@ -365,14 +366,14 @@ G_{33} &= i_{3}= i_5+i_6=G_5.
 
 
 \subsection{Gestion des sources dépendantes de type VCT}
-L'exemple de la section précédente nous a montré comment gérer les sources de type VCT. On peut également les traiter avec la méthode de base, lors de la construction de la matrice $\mathbf{G}_B$, la matrice ${\bf A}$ étant indépendante de la nature des éléments qui constituent les branches. 
+L'exemple de la section précédente nous a montré comment gérer les sources de type VCT. On peut également les traiter avec la méthode de base, lors de la construction de la matrice $\mathbf{G}_B$, la matrice $\mathbf{A}$ étant indépendante de la nature des éléments qui constituent les branches. 
 
 \begin{testexample}
 Soit le circuit de la figure suivante, comportant une source VCT :
 \begin{center}
 	\includegraphics[width=0.7\linewidth]{figs/methodes-generales/ex_exp_0}
 \end{center}
-\[{\bf G}_B=
+\[\mathbf{G}_B=
 \left[
 \begin{array}{cccccc}
 G_1 & 0 & 0 & 0 & 0 & 0\\
@@ -384,7 +385,7 @@ G_1 & 0 & 0 & 0 & 0 & 0\\
 \end{array}\right]\]
 
 Dès lors, 
-\[{\bf G}_N={\bf A}{\bf G}_B{\bf A}^T= 
+\[\mathbf{G}_N=\mathbf{A}\mathbf{G}_B\mathbf{A}^T= 
 \left[
 \begin{array}{ccc}
 G_1+G_2+G_4 & -(G_2+G_4) & 0 \\
@@ -392,10 +393,10 @@ G_1+G_2+G_4 & -(G_2+G_4) & 0 \\
 g_m & -(G_5+g_m) & G_5
 \end{array}\right]\]
 
-${\bf G}_B$ et  ${\bf G}_N$ ne sont plus des matrices symétriques.
+$\mathbf{G}_B$ et  $\mathbf{G}_N$ ne sont plus des matrices symétriques.
 \end{testexample}
 
-Par contre,  ${\bf G}_N$ ne peut plus être déterminée par inspection, ou dans tous les cas pas totalement\footnote{Dans l'exemple précédent, on peut se rendre compte que la source VCT agit sur le courant injecté au nœud $c$ en fonction du potentiel des nœuds $a$ et $b$, d'où le fait que seuls les éléments de la ligne $3$ ($c$) et des colonnes $1$ ($a$) et $2$ ($b$) soient impactés.}.
+Par contre,  $\mathbf{G}_N$ ne peut plus être déterminée par inspection, ou dans tous les cas pas totalement\footnote{Dans l'exemple précédent, on peut se rendre compte que la source VCT agit sur le courant injecté au nœud $c$ en fonction du potentiel des nœuds $a$ et $b$, d'où le fait que seuls les éléments de la ligne $3$ ($c$) et des colonnes $1$ ($a$) et $2$ ($b$) soient impactés.}.
 
 \subsection{Gestion des sources indépendantes de tension}
 
@@ -416,11 +417,11 @@ On vérifie que dans le reste du circuit, les lois de Kirchhoff sont inchangées
 \subsection{Généralisation du théorème de Norton à plusieurs accès}
 Considérons le schéma équivalent du circuit déduit de la méthode des nœuds (Figure~\ref{fig:nortonMM}), avec $N=n-1$ accès ; un accès entre chaque nœud et le nœud de référence, aux bornes de chaque source équivalente de courant.
 Les relations $i-u$ pour les $N$ accès sont
-\[{\bf i}=-{\bf i}_{sN}+{\bf G}_N{\bf v}_N\]
+\[\mathbf{i}=-\mathbf{i}_{sN}+\mathbf{G}_N\mathbf{v}_N\]
 ou encore
-\[{\bf i}=-{\bf i}_{sN}+{\bf G}_N{\bf u}\]
+\[\mathbf{i}=-\mathbf{i}_{sN}+\mathbf{G}_N\mathbf{u}\]
 On en déduit le schéma équivalent de Norton à $N$ accès par simple identification :
-\[ {\bf i}_{No} = {\bf i}_{sN}\,\, , \quad \quad {\bf G}_{No}={\bf G}_{N}\]
+\[ \mathbf{i}_{No} = \mathbf{i}_{sN}\,\, , \quad \quad \mathbf{G}_{No}=\mathbf{G}_{N}\]
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.7\linewidth]{figs/methodes-generales/norton}
@@ -442,49 +443,43 @@ Utilisons les indices $\mathbf{a}$ et $\mathbf{b}$ pour partitionner les vecteur
 {
 \[\left[
 \begin{array}{c}
-{\bf i}_{\bf a}\\
-{\bf i}_{\bf b}
+\mathbf{i}_\mathbf{a}\\
+\mathbf{i}_\mathbf{b}
 \end{array}\right]=
 - \left[
 \begin{array}{c}
-{\bf i}_{s{\bf a}}\\
-{\bf i}_{s{\bf b}}
+\mathbf{i}_{s\mathbf{a}}\\
+\mathbf{i}_{s\mathbf{b}}
 \end{array}\right] + 
 \left[
 \begin{array}{cc}
-{\bf G}_{\bf a,a}& {\bf G}_{\bf a,b}\\
-{\bf G}_{\bf b,a}& {\bf G}_{\bf b,b}
+\mathbf{G}_\textbf{a,a}& \mathbf{G}_\textbf{a,b}\\
+\mathbf{G}_\textbf{b,a}& \mathbf{G}_\textbf{b,b}
 \end{array}\right]
 \left[
 \begin{array}{c}
-{\bf u}_{\bf a}\\
-{\bf u}_{\bf b}
+\mathbf{u}_\mathbf{a}\\
+\mathbf{u}_\mathbf{b}
 \end{array}\right]\]
 Par hypothèse, 
 \[
-{\bf i}_{\bf b}=0 =-{\bf i}_{s{\bf b}}+{\bf G}_{\bf b,a}{\bf u}_{\bf a}+{\bf
-	G}_{\bf b,b}{\bf u}_{\bf b}\]
+\mathbf{i}_\mathbf{b}=0 =-\mathbf{i}_{s\mathbf{b}}+\mathbf{G}_\textbf{b,a}\mathbf{u}_\mathbf{a}+\mathbf{G}_\textbf{b,b}\mathbf{u}_\mathbf{b}\]
 Donc 
-\[{\bf u}_{\bf b}={\bf G}_{\bf b,b}^{-1}({\bf i}_{s{\bf b}}-{\bf G}_{\bf	b,a}{\bf u}_{\bf a})\]
+\[\mathbf{u}_\mathbf{b}=\mathbf{G}_\textbf{b,b}^{-1}(\mathbf{i}_{s\mathbf{b}}-\mathbf{G}_\textbf{b,a}\mathbf{u}_\mathbf{a})\]
 et 
-\[{\bf i}_{\bf a}=(-{\bf i}_{s{\bf a}}+{\bf G}_{\bf a,b}{\bf G}_{\bf b,b}^{-1}{\bf
-	i}_{s{\bf b}})
-+({\bf G}_{\bf a,a}-{\bf G}_{\bf a,b}{\bf G}_{\bf b,b}^{-1}{\bf
-	G}_{\bf b,a}){\bf
-	u}_{\bf a}\]
+\[\mathbf{i}_\mathbf{a}=(-\mathbf{i}_{s\mathbf{a}}+\mathbf{G}_\textbf{a,b}\mathbf{G}_\textbf{b,b}^{-1}\mathbf{i}_{s\mathbf{b}})
++(\mathbf{G}_\textbf{a,a}-\mathbf{G}_\textbf{a,b}\mathbf{G}_\textbf{b,b}^{-1}\mathbf{G}_\textbf{b,a})\mathbf{u}_\mathbf{a}\]
 Finalement, comme on souhaite établir un modèle du type 
-\[ {\bf i}_{\bf a}=-{\bf i}_{No}+{\bf G}_{No}{\bf u}_{\bf a}\]}
+\[ \mathbf{i}_\mathbf{a}=-\mathbf{i}_{No}+\mathbf{G}_{No}\mathbf{u}_\mathbf{a}\]}
 on a 
 
 \begin{itemize}
 \item le vecteur des sources équivalentes de Norton :
-\[{\bf i}_{No}={\bf i}_{s{\bf a}}-{\bf G}_{\bf a,b}{\bf G}_{\bf b,b}^{-1}{\bf
-	i}_{s{\bf b}}\]
-c'est le vecteur des courants parcourant les  accès court-circuités (${\bf u}_{\bf a}={\bf 0}$)
+\[\mathbf{i}_{No}=\mathbf{i}_{s\mathbf{a}}-\mathbf{G}_\textbf{a,b}\mathbf{G}_\textbf{b,b}^{-1}\mathbf{i}_{s\mathbf{b}}\]
+c'est le vecteur des courants parcourant les  accès court-circuités ($\mathbf{u}_\mathbf{a}=\mathbf{0}$)
 \item la matrice de conductances  de Norton, soit la 
 matrice de conductances «~réduite~» aux accès :
-\[{\bf G}_{No}={\bf G}_{\bf a,a}-{\bf G}_{\bf a,b}{\bf G}_{\bf b,b}^{-1}{\bf
-	G}_{\bf b,a}\]
+\[\mathbf{G}_{No}=\mathbf{G}_\textbf{a,a}-\mathbf{G}_\textbf{a,b}\mathbf{G}_\textbf{b,b}^{-1}\mathbf{G}_\textbf{b,a}\]
 qui peut être déterminée par expérimentation, mais jamais par inspection.
 \end{itemize}
 
@@ -496,7 +491,7 @@ circuit équivalent en triangle et inversement :
 \end{center}
 La condition d'équivalence est que les deux circuits aient la même matrice de conductances vue de deux accès (par exemple, $1-3$ et $2-3$)
 
-La matrice de conductances aux accès du triangle ${\bf G}_T$ est la matrice de conductances aux nœuds du circuit avec $3$ comme
+La matrice de conductances aux accès du triangle $\mathbf{G}_T$ est la matrice de conductances aux nœuds du circuit avec $3$ comme
 nœud de référence :
 \begin{center}
 \begin{minipage}[c]{0.33 \textwidth}
@@ -505,7 +500,7 @@ nœud de référence :
 	\end{center}
 \end{minipage}
 \begin{minipage}[c]{0.66 \textwidth}
-	\[{\bf G}_T=
+	\[\mathbf{G}_T=
 	\left[
 	\begin{array}{cc}
 	G_{12}+G_{13} & -G_{12}\\
@@ -514,7 +509,7 @@ nœud de référence :
 \end{minipage}
 \end{center}
 
-Construisons maintenant la matrice de conductances aux nœuds de l'étoile ${\bf G}_{NE}$ avec $3$ comme nœud de référence.
+Construisons maintenant la matrice de conductances aux nœuds de l'étoile $\mathbf{G}_{NE}$ avec $3$ comme nœud de référence.
 \begin{center}
 	\begin{minipage}[c]{0.33 \textwidth}
 		\begin{center}
@@ -522,7 +517,7 @@ Construisons maintenant la matrice de conductances aux nœuds de l'étoile ${\bf
 		\end{center}
 	\end{minipage}
 	\begin{minipage}[c]{0.66 \textwidth}
-	\[{\bf G}_{NE}=
+	\[\mathbf{G}_{NE}=
 	\begin{array}{c}
 	1 \\2 \\S
 	\end{array}
@@ -535,10 +530,10 @@ Construisons maintenant la matrice de conductances aux nœuds de l'étoile ${\bf
 	\end{minipage}
 \end{center}
 	
-Éliminons l'accès $S-3$ en réduisant ${\bf G}_{NE}$ aux deux accès
+Éliminons l'accès $S-3$ en réduisant $\mathbf{G}_{NE}$ aux deux accès
 «~intéressants~» : 
 \begin{eqnarray*}
-	{\bf G}_E &=&
+	\mathbf{G}_E &=&
 	\left[
 	\begin{array}{cc}
 		G_1 & 0\\ 0 & G_2
@@ -640,8 +635,8 @@ Contrairement à la matrice d'incidence complète dont le nombre de lignes est �
 		\includegraphics[width=0.9\linewidth]{figs/methodes-generales/m_mailles_1}
 	\end{center}
 	Il comporte $n=5$ nœuds, $b=7$ branches, et \underline{au moins} les $4$ mailles représentées. La SLK dans chacune de ces $4$ mailles s'écrit
-	$$
 	{\small
+	$$
 		\begin{array}{rcccccccccl}
 		I & :&  - u_1&     & + u_3  & +  u_4  & -  u_5 &    &    & = &
 		0\\ 
@@ -651,8 +646,8 @@ Contrairement à la matrice d'incidence complète dont le nombre de lignes est �
 		0 \\
 		IV & : & -  u_1  &+   u_2  &   &  & -    u_5   &+  u_6  &   
 		& = & 0
-		\end{array}}
-	$$
+		\end{array}
+	$$}
 	On voit directement que la dernière ligne est la différence des deux premières.
 \end{testexample}
 
@@ -685,7 +680,7 @@ La matrice $\mathbf{B}$ ainsi formée a $[b - (n - 1)]$ lignes et $b$ colonnes c
 	\includegraphics[width=0.4\linewidth]{figs/methodes-generales/m_mailles_2}
 	\end{center}
 	On a 
-	\[ {\bf B} = 
+	\[ \mathbf{B} = 
 	\left[\begin{array}{rrrrrrr}
 	1 & 0 & -1 & -1 & 1 & 0 & 0\\
 	0&1 & -1& -1 & 0  & 1 & 0\\
@@ -693,16 +688,16 @@ La matrice $\mathbf{B}$ ainsi formée a $[b - (n - 1)]$ lignes et $b$ colonnes c
 	\end{array}\right] \]
 	Le rang de la matrice est $3=7-(5-1)$.
 \end{testexample}
-On peut maintenant écrire $${\bf B}\, {\bf u}_B =  {\bf 0},$$
+On peut maintenant écrire $$\mathbf{B}\, \mathbf{u}_B =  \mathbf{0},$$
 avec $b-(n-1)$ relations linéairement indépendantes, où
-${\bf u}_B$ est le vecteur des tensions de branches orientées selon le sens choisi pour construire ${\bf B}$.
+$\mathbf{u}_B$ est le vecteur des tensions de branches orientées selon le sens choisi pour construire $\mathbf{B}$.
 
-\subsection{Vecteur des sources indépendantes de tension} Nous avons jusqu'à présent considéré le graphe passifié. Considérons maintenant l'impact des sources indépendantes de tension dans les mailles à travers le vecteur ${\bf v}_{sM}$. 
+\subsection{Vecteur des sources indépendantes de tension} Nous avons jusqu'à présent considéré le graphe passifié. Considérons maintenant l'impact des sources indépendantes de tension dans les mailles à travers le vecteur $\mathbf{v}_{sM}$. 
 
-Un élément de ${\bf v}_{sM}$ est la  somme des tensions imposées dans chaque maille par les sources. Une source est prise avec le signe «~$+$~» si elle est orientée dans le sens de parcours de la maille, «~$-$~» sinon. 
+Un élément de $\mathbf{v}_{sM}$ est la  somme des tensions imposées dans chaque maille par les sources. Une source est prise avec le signe «~$+$~» si elle est orientée dans le sens de parcours de la maille, «~$-$~» sinon. 
 
 Avec ces conventions, on a 
-$${\bf B}\,{\bf u}_B = {\bf v}_{sM}$$
+$$\mathbf{B}\,\mathbf{u}_B = \mathbf{v}_{sM}$$
 
 \begin{testexample}[Vecteur $\mathbf{v}_{sM}$.]
 	Reprenons le circuit précédent et l'arbre illustré en rouge.
@@ -710,7 +705,7 @@ $${\bf B}\,{\bf u}_B = {\bf v}_{sM}$$
 	\includegraphics[width=0.5\linewidth]{figs/methodes-generales/m_mailles_3}
 	\end{center}
 	 La source de tension qui agit dans les mailles $I$ et $II$ est orientée en sens opposé à celui de ces mailles, donc  
-	\[ {\bf v}_{sM} = 
+	\[ \mathbf{v}_{sM} = 
 	\left[
 	\begin{array}{c}
 	-v_{s1}\\
@@ -723,7 +718,7 @@ $${\bf B}\,{\bf u}_B = {\bf v}_{sM}$$
 	II : & u_2-u_3+u_6 & = & -v_{s1}\\
 	III : & -u_1+u_2+u_7 & = & 0
 	\end{array}
-	\] est équivalent à  $${\bf B}\,{\bf u}_B = {\bf v}_{sM}.$$ 
+	\] est équivalent à  $$\mathbf{B}\,\mathbf{u}_B = \mathbf{v}_{sM}.$$ 
 \end{testexample}
 
 \subsection{Courant de maille}
@@ -735,8 +730,8 @@ Chaque courant est considéré selon le sens de parcours de la maille ou de la b
 	\begin{center}
 	\includegraphics[width=0.4\linewidth]{figs/methodes-generales/m_mailles_4}
 	\end{center}
-	on a le vecteur ${\bf i}_M$ des courants dans les maillons : 
-	$${\bf i}_M=\left[ i_5, i_6, i_7\right]^T$$
+	on a le vecteur $\mathbf{i}_M$ des courants dans les maillons : 
+	$$\mathbf{i}_M=\left[ i_5, i_6, i_7\right]^T$$
 	et
 	$$
 		\left[\begin{array}{c}
@@ -766,12 +761,12 @@ Chaque courant est considéré selon le sens de parcours de la maille ou de la b
 
 \subsection{Matrice de résistance}
 \paragraph{Matrice de résistance de branches.} %
-L'application de la loi d'Ohm dans chaque branche permet de remplacer les tensions de branches ${\bf u}_B$ par les courants de branches ${\bf i}_B$. Si le circuit comporte uniquement des résistances linéaires, on définit la matrice de résistance de branches ${\bf R}_B$ de dimension $b \times b$ comme la matrice diagonale suivante
-\[{\bf R}_B = \left[
+L'application de la loi d'Ohm dans chaque branche permet de remplacer les tensions de branches $\mathbf{u}_B$ par les courants de branches $\mathbf{i}_B$. Si le circuit comporte uniquement des résistances linéaires, on définit la matrice de résistance de branches $\mathbf{R}_B$ de dimension $b \times b$ comme la matrice diagonale suivante
+\[\mathbf{R}_B = \left[
 \begin{array}{cccc}
 R_1 & \\
-& R_2 & {\bf 0} & \\
-&  {\bf 0} & \ddots \\
+& R_2 & \mathbf{0} & \\
+&  \mathbf{0} & \ddots \\
 & & & R_b
 \end{array} \right]\]
 
@@ -786,21 +781,21 @@ R_1 & \\
 	u_2 =  R_2 i_{2}, \quad 
 	\ldots , \quad 
 	u_7 =  R_7 i_{7}
-	\quad \Longleftrightarrow \quad {\bf u}_B = {\bf R}_B {\bf i}_B
+	\quad \Longleftrightarrow \quad \mathbf{u}_B = \mathbf{R}_B \mathbf{i}_B
 	\]
 	\[\begin{array}{rcl}
 	R_1 i_1-R_3 i_3+R_5 i_5 & = & -v_{s1}\\
 	R_2 i_2-R_3 i_3+R_6 i_6 & = & -v_{s1}\\
 	-R_1 i_1+R_2 i_2 + R_7 i_7 & = & 0
 	\end{array}
-	\quad \Longleftrightarrow \quad {\bf B}\,{\bf R}_B{\bf i}_B = {\bf v}_{sM}
+	\quad \Longleftrightarrow \quad \mathbf{B}\,\mathbf{R}_B\mathbf{i}_B = \mathbf{v}_{sM}
 	\]}
 \end{testexample}
 
 \paragraph{Matrice de résistance de mailles.} %
-Comme illustré aux étapes (\ref{eq:MM_5}) et (\ref{eq:MM_6}) de la dérivation de la méthode des mailles, on peut remplacer les courants de branche ${\bf i}_B$ par les courants de maille ${\bf i}_M$.
+Comme illustré aux étapes (\ref{eq:MM_5}) et (\ref{eq:MM_6}) de la dérivation de la méthode des mailles, on peut remplacer les courants de branche $\mathbf{i}_B$ par les courants de maille $\mathbf{i}_M$.
 \begin{testexample}[Matrice de résistance de mailles.] Pour le même exemple que celui qui a servi à illustrer $\mathbf{R}_B$, on a 
-	$${\bf i}_B = {\bf B}^T {\bf i}_M$$ ou encore 
+	$$\mathbf{i}_B = \mathbf{B}^T \mathbf{i}_M$$ ou encore 
 	$$i_1 =  i_{M1}-i_{M3} \quad 
 	i_2 =  i_{M2}+i_{M3} \quad 
 	\ldots \quad 
@@ -815,7 +810,7 @@ Comme illustré aux étapes (\ref{eq:MM_5}) et (\ref{eq:MM_6}) de la dérivation
 	\end{gather*}
 	ce qui se traduit sous forme matricielle par
 	\begin{center}
-		$\underbrace{{\bf B}\,{\bf R}_B {\bf B}^T}_{{\bf R}_M}{\bf i}_M = {\bf v}_{sM}$
+		$\underbrace{\mathbf{B}\,\mathbf{R}_B \mathbf{B}^T}_{\mathbf{R}_M}\mathbf{i}_M = \mathbf{v}_{sM}$
 	\end{center}
 \end{testexample}
 
@@ -823,12 +818,12 @@ Ceci illustre une première manière de construire la matrice de résistances de
 \begin{enumerate}
 	\item construire $\mathbf{B}$,
 	\item construire $\mathbf{R}_B$,
-	\item calculer $\mathbf{R}_M = {\bf B}\,{\bf R}_B {\bf B}^T$
+	\item calculer $\mathbf{R}_M = \mathbf{B}\,\mathbf{R}_B \mathbf{B}^T$
 \end{enumerate}
 Il existe des méthodes parfois plus directes pour construire $\mathbf{R}_M$.
 
-\subsection{Détermination de $\mathbf{R}_M$ par inspection}
-Appliquer $$\mathbf{R}_M = {\bf B}\,{\bf R}_B {\bf B}^T$$ revient, lorsque $\mathbf{R}_B$ est diagonale\footnote{Ce qui n'est pas le cas avec des sources commandées.}, à appliquer la règle d'inspection du Tableau~\ref{tab:inspectionR}.	 
+\subsection{Détermination de \texorpdfstring{$\mathbf{R}_M$}{R\_M} par inspection}
+Appliquer $$\mathbf{R}_M = \mathbf{B}\,\mathbf{R}_B \mathbf{B}^T$$ revient, lorsque $\mathbf{R}_B$ est diagonale\footnote{Ce qui n'est pas le cas avec des sources commandées.}, à appliquer la règle d'inspection du Tableau~\ref{tab:inspectionR}.	 
 \begin{table}[ht]
 	\caption{Règle d'inspection pour déterminer les éléments de $\mathbf{R}_M$.}\label{tab:inspectionR}
 	\begin{boxedminipage}{\textwidth}
@@ -842,7 +837,7 @@ Appliquer $$\mathbf{R}_M = {\bf B}\,{\bf R}_B {\bf B}^T$$ revient, lorsque $\mat
 \begin{testexample}[Détermination de $\mathbf{R}_M$ par inspection.]
 	Pour l'exemple précédent, on a directement 
 	\[
-	{\bf R}_M= 
+	\mathbf{R}_M= 
 	\left[ \begin{array}{ccc}
 	R_1+R_3+R_5 & R_3 & -R_1 \\
 	R_3 & R_2+R_3+R_6 & R_2 \\
@@ -861,16 +856,16 @@ indépendantes du circuit original (Figure~\ref{fig:reseau_equivalent_MM}).
 	\caption{Réseau équivalent.}
 	\label{fig:reseau_equivalent_MM}
 \end{figure}
-Il s'agit d'un réseau passifié avec un accès à chaque maillon (on ouvre le maillon), et une source indépendante de tension agissant à chaque accès (on ferme les maillons) correspondant aux composantes de ${\bf v}_{sM}$.
+Il s'agit d'un réseau passifié avec un accès à chaque maillon (on ouvre le maillon), et une source indépendante de tension agissant à chaque accès (on ferme les maillons) correspondant aux composantes de $\mathbf{v}_{sM}$.
 
-\subsection{Détermination de $\mathbf{R}_M$ par expérimentation}
-La dernière méthode pour déterminer $\mathbf{R}_M$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, ${\bf R}_M$ caractérise le circuit passifié. Les relations $u-i$ aux $b-(n-1)$ accès s'écrivent : 
+\subsection{Détermination de \texorpdfstring{$\mathbf{R}_M$}{R\_M} par expérimentation}
+La dernière méthode pour déterminer $\mathbf{R}_M$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, $\mathbf{R}_M$ caractérise le circuit passifié. Les relations $u-i$ aux $b-(n-1)$ accès s'écrivent : 
 \begin{eqnarray*}
 	u_{1} & = & R_{11}i_{1} + R_{12}i_{2}+ \ldots \\
 	u_{2} & = & R_{21}i_{1} + R_{22}i_{2}+ \ldots 
 \end{eqnarray*}
-où ${\bf i}$ est le vecteur des courants injectés aux
-accès, ${\bf u}$ est le vecteur des tensions aux accès.
+où $\mathbf{i}$ est le vecteur des courants injectés aux
+accès, $\mathbf{u}$ est le vecteur des tensions aux accès.
 
 \begin{marginfigure}[-1cm]
 	\centering
@@ -880,7 +875,7 @@ accès, ${\bf u}$ est le vecteur des tensions aux accès.
 	\label{fig:experimentation_MM}
 \end{marginfigure}
 
-Les éléments de ${\bf R}_M$ sont alors déterminés par des essais
+Les éléments de $\mathbf{R}_M$ sont alors déterminés par des essais
 successifs, cf. Figure~\ref{fig:experimentation_MM} et Tableau~\ref{tab:experimentation_MM}. Cette méthode se révèle incontournable quand le circuit comporte des couplages entre branches ou quand, tout simplement, on n'a pas accès aux paramètres du circuit et on l'identifie par des mesures «~physiques~».
 \begin{table}[htb]
 	\caption{Règle d'expérimentation pour déterminer les éléments de $\mathbf{R}_M$.}\label{tab:experimentation_MM}
@@ -899,7 +894,7 @@ successifs, cf. Figure~\ref{fig:experimentation_MM} et Tableau~\ref{tab:experime
 	\begin{center}
 		\includegraphics[width=0.5\linewidth]{figs/methodes-generales/ex_exp_MM_0}
 	\end{center}
-	Calculons quelques éléments de ${\bf R}_M$. Commençons par 
+	Calculons quelques éléments de $\mathbf{R}_M$. Commençons par 
 	$R_{11}=v_{I}|_{i_{I}=1,i_{II}=i_{III}=0}$
 	ce qui se traduit par l'expérience suivante : 
 	\begin{center}
@@ -922,14 +917,14 @@ successifs, cf. Figure~\ref{fig:experimentation_MM} et Tableau~\ref{tab:experime
 
 
 \subsection{Gestion des sources dépendantes de type CVT}
-L'exemple de la section précédente nous a montré comment gérer une source de type CVT. On peut également les traiter avec la méthode de base, lors de la construction de la matrice $\mathbf{R}_B$, la matrice ${\bf B}$ étant indépendante de la nature des éléments qui constituent les branches. 
+L'exemple de la section précédente nous a montré comment gérer une source de type CVT. On peut également les traiter avec la méthode de base, lors de la construction de la matrice $\mathbf{R}_B$, la matrice $\mathbf{B}$ étant indépendante de la nature des éléments qui constituent les branches. 
 
 \begin{testexample}
 	Soit le circuit de la figure suivante, comportant une source CVT :
 	\begin{center}
 		\includegraphics[width=0.5\linewidth]{figs/methodes-generales/ex_exp_MM_0}
 	\end{center}
-	\[{\bf R}_B=
+	\[\mathbf{R}_B=
 	\left[
 	\begin{array}{cccccc}
 	0 & 0 & 0 & 0 & r_m & 0\\
@@ -940,7 +935,7 @@ L'exemple de la section précédente nous a montré comment gérer une source de
 	0 & 0 & 0 & 0 & 0 & R_7
 	\end{array}\right]\]
 	
-	\[{\bf R}_M={\bf B}{\bf R}_B{\bf B}^T= 
+	\[\mathbf{R}_M=\mathbf{B}\mathbf{R}_B\mathbf{B}^T= 
 	\left[
 	\begin{array}{ccc}
 	R_3+R_5 & R_3+r_m & 0 \\
@@ -948,10 +943,10 @@ L'exemple de la section précédente nous a montré comment gérer une source de
 	0 & R_2-r_m & R_2+R_7
 	\end{array}\right]\]
 	
-	${\bf R}_B$ et  ${\bf R}_M$ ne sont plus des matrices symétriques.
+	$\mathbf{R}_B$ et  $\mathbf{R}_M$ ne sont plus des matrices symétriques.
 \end{testexample}
 
-Par contre,  ${\bf R}_M$ ne peut plus être déterminée par inspection, ou dans tous les cas pas totalement.
+Par contre,  $\mathbf{R}_M$ ne peut plus être déterminée par inspection, ou dans tous les cas pas totalement.
 
 \subsection{Gestion des sources indépendantes de courant}
 
@@ -973,11 +968,11 @@ On vérifie que dans le reste du circuit, les lois de Kirchhoff sont inchangées
 \subsection{Généralisation du théorème de Thévenin à plusieurs accès}
 Considérons le schéma équivalent du circuit déduit de la méthode des mailles (Figure~\ref{fig:theveninMM}), avec $M=b-(n-1)$ accès.
 Les relations $u-i$ pour les $M$ accès :
-\[{\bf u}=-{\bf v}_{sM}+{\bf R}_M{\bf i}_M\]
+\[\mathbf{u}=-\mathbf{v}_{sM}+\mathbf{R}_M\mathbf{i}_M\]
 ou encore
-\[{\bf u}=-{\bf v}_{sM}+{\bf R}_M{\bf i}\]
+\[\mathbf{u}=-\mathbf{v}_{sM}+\mathbf{R}_M\mathbf{i}\]
 On en déduit le schéma équivalent de Thévenin à $M$ accès par simple identification :
-\[ {\bf v}_{Th} = - {\bf v}_{sM}\,\, , \quad \quad {\bf R}_{Th}={\bf R}_{M}\]
+\[ \mathbf{v}_{Th} = - \mathbf{v}_{sM}\,\, , \quad \quad \mathbf{R}_{Th}=\mathbf{R}_{M}\]
 \begin{figure}[htb]
 	\centering
 	\includegraphics[width=0.7\linewidth]{figs/methodes-generales/thevenin}
@@ -999,52 +994,44 @@ Utilisons les indices $\mathbf{a}$ et $\mathbf{b}$ pour partitionner les vecteur
 {\small
 	\[\left[
 	\begin{array}{c}
-	{\bf u}_{\bf a}\\
-	{\bf u}_{\bf b}
+	\mathbf{u}_\mathbf{a}\\
+	\mathbf{u}_\mathbf{b}
 	\end{array}\right]=
 	- \left[
 	\begin{array}{c}
-	{\bf v}_{s{\bf a}}\\
-	{\bf v}_{s{\bf b}}
+	\mathbf{v}_{s\mathbf{a}}\\
+	\mathbf{v}_{s\mathbf{b}}
 	\end{array}\right] + 
 	\left[
 	\begin{array}{cc}
-	{\bf R}_{\bf a,a}& {\bf R}_{\bf a,b}\\
-	{\bf R}_{\bf b,a}& {\bf R}_{\bf b,b}
+	\mathbf{R}_\textbf{a,a}& \mathbf{R}_\textbf{a,b}\\
+	\mathbf{R}_\textbf{b,a}& \mathbf{R}_\textbf{b,b}
 	\end{array}\right]
 	\left[
 	\begin{array}{c}
-	{\bf i}_{\bf a}\\
-	{\bf i}_{\bf b}
+	\mathbf{i}_\mathbf{a}\\
+	\mathbf{i}_\mathbf{b}
 	\end{array}\right]\]
 	
 	\[
-	{\bf u}_{\bf b}=0 =-{\bf v}_{s{\bf b}}+{\bf R}_{\bf b,a}{\bf i}_{\bf a}+{\bf
-		R}_{\bf b,b}{\bf i}_{\bf b} \rightarrow 
-	{\bf i}_{\bf b}={\bf R}_{\bf b,b}^{-1}({\bf v}_{s{\bf b}}-{\bf R}_{\bf
-		b,a}{\bf
-		i}_{\bf a})\]
+	\mathbf{u}_\mathbf{b}=0 =-\mathbf{v}_{s\mathbf{b}}+\mathbf{R}_\textbf{b,a}\mathbf{i}_\mathbf{a}+\mathbf{R}_\textbf{b,b}\mathbf{i}_\mathbf{b} \rightarrow 
+	\mathbf{i}_\mathbf{b}=\mathbf{R}_\textbf{b,b}^{-1}(\mathbf{v}_{s\mathbf{b}}-\mathbf{R}_\textbf{b,a}\mathbf{i}_\mathbf{a})\]
 	
-	\[{\bf u}_{\bf a}=(-{\bf v}_{s{\bf a}}+{\bf R}_{\bf a,b}{\bf R}_{\bf b,b}^{-1}{\bf
-		v}_{s{\bf b}})
-	+({\bf R}_{\bf a,a}-{\bf R}_{\bf a,b}{\bf R}_{\bf b,b}^{-1}{\bf
-		R}_{\bf b,a}){\bf
-		i}_{\bf a}\]
+	\[\mathbf{u}_\mathbf{a}=(-\mathbf{v}_{s\mathbf{a}}+\mathbf{R}_\textbf{a,b}\mathbf{R}_\textbf{b,b}^{-1}\mathbf{v}_{s\mathbf{b}})
+	+(\mathbf{R}_\textbf{a,a}-\mathbf{R}_\textbf{a,b}\mathbf{R}_\textbf{b,b}^{-1}\mathbf{R}_\textbf{b,a})\mathbf{i}_\mathbf{a}\]
 	
 	Finalement :
-	\[ {\bf u}_{\bf a}=
-	{\bf v}_{Th}+{\bf R}_{Th}{\bf i}_{\bf a}\]}
+	\[ \mathbf{u}_\mathbf{a}=
+	\mathbf{v}_{Th}+\mathbf{R}_{Th}\mathbf{i}_\mathbf{a}\]}
 on a 
 \begin{itemize}
 	\item le vecteur des sources équivalentes de Thévenin :
-	\[{\bf v}_{Th}=-{\bf v}_{s{\bf a}}+{\bf R}_{\bf a,b}{\bf R}_{\bf b,b}^{-1}{\bf
-		v}_{s{\bf b}}\]
+	\[\mathbf{v}_{Th}=-\mathbf{v}_{s\mathbf{a}}+\mathbf{R}_\textbf{a,b}\mathbf{R}_\textbf{b,b}^{-1}\mathbf{v}_{s\mathbf{b}}\]
 	c'est le vecteur des tensions  aux bornes des accès à vide
-	(${\bf i}_{\bf a}={\bf 0}$)
+	($\mathbf{i}_\mathbf{a}=\mathbf{0}$)
 	\item la matrice de résistances de Thévenin, 
 	matrice de résistances «~réduite~» aux accès :
-	\[{\bf R}_{Th}={\bf R}_{\bf a,a}-{\bf R}_{\bf a,b}{\bf R}_{\bf b,b}^{-1}{\bf
-		R}_{\bf b,a}\]
+	\[\mathbf{R}_{Th}=\mathbf{R}_\textbf{a,a}-\mathbf{R}_\textbf{a,b}\mathbf{R}_\textbf{b,b}^{-1}\mathbf{R}_\textbf{b,a}\]
 	qui peut être déterminée par expérimentation, mais jamais par inspection.
 \end{itemize}
 

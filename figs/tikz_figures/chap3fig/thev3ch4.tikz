@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \filldraw[black] (9.30222,4.10889) circle (0.06667cm);
 \path (9.30222,3.94444) node[text=black,anchor=base] {-};
 \filldraw[black] (9.39111,2.37111) circle (0.06667cm);

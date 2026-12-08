@@ -1,6 +1,6 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
-\path (6.28889,3.84444) node[text=black,anchor=base east] {linéaire};
+\sffamily
+\path (6.28889,3.84444) node[text=black,anchor=base east] {linaire};
 \path (3.87333,4.67778) node[text=black,anchor=base west] {$v_o$};
 \path (8.10444,3.22222) node[text=black,anchor=base east] {$v_o$};
 \path (9,3.46667) node[text=black,anchor=base west] {saturation};

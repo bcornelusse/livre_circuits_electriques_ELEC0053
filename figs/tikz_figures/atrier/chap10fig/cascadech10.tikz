@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (7.9,6.40444) node[text=black,anchor=base] {$Q^{b}$};
 \path (3.58,6.40444) node[text=black,anchor=base] {$Q^{a}$};
 \path (1.88889,5.45556) node[text=black,anchor=base] {$I_{1}=I_{1}^{a}$};

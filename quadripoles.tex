@@ -101,9 +101,9 @@ Connectons une source de courant $i_{s1}$ à l'accès $11'$ et mesurons le coura
 \caption{Troisième condition de réciprocité.}\label{fig:recipro_3}
 \end{figure}
 
-\section{Matrice d'impédances $\mathbf{Z}(j\omega)$}%
+\section{Matrice d'impédances \texorpdfstring{$\mathbf{Z}(j\omega)$}{Z(jw)}}%
 \[
-{\bf U}=\left(
+\mathbf{U}=\left(
 \begin{array}{l}
 \bar{U}_1\\
 \bar{U}_2
@@ -116,10 +116,10 @@ Z_{21}(j\omega)  &Z_{22}(j\omega)
 \begin{array}{l}
 \bar{I}_1\\
 \bar{I}_2
-\end{array} \right)={\bf Z}(j\omega){\bf I}\]
-${\bf Z}(j\omega)$ est la matrice d'impédances du circuit réduite à ses accès $11'$
+\end{array} \right)=\mathbf{Z}(j\omega)\mathbf{I}\]
+$\mathbf{Z}(j\omega)$ est la matrice d'impédances du circuit réduite à ses accès $11'$
 et $22'$.
-Les éléments de ${\bf Z}$ sont obtenus par essais à vide :
+Les éléments de $\mathbf{Z}$ sont obtenus par essais à vide :
 \begin{xalignat*}{2}
 	Z_{11} &= \frac{\bar{U}_1}{\bar{I}_1}|_{\bar{I}_2=0} & Z_{22} &= \frac{\bar{U}_2}{\bar{I}_2}|_{\bar{I}_1=0}\\
 	Z_{21} &= \frac{\bar{U}_2}{\bar{I}_1}|_{\bar{I}_2=0} & Z_{12} &= \frac{\bar{U}_1}{\bar{I}_2}|_{\bar{I}_1=0}
@@ -129,7 +129,7 @@ Les éléments de ${\bf Z}$ sont obtenus par essais à vide :
 %--------------------------------------------------------------------------------
 
 \paragraph{Cas du quadripôle \textbf{réciproque}.}%
-La matrice ${\bf Z}(j\omega)$ d'un quadripôle réciproque est symétrique : $$Z_{12}(j\omega)=Z_{21}(j\omega)$$
+La matrice $\mathbf{Z}(j\omega)$ d'un quadripôle réciproque est symétrique : $$Z_{12}(j\omega)=Z_{21}(j\omega)$$
 
 Car, comme illustré à la Figure~\ref{fig:identificationZ}, 
 \[Z_{21} = \bar{U}_2|_{\bar{I}_1=1;\bar{I}_2=0}\]
@@ -157,7 +157,7 @@ Et d'après la condition 2 de la propriété de réciprocité : $\bar{U}_1=Z_{12
 	\draw (A2') to[american current source, l_=$1\text{ A}$] (A2);
 	\draw (A1) to[open, v=$\bar{U}_{1}$] (A1');
 \end{circuitikz}
-\caption{Identification de ${\bf Z}$.} \label{fig:identificationZ}
+\caption{Identification de $\mathbf{Z}$.} \label{fig:identificationZ}
 \end{figure*}
 
 \paragraph{Propriété des «~quadripôles RLC~».}
@@ -203,7 +203,7 @@ Donc $\mathbf{Z}(j\omega)$ doit être symétrique et telle que $Z_{11}=Z_{22}$.
 
 \section{Matrice d'admittances}%
 \[
-{\bf I}=\left(
+\mathbf{I}=\left(
 \begin{array}{l}
 \bar{I}_1\\
 \bar{I}_2
@@ -216,10 +216,10 @@ Y_{21}(j\omega)  &Y_{22}(j\omega)
 \begin{array}{l}
 \bar{U}_1\\
 \bar{U}_2
-\end{array} \right)={\bf Y}(j\omega){\bf U}\]
-${\bf Y}(j\omega)$ est la matrice d'admittances du circuit réduite à ses accès 11'
+\end{array} \right)=\mathbf{Y}(j\omega)\mathbf{U}\]
+$\mathbf{Y}(j\omega)$ est la matrice d'admittances du circuit réduite à ses accès 11'
 et 22'.
-Les éléments de ${\bf Y}$ sont obtenus par essais en court-circuit :
+Les éléments de $\mathbf{Y}$ sont obtenus par essais en court-circuit :
 \begin{xalignat*}{2}
 	Y_{11} &= \frac{\bar{I}_1}{\bar{U}_1}|_{\bar{U}_2=0} & Y_{22} &= \frac{\bar{I}_2}{\bar{U}_2}|_{\bar{U}_1=0}\\
 	Y_{21} &= \frac{\bar{I}_2}{\bar{U}_1}|_{\bar{U}_2=0} & Y_{12} &= \frac{\bar{I}_1}{\bar{U}_2}|_{\bar{U}_1=0}
@@ -232,7 +232,7 @@ Les éléments de ${\bf Y}$ sont obtenus par essais en court-circuit :
 
 %--------------------------------------------------------------------------------
 
-\section{Matrice de transfert directe $\mathbf{T}(j\omega)$}%
+\section{Matrice de transfert directe \texorpdfstring{$\mathbf{T}(j\omega)$}{T(jw)}}%
 Elle relie les grandeurs d'un accès à celles de l'autre accès :
 \[
 \left(
@@ -248,14 +248,14 @@ C(j\omega)  &D(j\omega)
 \begin{array}{l}
 \bar{U}_2\\
 \bar{I}'_2
-\end{array} \right)={\bf T}(j\omega)
+\end{array} \right)=\mathbf{T}(j\omega)
 \left(
 \begin{array}{l}
 \bar{U}_2\\
 \bar{I}'_2
 \end{array} \right)
 \]
-Les éléments de ${\bf T}$ sont obtenus par des essais à vide et en court-circuit :
+Les éléments de $\mathbf{T}$ sont obtenus par des essais à vide et en court-circuit :
 \begin{minipage}[c]{6cm}
 	\begin{xalignat*}{2}
 		A &= \left.\frac{\bar{U}_1}{\bar{U}_2}\right|_{\bar{I}'_2=0} & B &=\left.\frac{\bar{U}_1}{\bar{I}'_2}\right|_{\bar{U}_2=0}\\
@@ -271,27 +271,27 @@ Les éléments de ${\bf T}$ sont obtenus par des essais à vide et en court-circ
 
 %--------------------------------------------------------------------------------
 
-\paragraph{Relations avec les éléments des matrices ${\bf Z}$ et ${\bf Y}$.}%
+\paragraph{Relations avec les éléments des matrices $\mathbf{Z}$ et $\mathbf{Y}$.}%
 \begin{xalignat*}{2}
 	A & = \frac{Z_{11}}{Z_{21}} & C & = \frac{1}{Z_{21}}\\
 	B & = -\frac{1}{Y_{21}} & D & = -\frac{Y_{11}}{Y_{21}}
 \end{xalignat*}
-Comme ${\bf Z}={\bf Y}^{-1}$ et ${\bf Y}={\bf Z}^{-1}$
+Comme $\mathbf{Z}=\mathbf{Y}^{-1}$ et $\mathbf{Y}=\mathbf{Z}^{-1}$
 \begin{xalignat*}{2}
-	A& = -\frac{Y_{22}}{Y_{21}}  & C & = -\frac{\text{det}\,{\bf Y}}{Y_{21}} \\
-	B& = \frac{\text{det}\,{\bf Z}}{Z_{21}}  & D & = \frac{Z_{22}}{Z_{21}}
+	A& = -\frac{Y_{22}}{Y_{21}}  & C & = -\frac{\text{det}\,\textbf{Y}}{Y_{21}} \\
+	B& = \frac{\text{det}\,\textbf{Z}}{Z_{21}}  & D & = \frac{Z_{22}}{Z_{21}}
 \end{xalignat*}
 
 
 \begin{itemize}
-	\item Quadripôle \textbf{réciproque} : on vérifie $\text{det}\, {\bf T}=AD-BC=1$
+	\item Quadripôle \textbf{réciproque} : on vérifie $\text{det}\, \mathbf{T}=AD-BC=1$
 	\item Quadripôle \textbf{symétrique} : en plus $A=D$
 \end{itemize}
 
 
 %--------------------------------------------------------------------------------
 
-\section{Matrice de transfert inverse $\mathbf{T}_-(j\omega)$}%
+\section{Matrice de transfert inverse \texorpdfstring{$\mathbf{T}_-(j\omega)$}{T\_-(jw)}}%
 \[
 \left(
 \begin{array}{l}
@@ -306,7 +306,7 @@ C'(j\omega)  &D'(j\omega)
 \begin{array}{l}
 \bar{U}_1\\
 \bar{I}'_1
-\end{array} \right)={\bf T}_{-}(j\omega)
+\end{array} \right)=\mathbf{T}_{-}(j\omega)
 \left(
 \begin{array}{l}
 \bar{U}_1\\
@@ -321,15 +321,15 @@ C'(j\omega)  &D'(j\omega)
 
 %--------------------------------------------------------------------------------
 
-\paragraph{Relation avec la matrice ${\bf T}$.}%
+\paragraph{Relation avec la matrice $\mathbf{T}$.}%
 
 
-De la définition de ${\bf T}$
+De la définition de $\mathbf{T}$
 \[
 \begin{pmatrix}
 \bar{U}_2\\
 \bar{I}_2'
-\end{pmatrix} = \frac{1}{\text{det}\, {\bf T}}
+\end{pmatrix} = \frac{1}{\text{det}\, \mathbf{T}}
 \begin{pmatrix}
 D & -B\\
 -C & A
@@ -342,7 +342,7 @@ De là:
 \begin{pmatrix}
 \bar{U}_2\\
 \bar{I}_2
-\end{pmatrix} = \frac{1}{\text{det}\, {\bf T}}
+\end{pmatrix} = \frac{1}{\text{det}\, \mathbf{T}}
 \begin{pmatrix}
 D & B\\
 C & A
@@ -353,19 +353,19 @@ C & A
 
 
 \begin{itemize}
-	\item Quadripôle \textbf{réciproque} : $\text{det}\, {\bf T}_{-}=1$
-	\item Quadripôle \textbf{symétrique} : en plus $A'=D' \quad \Rightarrow \quad {\bf T}={\bf T}_{-}$
+	\item Quadripôle \textbf{réciproque} : $\text{det}\, \mathbf{T}_{-}=1$
+	\item Quadripôle \textbf{symétrique} : en plus $A'=D' \quad \Rightarrow \quad \mathbf{T}=\mathbf{T}_{-}$
 \end{itemize}	
 
 
 %--------------------------------------------------------------------------------
 
 \paragraph{Remarque.}%
-La matrice de transfert ${\bf T}$ est plus générale que la matrice
-d'impédances ${\bf Z}$ ou la matrice d'admittances ${\bf Y}$.
+La matrice de transfert $\mathbf{T}$ est plus générale que la matrice
+d'impédances $\mathbf{Z}$ ou la matrice d'admittances $\mathbf{Y}$.
 
-Certains quadripôles possèdent une matrice ${\bf Z}$ singulière et
-donc pas de matrice~${\bf Y}$ :
+Certains quadripôles possèdent une matrice $\mathbf{Z}$ singulière et
+donc pas de matrice~$\mathbf{Y}$ :
 \begin{center}
 \begin{circuitikz}[american voltages]% or tikzpicture
 	\draw (0,0) coordinate (A1)
@@ -379,19 +379,19 @@ donc pas de matrice~${\bf Y}$ :
 	\draw (A2') to[open, v^=$\bar{U}_2$] (A2);
 \end{circuitikz}
 \end{center}
-\[{\bf Z} =
+\[\mathbf{Z} =
 \begin{pmatrix}
 Z & Z \\
 Z & Z
 \end{pmatrix} \qquad
-{\bf T} = 
+\mathbf{T} = 
 \begin{pmatrix}
 1 & 0 \\
 \frac{1}{Z} & 1 
 \end{pmatrix}\]
-D'autres ont une matrice ${\bf Y}$ singulière et donc pas de matrice ${\bf Z}$. 
-Certains n'ont ni matrice ${\bf Z}$ ni matrice ${\bf Y}$.
-Ils ont tous une matrice de transfert ${\bf T}$.
+D'autres ont une matrice $\mathbf{Y}$ singulière et donc pas de matrice $\mathbf{Z}$. 
+Certains n'ont ni matrice $\mathbf{Z}$ ni matrice $\mathbf{Y}$.
+Ils ont tous une matrice de transfert $\mathbf{T}$.
 
 
 %--------------------------------------------------------------------------------
@@ -405,7 +405,7 @@ Elles relient les grandeurs relatives à des accès différents et sont surtout 
 \bar{U}_1\\
 \bar{I}_2
 \end{array} \right)
-={\bf H}\left(
+=\mathbf{H}\left(
 \begin{array}{l}
 \bar{I}_1\\
 \bar{U}_2
@@ -418,7 +418,7 @@ Elles relient les grandeurs relatives à des accès différents et sont surtout 
 \bar{I}_1\\
 \bar{U}_2
 \end{array} \right)
-={\bf G}\left(
+=\mathbf{G}\left(
 \begin{array}{l}
 \bar{U}_1\\
 \bar{I}_2
@@ -426,12 +426,12 @@ Elles relient les grandeurs relatives à des accès différents et sont surtout 
 \]
 
 on a évidemment 
-\[{\bf G}={\bf H}^{-1}\]
+\[\mathbf{G}=\mathbf{H}^{-1}\]
 
 \section{Quadripôles réciproques usuels}
 
 \paragraph{Quadripôles en $T$ et en $\Pi$.}%
-\[{\bf Z}_{T}=\left(
+\[\mathbf{Z}_{T}=\left(
 \begin{array}{cc}
 Z_1+Z_3 & Z_3\\
 Z_3 & Z_2+Z_3
@@ -454,7 +454,7 @@ Z_3 & Z_2+Z_3
 
 
 \[
-{\bf Y}_{\pi}=\left(
+\mathbf{Y}_{\pi}=\left(
 \begin{array}{cc}
 Y_1+Y_3 & -Y_3\\
 -Y_3 & Y_2+Y_3
@@ -482,7 +482,7 @@ Y_1+Y_3 & -Y_3\\
 \paragraph{Quadripôle en treillis.}%
 C'est un quadripôle à trois mailles indépendantes. Sa matrice d'impédances réduite aux accès 1 et 2 s'écrit
 \begin{equation}
-{\bf Z}=\frac{1}{\sum Z}\left(
+\mathbf{Z}=\frac{1}{\sum Z}\left(
 \begin{array}{cc}
 (Z_1+Z_2)(Z_3+Z_4) & Z_2Z_4-Z_1Z_3\\
 Z_2Z_4-Z_1Z_3 & (Z_1+Z_4)(Z_2+Z_3) 
@@ -525,7 +525,7 @@ avec $\sum Z=Z_1+Z_2+Z_3+Z_4$.
 Un cas particulier important est le treillis symétrique obtenu à partir du treillis général lorsque
 \[Z_3=Z_1 \qquad \text{et} \qquad Z_4=Z_2\]
 Sa matrice d'impédances se réduit à partir de (\ref{eq:quad_treillis}) ou plus simplement par des essais à vide et en court-circuit.
-\[{\bf Z}=\left(
+\[\mathbf{Z}=\left(
 \begin{array}{cc}
 \frac{Z_1+Z_2}{2} & \frac{Z_2-Z_1}{2}\\
 \frac{Z_2-Z_1}{2} & \frac{Z_1+Z_2}{2}
@@ -570,10 +570,10 @@ On voit ainsi que la matrice d'impédances du quadripôle résultant de l'associ
 de deux quadripôles en série est égale à la somme des matrices d'impédances des deux
 quadripôles pris séparément~:
 \begin{align}
-{\bf I}^{a}  &= {\bf I}^{b} = {\bf I}\notag\\
-{\bf U} &={\bf U}^{a}+{\bf U}^{b}={\bf Z}^{a} {\bf I}^{a} + {\bf Z}^{b}
-{\bf I}^{b}= {\bf Z}\, {\bf I}\notag\\
-{\bf Z} &={\bf Z}^{a}+{\bf Z}^{b}\label{eq:quad_serie}
+\mathbf{I}^{a}  &= \mathbf{I}^{b} = \mathbf{I}\notag\\
+\mathbf{U} &=\mathbf{U}^{a}+\mathbf{U}^{b}=\mathbf{Z}^{a} \mathbf{I}^{a} + \mathbf{Z}^{b}
+\mathbf{I}^{b}= \mathbf{Z}\, \mathbf{I}\notag\\
+\mathbf{Z} &=\mathbf{Z}^{a}+\mathbf{Z}^{b}\label{eq:quad_serie}
 \end{align}
 \begin{marginfigure}
 	\centering
@@ -634,18 +634,18 @@ $1',2'$ de $Q_a$ et $1,2$ de $Q_b$.
 	\caption{Association en série de quadripôles pour laquelle la relation (\ref{eq:quad_serie}) ne tient pas. \label{fig:quad_serie_ce}}
 \end{marginfigure}
 Voici un contre-exemple. Comme illustré à la Figure~\ref{fig:quad_serie_ce},
-\[{\bf Z}^{a}={\bf Z}^{b}=
+\[\mathbf{Z}^{a}=\mathbf{Z}^{b}=
 \begin{pmatrix}
 2 & 1 \\
 1 & 2
 \end{pmatrix}\]
 Mais
 \vspace*{4mm}
-\[{\bf Z}=
+\[\mathbf{Z}=
 \begin{pmatrix}
 3.5 & 2.5 \\
 2.5 & 3.5
-\end{pmatrix} \neq {\bf Z}^{a}+{\bf Z}^{b}.\]
+\end{pmatrix} \neq \mathbf{Z}^{a}+\mathbf{Z}^{b}.\]
 
 \paragraph{Association en parallèle.}%
 Soient deux quadripôles $Q^a$, $Q^b$ et respectivement $\mathbf{Y}_a$, $\mathbf{Y}_b$ leurs matrices d'admittances aux accès. Recherchons la matrice $\mathbf{Y}$ du quadripôle résultant de leur association en parallèle. 
@@ -676,10 +676,10 @@ Soient deux quadripôles $Q^a$, $Q^b$ et respectivement $\mathbf{Y}_a$, $\mathbf
 \end{figure}
 Il vient (Figure~\ref{fig:quad_para}) :
 \begin{align}
-{\bf U}^{a}  &= {\bf U}^{b} = {\bf U} \notag\\
-{\bf I} &={\bf I}^{a}+{\bf I}^{b}={\bf Y}^{a} {\bf U}^{a} + {\bf Y}^{b}
-{\bf U}^{b}= {\bf Y}\, {\bf U} \notag\\
-{\bf Y} &={\bf Y}^{a}+{\bf Y}^{b} \label{eq:quad_para}
+\mathbf{U}^{a}  &= \mathbf{U}^{b} = \mathbf{U} \notag\\
+\mathbf{I} &=\mathbf{I}^{a}+\mathbf{I}^{b}=\mathbf{Y}^{a} \mathbf{U}^{a} + \mathbf{Y}^{b}
+\mathbf{U}^{b}= \mathbf{Y}\, \mathbf{U} \notag\\
+\mathbf{Y} &=\mathbf{Y}^{a}+\mathbf{Y}^{b} \label{eq:quad_para}
 \end{align}
 La relation (\ref{eq:quad_para}) est valable moyennant certaines conditions analogues à celles imposées à la relation (\ref{eq:quad_serie}). Ces conditions sont l'égalité de la tension entre $1$ et $2$ de $Q^a$
 avec la tension entre $1$ et $2$ de $Q^b$ d'une part, l'égalité de la tension entre $1'$ et $2'$ de $Q^a$
@@ -726,20 +726,20 @@ matrices de transfert. Recherchons la matrice $\mathbf{T}$ du quadripôle résul
 \[
 \begin{pmatrix}
 \bar{U}_1\\\bar{I}_1
-\end{pmatrix} = {\bf T}^{a}
+\end{pmatrix} = \mathbf{T}^{a}
 \begin{pmatrix}
 \bar{U}_{2}^{a}\\\bar{I}_2'^{a}
-\end{pmatrix} = {\bf T}^{a}
+\end{pmatrix} = \mathbf{T}^{a}
 \begin{pmatrix}
 \bar{U}_{1}^{b}\\\bar{I}_1^b
-\end{pmatrix} = {\bf T}^{a}\, {\bf T}^{b}
+\end{pmatrix} = \mathbf{T}^{a}\, \mathbf{T}^{b}
 \begin{pmatrix}
 \bar{U}_2\\\bar{I}'_2
 \end{pmatrix}\]
 Et donc 
-\[{\bf T}={\bf T}^{a}{\bf T}^{b}\]
+\[\mathbf{T}=\mathbf{T}^{a}\mathbf{T}^{b}\]
 On peut généraliser : la matrice de transfert du quadripôle résultant de l'association de $n$ quadripôles en chaîne vaut :
-$${\bf T}={\bf T}^{1}{\bf T}^{2} \cdots {\bf T}^{n}.$$
+$$\mathbf{T}=\mathbf{T}^{1}\mathbf{T}^{2} \cdots \mathbf{T}^{n}.$$
 
 
 

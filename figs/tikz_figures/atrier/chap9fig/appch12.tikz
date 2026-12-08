@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (1.97778,2.48889) node[text=black,anchor=base] {Equations };
 \path (1.97778,2.92222) node[text=black,anchor=base] {integro-differentielles};
 \path (1.97778,3.35556) node[text=black,anchor=base] {du circuit};

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (3.67778,5.28889) node[text=black,anchor=base west] {\textcolor{blue}{Q3}};
 \path (3.61111,3.35556) node[text=black,anchor=base west] {\textcolor{red}{Q2}};
 \path (3.3,2.05556) node[text=black,anchor=base east] {\textcolor{blue}{Q1}};

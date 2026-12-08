@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \filldraw[black] (5.33333,4.51778) circle (0.02222cm);
 \filldraw[black] (5.33333,4.64) circle (0.02222cm);
 \filldraw[black] (5.33333,4.78444) circle (0.02222cm);
@@ -33,15 +33,15 @@
 \path (5.66889,4.18444) node[text=black,anchor=base east] {-};
 \path (2.53556,2.59556) node[text=black,anchor=base east] {-};
 \path (2.45556,2.06667) node[text=black,anchor=base] {+};
-\path (2.36222,2.33333) node[text=black,anchor=base east] {$u_{\bf a}$};
-\path (3.25778,1.26222) node[text=black,anchor=base] {$v_{s{\bf a}}$};
-\path (2.36222,3.74444) node[text=black,anchor=base east] {$u_{\bf b}=0$};
-\path (3.25556,3.76667) node[text=black,anchor=base] {$v_{s{\bf b}}$};
-\path (2.09556,2.85556) node[text=black,anchor=base] {$i_{\bf b}$};
+\path (2.36222,2.33333) node[text=black,anchor=base east] {$u_\mathbf{a}$};
+\path (3.25778,1.26222) node[text=black,anchor=base] {$v_{s\mathbf{a}}$};
+\path (2.36222,3.74444) node[text=black,anchor=base east] {$u_\mathbf{b}=0$};
+\path (3.25556,3.76667) node[text=black,anchor=base] {$v_{s\mathbf{b}}$};
+\path (2.09556,2.85556) node[text=black,anchor=base] {$i_\mathbf{b}$};
 \path (2.24444,3.41111) node[text=black,anchor=base] {+};
 \path (2.22444,4.01778) node[text=black,anchor=base east] {-};
-\path (2.1,1.3) node[text=black,anchor=base] {$i_{\bf a}$};
-\path (6.5,3.1) node[text=black,anchor=base] {${\bf R}_M$};
+\path (2.1,1.3) node[text=black,anchor=base] {$i_\mathbf{a}$};
+\path (6.5,3.1) node[text=black,anchor=base] {$\mathbf{R}_M$};
 \path (6.5,3.9) node[text=black,anchor=base] {Circuit};
 \path (6.5,4.33333) node[text=black,anchor=base] {passifie};
 

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (-1.68,3.02222) node[text=black,anchor=base east] {$i_{s1}$};
 \draw[black] (-1.18,3.28) -- (-1.18,3.52222);
 \draw[black] (-1.18,2.64222) -- (-1.18,2.41333);

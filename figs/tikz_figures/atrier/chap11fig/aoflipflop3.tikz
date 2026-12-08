@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \definecolor{penColor}{rgb}{0.56471,0,0.56471}
 \filldraw[penColor] (5.1,1.96667) circle (0.06667cm);
 \draw[arrows=-triangle 45,black] (3.49556,5.61111) -- (3.49556,1.08889);

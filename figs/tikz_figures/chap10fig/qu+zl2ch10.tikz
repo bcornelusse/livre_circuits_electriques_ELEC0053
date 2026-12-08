@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (7.21111,6.54889) node[text=black,anchor=base west] {$\bar{U}_2$};
 \path (5.13111,5.5) node[text=black,anchor=base] {$\bar{I}_{2}^{'}$};
 \path (1.16444,5.78667) node[text=black,anchor=base east] {1};

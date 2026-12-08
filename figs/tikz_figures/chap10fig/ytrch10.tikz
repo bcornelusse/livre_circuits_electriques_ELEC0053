@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (9.17333,4.18) node[text=black,anchor=base west] {$\bar{V}_{s2}=1$};
 \path (-1.33111,4.12444) node[text=black,anchor=base east] {$\bar{V}_{s1}=1$};
 \draw[black] (-0.87111,4.40222) -- (-0.87111,4.61333);

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (3.51556,2.20444) circle (0.33111cm);
 \path (3.51556,2.13333) node[text=black,anchor=base] {+};
 \path (3.52,2.49556) node[text=black,anchor=base] {-};
@@ -30,7 +30,7 @@
 \path (3.07778,3.7) node[text=black,anchor=base east] {$v_{sM2}$};
 \path (4.39111,2.06222) node[text=black,anchor=base] {$I_{M1}$};
 \path (4.39111,3.39556) node[text=black,anchor=base] {$I_{M2}$};
-\path (6.5,3.8) node[text=black,anchor=base] {${\bf R}_M$};
+\path (6.5,3.8) node[text=black,anchor=base] {$\mathbf{R}_M$};
 
 \end{tikzpicture}%
 

@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[dashed,black] (10.73468,1.15953) +(113:5.19089) arc (113:67:5.19089);
 \filldraw[black] (5.61111,4.12222) ellipse (0.06667cm and 0.05111cm);
 \filldraw[black] (5.61111,5.70667) ellipse (0.06667cm and 0.05111cm);

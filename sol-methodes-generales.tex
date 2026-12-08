@@ -1,72 +1,71 @@
-\chapter*{Solutions — Méthodes matricielles}
-\addcontentsline{toc}{chapter}{Solutions — Méthodes matricielles}
+\addchap{Solutions — Méthodes matricielles}
 \begin{solexercise}{\ref{ex:mg-1}}
 	\label{solex:mg-1}
 
 La méthode des nœuds consiste à écrire \ $n-1$ PLK \ en \
 $n-1$ nœuds \ du circuit, un des nœuds étant choisi comme référence
 des tensions. On exprime donc ces relations en fonction des potentiels
-de nœuds \ ${\bf V}_N$~:
-\[ {\bf I}_{sN} = {\bf G}_{N}\, {\bf V}_{N} \]
+de nœuds \ $\mathbf{V}_N$~:
+\[ \mathbf{I}_{sN} = \mathbf{G}_{N}\, \mathbf{V}_{N} \]
 avec
 \begin{enumerate}
-	\item ${\bf G}_{N}$~: la matrice des conductances aux nœuds;
-	\item ${\bf I}_{sN}$~: le vecteur des courants injectés aux nœuds
+	\item $\mathbf{G}_{N}$~: la matrice des conductances aux nœuds;
+	\item $\mathbf{I}_{sN}$~: le vecteur des courants injectés aux nœuds
 	par les sources indépendantes de courant.
 \end{enumerate}
 Le calcul de l'état électrique complet comporte ainsi les étapes suivantes.
 
-\noindent{\bf 1. Choisir un nœud de référence}
+\noindent\textbf{1. Choisir un nœud de référence}
 
 On choisit le nœud e.
 
-\noindent{\bf 2. Détermination de la matrice des conductances aux nœuds} \ ${\bf G}_N$ 
+\noindent\textbf{2. Détermination de la matrice des conductances aux nœuds} \ $\mathbf{G}_N$ 
 
 Cette matrice est donnée par
-\[ {\bf G}_N = {\bf A} \, {\bf G}_B \, {\bf A}^T \]
-avec \ ${\bf A}$ \ la matrice d'incidence réduite du graphe orienté du
+\[ \mathbf{G}_N = \mathbf{A} \, \mathbf{G}_B \, \mathbf{A}^T \]
+avec \ $\mathbf{A}$ \ la matrice d'incidence réduite du graphe orienté du
 circuit passifié représenté ci-dessous
 \begin{center}
 	\includegraphics[width=0.5\linewidth]{sol_exercices/ex1-18-1}
 \end{center}
-\[ {\bf A} \: = \: \left( \begin{array}{ccccccccc}
+\[ \mathbf{A} \: = \: \left( \begin{array}{ccccccccc}
 -1 & 0 & 0 & 0 & 1 & 0 & 0 & 1 & 0\\
 0 & -1 & 0 & 0 & -1 & 1 & 0 & 0 & 1\\
 0 & 0 & -1 & 0 & 0 & -1 & 1 & -1 & 0\\
 0 & 0 & 0 & -1 & 0 & 0 & -1 & 0 & -1
 \end{array} \right) \]
-${\bf G}_B$ \ est la matrice des conductances de branches~:
-\[{\bf G}_B = \mbox{diag} \, (2,5,4,5,3,2,10,3,7)\]
+$\mathbf{G}_B$ \ est la matrice des conductances de branches~:
+\[\mathbf{G}_B = \mbox{diag} \, (2,5,4,5,3,2,10,3,7)\]
 Le circuit ne comporte que des résistances linéaires et des sources indépendantes de courant.
-${\bf G}_N$ \ peut être déterminée directement par la règle d'inspection~:
+$\mathbf{G}_N$ \ peut être déterminée directement par la règle d'inspection~:
 \begin{enumerate}
 	\item Élément diagonal \ $G_{ii} =$ somme des conductances des
 	branches incidentes au nœud \ $i$~;
 	\item élément non diagonal \ $ij =$ opposé de la conductance de la
 	branche liant les nœuds \ $i$ et $j$~.
 \end{enumerate}
-\[ {\bf G}_N \: = \: \left( \begin{array}{cccc}
+\[ \mathbf{G}_N \: = \: \left( \begin{array}{cccc}
 2+3+3 & -3 & -3 & 0\\
 -3 & 3+5+2+7 & -2 & -7\\
 -3 & -2 & 2+4+10+3 & -10\\
 0 & -7 & -10 & 10+7+5
 \end{array} \right)~\text{S}~. \]
-On remarque que \ ${\bf G}_N$ \ est symétrique puisque le circuit ne
+On remarque que \ $\mathbf{G}_N$ \ est symétrique puisque le circuit ne
 comporte que des conductances linéaires et des sources indépendantes
 d'énergie.
 
-\noindent{\bf 3. Détermination du vecteur des courants de nœuds} \ ${\bf I}_{sN}$
+\noindent\textbf{3. Détermination du vecteur des courants de nœuds} \ $\mathbf{I}_{sN}$
 
 L'élément relatif au nœud \ $i$ \ est la somme des courants injectés
 à ce nœud par les sources indépendantes.
-\[ {\bf I}_{sN} \: = \: \left( \begin{array}{c}
+\[ \mathbf{I}_{sN} \: = \: \left( \begin{array}{c}
 -3 \\ 2.5 \\ 1+3 \\ 1
 \end{array} \right)  \]
 
-\noindent{\bf 4. Calcul des potentiels de nœuds}
+\noindent\textbf{4. Calcul des potentiels de nœuds}
 
-De la relation \ ${\bf I}_{sN} = {\bf G}_N {\bf V}_N$~, on déduit~:
-\[ {\bf V}_N \: = \: {\bf G}_N ^{-1} {\bf I}_{sN}\: = \: 
+De la relation \ $\mathbf{I}_{sN} = \mathbf{G}_N \mathbf{V}_N$~, on déduit~:
+\[ \mathbf{V}_N \: = \: \mathbf{G}_N ^{-1} \mathbf{I}_{sN}\: = \: 
 \left( \begin{array}{c} V_a \\ V_b \\ V_c \\ V_d \end{array} \right)
 \: = \: \left( \begin{array}{c} -0.112 \\ 0.306 \\ 0.395 \\ 0.322
 \end{array} \right) \, \text{V.} \] 
@@ -74,12 +73,12 @@ $V_a\, , \, V_b\, , \,V_c\, , \,V_d$ \
 sont les potentiels des différents nœuds du circuit par rapport au
 nœud de référence e.
 
-\noindent{\bf 5. Tensions et courants de branches}
+\noindent\textbf{5. Tensions et courants de branches}
 
 Les tensions de branches se déduisent des SLK
-\[ {\bf U}_B = {\bf A}^T\, {\bf V}_N~. \]
+\[ \mathbf{U}_B = \mathbf{A}^T\, \mathbf{V}_N~. \]
 Les courants de branches se déduisent de la loi d'Ohm écrite pour chaque branche
-\[ {\bf I}_B = {\bf G}_B\, {\bf U}_B~. \]
+\[ \mathbf{I}_B = \mathbf{G}_B\, \mathbf{U}_B~. \]
 
 \begin{tabular}{lll}
 	\multicolumn{2}{l}{\underline{Tensions de branches}} & \underline{Courants de branches}\\[2mm]
@@ -152,19 +151,19 @@ branches sources de courant.
 
 La méthode des mailles consiste à écrire $b-(n-1)$ SLK pour un
 ensemble de mailles fondamentales et à exprimer ces équations en
-fonction des courants de mailles ${\bf I}_M$. Ces relations s'écrivent~:
-\[{\bf V}_{sM}={\bf R}_M \, {\bf I}_M\]
+fonction des courants de mailles $\mathbf{I}_M$. Ces relations s'écrivent~:
+\[\mathbf{V}_{sM}=\mathbf{R}_M \, \mathbf{I}_M\]
 avec~:
 \begin{enumerate}
-	\item ${\bf R}_M$~: la matrice des résistances de mailles
-	\item ${\bf V}_{sM}$~: le vecteur des f.e.m. de mailles imposées par les
+	\item $\mathbf{R}_M$~: la matrice des résistances de mailles
+	\item $\mathbf{V}_{sM}$~: le vecteur des f.e.m. de mailles imposées par les
 	sources indépendantes de tension.
 \end{enumerate}
 
 Le calcul de l'état électrique complet comporte ainsi les étapes
 suivantes.
 
-\noindent{\bf 1. Transformer les branches contenant une source indépendante de courant.}
+\noindent\textbf{1. Transformer les branches contenant une source indépendante de courant.}
 
 Par simple équivalence de source de courant - source de tension, on
 transforme les branches de et ac comme indiqué ci-dessous~:
@@ -176,7 +175,7 @@ Le circuit complet se transforme en~:
 	\includegraphics[width=0.6\linewidth]{sol_exercices/ex1-19-2}
 \end{center}
 
-\noindent{\bf 2. Choisir un arbre et définir les mailles fondamentales
+\noindent\textbf{2. Choisir un arbre et définir les mailles fondamentales
 	correspondantes.}
 
 Le graphe du circuit est représenté par~:
@@ -194,12 +193,12 @@ orientée selon le sens de référence adopté dans le maillon.
 \end{center}
 
 
-\noindent{\bf 3.  Détermination de la matrice des résistances de mailles.}
+\noindent\textbf{3.  Détermination de la matrice des résistances de mailles.}
 
 Cette matrice est donnée par
-\[{\bf R}_M={\bf B}{\bf R}_B{\bf B}^T\]
-avec ${\bf B}$ la matrice des mailles fondamentales qui s'écrit~:
-\[{\bf B}=
+\[\mathbf{R}_M=\mathbf{B}\mathbf{R}_B\mathbf{B}^T\]
+avec $\mathbf{B}$ la matrice des mailles fondamentales qui s'écrit~:
+\[\mathbf{B}=
 \begin{pmatrix}
 1 & 0 & -1 & 0 & 1 & 1 & 0 & 0 & 0\\
 0 & 1 & -1 & 0 & 0 & 1 & 0 & 0 & 0\\
@@ -207,12 +206,12 @@ avec ${\bf B}$ la matrice des mailles fondamentales qui s'écrit~:
 0 & 0 & 0 & 0 & 0  & -1 & -1 & 0 & 1 \\
 0 & 0 & 0 & 0 & -1 & -1 & 0 & 1 & 0
 \end{pmatrix}\]
-${\bf R}_B$ est la matrice des résistances de branches~:
-\[ {\bf R}_B=\mbox{diag}(\dfrac{1}{2},\dfrac{1}{5},\dfrac{1}{4},
+$\mathbf{R}_B$ est la matrice des résistances de branches~:
+\[ \mathbf{R}_B=\mbox{diag}(\dfrac{1}{2},\dfrac{1}{5},\dfrac{1}{4},
 \dfrac{1}{5},\dfrac{1}{3},\dfrac{1}{2},\dfrac{1}{10},
 \dfrac{1}{3},\dfrac{1}{7})\]
 Le circuit ne comporte que des résistances linéaires et des sources
-indépendantes. ${\bf R}_M$ peut  être directement déterminée par la règle
+indépendantes. $\mathbf{R}_M$ peut  être directement déterminée par la règle
 d'inspection~:
 \begin{enumerate}
 	\item élément diagonal $R_{ii}$ = somme des résistances
@@ -222,7 +221,7 @@ d'inspection~:
 	deux mailles coïncident, avec le signe - dans le cas contraire.
 \end{enumerate}
 \begin{eqnarray*}
-	{\bf R}_M & = &
+	\mathbf{R}_M & = &
 	\begin{pmatrix}
 		\frac{1}{2}+\frac{1}{3}+\frac{1}{2}+\frac{1}{4} & 
 		\frac{1}{2}+\frac{1}{4} & \frac{1}{4} & -\frac{1}{2} & -\frac{1}{3}-\frac{1}{2}\\
@@ -248,14 +247,14 @@ Remarquons que cette matrice est symétrique puisque le circuit ne
 comporte que des résistances linéaires et des sources indépendantes
 d'énergie.
 
-\noindent{\bf 4. Détermination du vecteur des f.e.m. de mailles} 
+\noindent\textbf{4. Détermination du vecteur des f.e.m. de mailles} 
 
 L'élément
 relatif à la maille $i$ est donné par la somme des f.e.m.  imposées
 dans cette maille par les sources indépendantes comptées positivement si le
 sens de la d.d.p. de la source coïncide avec le sens de parcours de la
 maille  et négativement sinon.
-\[{\bf V}_{sM}=
+\[\mathbf{V}_{sM}=
 \begin{pmatrix}
 -\frac{1}{4}\\
 -\frac{1}{4}+\frac{1}{2}\\
@@ -267,24 +266,24 @@ maille  et négativement sinon.
 -0.25 \\ 0.25 \\ -0.05 \\ 0 \\ 1
 \end{pmatrix}\text{~V.}
 \]
-\noindent{\bf 5. Calcul des courants de mailles}
+\noindent\textbf{5. Calcul des courants de mailles}
 
 Les courants de mailles sont les courants dans les maillons
 1,2,4,8,9.
 
 
-De la relation ${\bf V}_{sM}={\bf R}_M\, {\bf I}_M$, on déduit~:
-\[{\bf I}_M=\begin{pmatrix}
+De la relation $\mathbf{V}_{sM}=\mathbf{R}_M\, \mathbf{I}_M$, on déduit~:
+\[\mathbf{I}_M=\begin{pmatrix}
 I_1\\ I_2\\I_4\\I_9\\I_8
-\end{pmatrix}= {\bf R}_M^{-1}\, {\bf V}_{sM}=
+\end{pmatrix}= \mathbf{R}_M^{-1}\, \mathbf{V}_{sM}=
 \begin{pmatrix}
 0.2239\\ 0.9675\\-0.6122\\-0.1114\\1.4794
 \end{pmatrix}\text{~A.}\]
 
-\noindent{\bf 6. Courants de branches}
+\noindent\textbf{6. Courants de branches}
 
 Les courants dans les branches restantes (les branches de l'arbre) se
-déduisent des PLK \\${\bf I}_B={\bf B}^T\, {\bf I}_M$.
+déduisent des PLK \\$\mathbf{I}_B=\mathbf{B}^T\, \mathbf{I}_M$.
 \begin{align*}
 I_3 & = -I_4-I_2-I_1=-0.5792 \text{~A}\\
 I_5 & = I_1-I_8=-1.2555 \text{~A}\\
@@ -292,7 +291,7 @@ I_6 & = I_1+I_2-I_8-I_9=-0.1766 \text{~A}\\
 I_7 & = -I_4-I_9= 0.7236 \text{~A}
 \end{align*}
 
-{\bf 7. Tensions de branches}
+\textbf{7. Tensions de branches}
 
 Elles se déduisent de la loi d'Ohm et des lois de Kirchhoff.
 
@@ -368,8 +367,8 @@ Elles se déduisent de la loi d'Ohm et des lois de Kirchhoff.
 \begin{solexercise}{\ref{ex:mg-3}}
 	\label{solex:mg-3}
 
-{\bf 1. Réduction de la matrice de résistances de mailles } \ ${\bf R}_M$ \ - 
-{\bf Élimination d'accès}
+\textbf{1. Réduction de la matrice de résistances de mailles } \ $\mathbf{R}_M$ \ - 
+\textbf{Élimination d'accès}
 
 Selon la méthode des mailles, un circuit est vu comme un circuit
 passifié à \ $M$ \ accès auquel sont connectées les sources
@@ -379,11 +378,11 @@ indépendantes de tension~:
 \includegraphics[width=0.9\linewidth]{sol_exercices/ex1-20-1}
 \end{center}}
 \parbox[c]{5cm}{On peut écrire
-\[{\bf U} = {\bf R}_M \, {\bf I}\]
+\[\mathbf{U} = \mathbf{R}_M \, \mathbf{I}\]
 ou
-\[{\bf V}_{sM} = {\bf R}_M \, {\bf I}\]}
+\[\mathbf{V}_{sM} = \mathbf{R}_M \, \mathbf{I}\]}
 
-Le circuit passifié est caractérisé par la matrice de résistances des mailles \ ${\bf R}_M$~.
+Le circuit passifié est caractérisé par la matrice de résistances des mailles \ $\mathbf{R}_M$~.
 
 Il y a un accès dans chaque maillon.
 
@@ -396,41 +395,40 @@ Si certains accès sont dépourvus de source indépendante~:
 
 Si l'on élimine l'accès auquel aucune source n'agit, c'est-à-dire si
 l'on élimine la variable \ $I_M$~, le circuit sera caractérisé par une
-matrice de résistances de mailles réduite \ ${\bf
-R}_{\mbox{red}}$~. Cette matrice s'obtient de la manière suivante~:
+matrice de résistances de mailles réduite \ $\mathbf{R}_{\mbox{red}}$~. Cette matrice s'obtient de la manière suivante~:
 
 \[ \left( \begin{array}{c}
-{\bf V}_{SM_1}\\ 0
+\mathbf{V}_{SM_1}\\ 0
 \end{array} \right) \: = \: 
 \left( \begin{array}{c|c}
-{\bf R}_{M_{11}} & {\bf R}_{M_{12}}\\\hline
-{\bf R}_{M_{21}} & R_{M_{22}}
+\mathbf{R}_{M_{11}} & \mathbf{R}_{M_{12}}\\\hline
+\mathbf{R}_{M_{21}} & R_{M_{22}}
 \end{array} \right) \,
 \left( \begin{array}{c}
-{\bf I}_{M_1}\\
+\mathbf{I}_{M_1}\\
 I_{M_2}
 \end{array} \right) 
 \: \begin{array}{c}
 (1) \\ (2)
 \end{array} \]
 
-La matrice \ ${\bf R}_M$ \ est partitionnée selon quatre sous-matrices. Les
+La matrice \ $\mathbf{R}_M$ \ est partitionnée selon quatre sous-matrices. Les
 accès conservés sont repérés par l'indice 1, l'accès $M$ est l'accès
 éliminé repéré par l'indice 2. 
 
 La dernière relation (2) fournit
-\[ I_{M_2} \: = -\, R_{M_{22}}^{-1} \, {\bf R}_{M_{21}} \, {\bf I}_{M_1}~~~~~(3) \]
+\[ I_{M_2} \: = -\, R_{M_{22}}^{-1} \, \mathbf{R}_{M_{21}} \, \mathbf{I}_{M_1}~~~~~(3) \]
 Remplaçant dans (1), on trouve~:
-\[ {\bf V}_{sM_1} \: = \left( {\bf R}_{M_{11}} - {\bf R}_{M_{12}} \, 
-R_{M_{22}}^{-1}\, {\bf R}_{M_{21}} \right) {\bf I}_{M_1}~, \]
+\[ \mathbf{V}_{sM_1} \: = \left( \mathbf{R}_{M_{11}} - \mathbf{R}_{M_{12}} \, 
+R_{M_{22}}^{-1}\, \mathbf{R}_{M_{21}} \right) \mathbf{I}_{M_1}~, \]
 relation cherchée et
-\[ {\bf R}_{\mbox{red}} \: = \ {\bf R}_{M_{11}} - {\bf R}_{M_{12}} \, 
-R_{M_{22}}^{-1} \, {\bf R}_{M_{21}}~. \] 
+\[ \mathbf{R}_{\mbox{red}} \: = \ \mathbf{R}_{M_{11}} - \mathbf{R}_{M_{12}} \, 
+R_{M_{22}}^{-1} \, \mathbf{R}_{M_{21}}~. \] 
 On a considéré ici
 l'élimination d'un seul accès mais la procédure peut être généralisée
 à plusieurs accès.
 
-{\bf 2. Mise en équation du circuit via la méthode des mailles}
+\textbf{2. Mise en équation du circuit via la méthode des mailles}
 
 {\em A.  Graphe et choix de l'arbre}
 
@@ -447,7 +445,7 @@ et 2 où se trouvent les sources indépendantes d'énergie~:
 
 De la règle d'inspection, on déduit la matrice de résistances des mailles~:
 
-\[ {\bf R}_M \: = \: \left( \begin{array}{cc|c}
+\[ \mathbf{R}_M \: = \: \left( \begin{array}{cc|c}
 8 & 1 & 4\\
 1 & 5 & -4\\ \hline
 4 & -4 & 10
@@ -455,17 +453,17 @@ De la règle d'inspection, on déduit la matrice de résistances des mailles~:
 
 Le vecteur des f.e.m. de mailles est donné par~:
 
-\[ {\bf V}_{sM} \: = \left( \begin{array}{c}
+\[ \mathbf{V}_{sM} \: = \left( \begin{array}{c}
 6 \\ 10 \\ 0
 \end{array} \right) \,\, \text{V.}\]
 
-\noindent{\bf 3. Élimination de l'accès relatif à la maille III}
+\noindent\textbf{3. Élimination de l'accès relatif à la maille III}
 
 Il n'y a pas de source indépendante agissant dans la maille III. Son
 élimination conduit à la matrice réduite
 
 \begin{eqnarray*}
-{\bf R}_{\mbox{red}} &=& 
+\mathbf{R}_{\mbox{red}} &=& 
 \left( \begin{array}{ccc} 8 && 1\\ 1 && 5 \end{array} \right) 
 - \left( \begin{array}{c} 4 \\ -4 \end{array} \right) \: \frac{1}{10} \left( 4~~ -4\right)\\
 &=& \left( \begin{array}{ccc} 6.4 && 2.6\\ 2.6 && 3.4 \end{array} \right) \Omega
@@ -474,7 +472,7 @@ Il n'y a pas de source indépendante agissant dans la maille III. Son
 On a donc, vu des deux accès 11' et 22', la relation suivante~:
 
 \[ \left( \begin{array}{c} 6\\ 10  \end{array} \right) 
-\: = \: {\bf R}_{\mbox{red}} \left( \begin{array}{c} I_1\\ I_2 \end{array} \right)  \]
+\: = \: \mathbf{R}_{\mbox{red}} \left( \begin{array}{c} I_1\\ I_2 \end{array} \right)  \]
 
 Le schéma équivalent correspondant est représenté par 
 \begin{center}
@@ -483,7 +481,7 @@ Le schéma équivalent correspondant est représenté par
 
 On déduit
 \[ \left( \begin{array}{c} I_1\\ I_2 \end{array} \right) 
-\: = \: {\bf R}_{\mbox{red}}^{-1} \left( \begin{array}{c} 6\\ 10  \end{array} \right) 
+\: = \: \mathbf{R}_{\mbox{red}}^{-1} \left( \begin{array}{c} 6\\ 10  \end{array} \right) 
 \: = \: \left( \begin{array}{c} -0.373\\ 3.227  \end{array} \right)  \text{A.} \]
 
 Le courant de la maille III, \ $I_3$ \, peut être déterminé à partir de
@@ -499,9 +497,9 @@ I_3 \: = \: -\, \frac{1}{10} \left( 4 ~~-4 \right)
 La connaissance des courants \ $I_1,I_2,I_3$ \ permet de déduire
 l'état électrique complet du réseau.
 
-{\bf 4. Détermination de} \ ${\bf R}_{\mbox{red}}$ \ {\bf par expérimentation}
+\textbf{4. Détermination de} \ $\mathbf{R}_{\mbox{red}}$ \ \textbf{par expérimentation}
 
-La matrice \ ${\bf R}_{\mbox{red}}$ \ ne peut jamais être déterminée
+La matrice \ $\mathbf{R}_{\mbox{red}}$ \ ne peut jamais être déterminée
 par inspection. Par contre, elle peut être déterminée par
 expérimentation~:
 \begin{enumerate}
@@ -550,12 +548,11 @@ I"_2 &= 0.4\, \text{A}\\
 \begin{solexercise}{\ref{ex:mg-4}}
 	\label{solex:mg-4}
 
-{\bf 1. Schéma équivalent de Norton et méthode des nœuds}
+\textbf{1. Schéma équivalent de Norton et méthode des nœuds}
 
 Selon la méthode des nœuds, comme indiqué à la figure ci-dessous,
 un circuit est équivalent à un circuit passifié vu de \ $N=n-1$ \
-accès, représenté par la matrice de conductances aux nœuds \ ${\bf
-	G}_N$~; à chaque accès agit une source indépendante de courant
+accès, représenté par la matrice de conductances aux nœuds \ $\mathbf{G}_N$~; à chaque accès agit une source indépendante de courant
 représentant les courants injectés à cet accès par les sources
 indépendantes de courant présentes dans le circuit.
 
@@ -564,8 +561,8 @@ indépendantes de courant présentes dans le circuit.
 \includegraphics[width=\linewidth]{sol_exercices/ex1-21-1}
 \end{center}}
 \parbox[c]{4cm}{
-\[{\bf I} \, = -{\bf I}_{sN} + {\bf G}_N {\bf U}~~~~~~ (1)\]
-où \ ${\bf U} = {\bf V}_N$, les potentiels de nœuds}
+\[\mathbf{I} \, = -\mathbf{I}_{sN} + \mathbf{G}_N \mathbf{U}~~~~~~ (1)\]
+où \ $\mathbf{U} = \mathbf{V}_N$, les potentiels de nœuds}
 
 Chaque accès est défini entre un nœud et le nœud de référence.
 
@@ -577,34 +574,34 @@ Soient~:
 \item $b$~: les accès non intéressants.
 \end{enumerate}
 
-On a~: \ ${\bf I}_{b}={\bf 0}$ \ et en partitionnant (1), on écrit~:
+On a~: \ $\mathbf{I}_{b}=\mathbf{0}$ \ et en partitionnant (1), on écrit~:
 \[ \begin{array}{rclc}
-\left( \begin{array}{c} {\bf I}_a \\ {\bf 0} \end{array} \right)
+\left( \begin{array}{c} \mathbf{I}_a \\ \mathbf{0} \end{array} \right)
 & = &
-- \left( \begin{array}{c} {\bf I}_{s_a} \\  {\bf I}_{s_{b}}\end{array} \right)
+- \left( \begin{array}{c} \mathbf{I}_{s_a} \\  \mathbf{I}_{s_{b}}\end{array} \right)
 + \left( \begin{array}{ccc} 
-{\bf G}_{a,a} &&  {\bf G}_{a,b}
+\mathbf{G}_{a,a} &&  \mathbf{G}_{a,b}
 \end{array} \right)
-\left( \begin{array}{c} {\bf U}_{a} \\  {\bf U}_{b}\end{array} \right) 
+\left( \begin{array}{c} \mathbf{U}_{a} \\  \mathbf{U}_{b}\end{array} \right) 
 & \begin{array}{c} (2) \\ (3) \end{array}
 \end{array} \]
 
 De (3), on tire~:
-\[ {\bf U}_{b} \: = \: {\bf G}^{-1}_{b,b} \, {\bf I}_{s_{b}} 
-- {\bf G}^{-1}_{b,b} \, {\bf G}_{b,a} \, {\bf U}_a \]
+\[ \mathbf{U}_{b} \: = \: \mathbf{G}^{-1}_{b,b} \, \mathbf{I}_{s_{b}} 
+- \mathbf{G}^{-1}_{b,b} \, \mathbf{G}_{b,a} \, \mathbf{U}_a \]
 et remplaçant dans (2), on obtient~:
-\[ {\bf I}_a\: = \: 
-\left( -\, {\bf I}_{s_a} + {\bf G}_{a,b} \, {\bf G}^{-1}_{b,b} \, 
-{\bf I}_{s_{b}} \right)
-+ \left( {\bf G}_{a,a} - {\bf G}_{a,b} \, {\bf G}^{-1}_{b,b} \, 
-{\bf G}_{b,a} \right) {\bf U}_a~.\]
+\[ \mathbf{I}_a\: = \: 
+\left( -\, \mathbf{I}_{s_a} + \mathbf{G}_{a,b} \, \mathbf{G}^{-1}_{b,b} \, 
+\mathbf{I}_{s_{b}} \right)
++ \left( \mathbf{G}_{a,a} - \mathbf{G}_{a,b} \, \mathbf{G}^{-1}_{b,b} \, 
+\mathbf{G}_{b,a} \right) \mathbf{U}_a~.\]
 On déduit les paramètres du schéma équivalent de Norton vu des $a$ accès~:
 \begin{eqnarray*}
-{\bf I}_{No} &=& {\bf I}_{s_a} - {\bf G}_{a,b} \, {\bf G}^{-1}_{b,b} \, {\bf I}_{s_{b}} \\
-{\bf G}_{No} &=& {\bf G}_{a,a} - {\bf G}_{a,b} \, {\bf G}^{-1}_{b,b} \, {\bf G}_{b,a} 
+\mathbf{I}_{No} &=& \mathbf{I}_{s_a} - \mathbf{G}_{a,b} \, \mathbf{G}^{-1}_{b,b} \, \mathbf{I}_{s_{b}} \\
+\mathbf{G}_{No} &=& \mathbf{G}_{a,a} - \mathbf{G}_{a,b} \, \mathbf{G}^{-1}_{b,b} \, \mathbf{G}_{b,a} 
 \end{eqnarray*}
 
-\noindent{\bf 2. Application de la méthode des nœuds}
+\noindent\textbf{2. Application de la méthode des nœuds}
 
 {\em A. Transformation de la branche contenant une source indépendante de tension}
 
@@ -624,9 +621,9 @@ Le circuit comporte 2 accès~:
 \item un deuxième accès entre le nœud  $A$  et le nœud  1'.
 \end{enumerate}
 
-{\em C. Détermination de la matrice \ ${\bf G}_N$}
+{\em C. Détermination de la matrice \ $\mathbf{G}_N$}
 
-Le circuit comporte une source commandée de type CVT.\ ${\bf G}_N$ \ ne
+Le circuit comporte une source commandée de type CVT.\ $\mathbf{G}_N$ \ ne
 peut être entièrement déterminée par la règle d'inspection.
 
 L'élément (1,2) de la matrice doit être déterminé par
@@ -636,7 +633,7 @@ tension \ $U_1$\ qui, vu le choix du nœud de référence, représente le
 potentiel du nœud 2, c'est-à-dire la tension à l'accès 2.
 
 La règle d'inspection fournit les éléments \ (1,1)~, (2,2) \ et \ (2,1)~:
-\[ {\bf G}_N \: = \: 
+\[ \mathbf{G}_N \: = \: 
 \left( \begin{array}{cc}
 \dfrac{1}{R_2} + \dfrac{1}{R_3} & \text{x} \\
 -\, \dfrac{1}{R_3} & \dfrac{1}{R_0} + \dfrac{1}{R_1} + \dfrac{1}{R_3}
@@ -654,7 +651,7 @@ I_1 &=& -\, \frac{1}{R_3} - g U_1 \: = \, - \, \frac{1}{R_3} - g\\
 G_{12} &=& -\, \frac{1}{R_3} - g
 \end{eqnarray*}
 Finalement~:
-\[ {\bf G}_N \: = \, \left( \begin{array}{cc}
+\[ \mathbf{G}_N \: = \, \left( \begin{array}{cc}
 \dfrac{1}{R_2} + \dfrac{1}{R_3} & -\, \dfrac{1}{R_3} - g\\
 -\, \dfrac{1}{R_3} & \dfrac{1}{R_0} + \dfrac{1}{R_1} + \dfrac{1}{R_3}
 \end{array} \right) \, \text{S.}\]
@@ -662,12 +659,12 @@ Finalement~:
 
 {\em D.  Vecteur des courants injectés aux nœuds}
 
-\[ {\bf I}_{sN} \: = \, \left( \begin{array}{c} 0 \\ \frac{E}{R_0} \end{array} 
+\[ \mathbf{I}_{sN} \: = \, \left( \begin{array}{c} 0 \\ \frac{E}{R_0} \end{array} 
 \right) \, \text{A.}\]
 
 Seules les sources {\em indépendantes} doivent être prises en compte!
 
-\noindent{\bf 3. Élimination de l'accès 2}
+\noindent\textbf{3. Élimination de l'accès 2}
 
 On cherche le schéma équivalent de Norton vu de l'accès 11$^{'}$. On
 élimine l'accès 2 et on dérive successivement~:
@@ -687,7 +684,7 @@ G_{N_0} &=& G_2 + G_3 - (-g-G_3) \, \frac{1}{G_0+G_1+G_3} \, (-G_3)\\
 &=& 7.17\, 10^{-3}\, \text{S.}
 \end{eqnarray*}
 
-\noindent{\bf 4. Détermination directe de} \ $I_{No}$ \ et \ $G_{No}$
+\noindent\textbf{4. Détermination directe de} \ $I_{No}$ \ et \ $G_{No}$
 
 Étant donné la présence de la source commandée, il n'est pas possible
 de procéder par simples réductions successives du circuit. La partie à
@@ -730,43 +727,43 @@ Finalement~:
 \begin{solexercise}{\ref{ex:mg-5}}
 	\label{solex:mg-5}
 
-{\bf Procédure~:}
+\textbf{Procédure~:}
 \begin{enumerate}
 	\item mettre le circuit en équations via la méthode des nœuds. Il y a
 	3 nœuds plus le nœud de référence et donc 3 accès;
 	\item élimination de l'accès inintéressant 31' et dérivation du schéma équivalent de Norton.
 \end{enumerate}
 
-\noindent{\bf 1. Application de la méthode des nœuds}
+\noindent\textbf{1. Application de la méthode des nœuds}
 
 Transformons tout d'abord la branche contenant la source de tension~:
 \begin{center}
 	\includegraphics[width=0.5\linewidth]{sol_exercices/ex1-22-1}
 \end{center}
 
-La matrice \ ${\bf G}_N$~, dérivée par la règle d'inspection, s'écrit~:
-\[ {\bf G}_N \: = \: \left( \begin{array}{ccc|c}
+La matrice \ $\mathbf{G}_N$~, dérivée par la règle d'inspection, s'écrit~:
+\[ \mathbf{G}_N \: = \: \left( \begin{array}{ccc|c}
 8 && -5 &-2\\
 -5 && 11 & -4 \\\hline
 -2 && -4 & 7
 \end{array} \right)\, \text{S.} \]
 Le vecteur des courants de nœuds est donné par~:
-\[ {\bf I}_{sN} \: = \, \left( \begin{array}{c} 0 \\ 0 \\\hline 10 \end{array} \right) \, \text{A.}\]
+\[ \mathbf{I}_{sN} \: = \, \left( \begin{array}{c} 0 \\ 0 \\\hline 10 \end{array} \right) \, \text{A.}\]
 
-\noindent{\bf 2. Élimination de l'accès 31'}
+\noindent\textbf{2. Élimination de l'accès 31'}
 
 Partitionnant les matrices, on dérive directement
-\[ {\bf I}_{No} \: = \: 0 - \left( \begin{array}{c} -2 \\ -4 \end{array} \right) 
+\[ \mathbf{I}_{No} \: = \: 0 - \left( \begin{array}{c} -2 \\ -4 \end{array} \right) 
 \, . \dfrac{1}{7} \, . \, 10 
 \: = \: \left( \begin{array}{c} \dfrac{20}{7} \\ \dfrac{40}{7} \end{array} \right) \, \text{A} \]
 et
 \begin{eqnarray*}
-	{\bf G}_{No} &=& \left( \begin{array}{cc} 8 & -5\\ -5 & 11 \end{array}\right)
+	\mathbf{G}_{No} &=& \left( \begin{array}{cc} 8 & -5\\ -5 & 11 \end{array}\right)
 	- \left( \begin{array}{c} -2 \\ -4  \end{array} \right) \: \dfrac{1}{7} \left( -2~~-4 \right)\\
 	&=& \left( \begin{array}{cc} 7.43 &-6.14\\ -6.14 & 8.71 \end{array}\right)  \, \text{S}~.
 \end{eqnarray*}
 
-\noindent{\bf 3. Schéma équivalent}
+\noindent\textbf{3. Schéma équivalent}
 
 Le circuit peut être représenté par le schéma équivalent de la figure ci-dessous avec~: 
 \begin{xalignat*}{2}
@@ -778,13 +775,13 @@ Le circuit peut être représenté par le schéma équivalent de la figure ci-de
 	\includegraphics[width=0.85\linewidth]{sol_exercices/ex1-22-2}
 \end{center}
 
-\noindent{\bf 4. Détermination de} \ ${\bf G}_{No}$ \ {\bf par transfiguration}
+\noindent\textbf{4. Détermination de} \ $\mathbf{G}_{No}$ \ \textbf{par transfiguration}
 
 La détermination du schéma équivalent de Norton revient ici à éliminer le nœud 3.
 On ne peut pas directement appliquer la méthode de la transfiguration
 pour transformer le circuit car il y a une source indépendante
 d'énergie qui agit au centre de l'étoile. On peut par contre
-l'utiliser pour rechercher la matrice \ ${\bf G}_{No}$ \ car pour cela
+l'utiliser pour rechercher la matrice \ $\mathbf{G}_{No}$ \ car pour cela
 il faut passifier le circuit.
 
 Ainsi, l'étoile
@@ -811,11 +808,11 @@ Le circuit passifié se simplifie comme indiqué à la figure ci-dessous.
 \end{center}
 
 On dérive~: 
-\[ {\bf G}_{No} \: = \: \left( \begin{array}{cc}
+\[ \mathbf{G}_{No} \: = \: \left( \begin{array}{cc}
 6+\dfrac{10}{7} & -5 - \dfrac{8}{7}\\
 -5 - \dfrac{8}{7} & 7 + \dfrac{12}{7} \end{array} \right) \]
 
-{\bf 5. Détermination de} \ ${\bf I}_{No}$ \ {\bf par des essais en court-circuit}
+\textbf{5. Détermination de} \ $\mathbf{I}_{No}$ \ \textbf{par des essais en court-circuit}
 
 Les courants de Norton \ $J_1$ et $J_2$ \ correspondent aux courants
 parcourant les accès lorsque ceux-ci sont {\em simultanément}
@@ -826,11 +823,11 @@ I_1\\I_2
 \end{pmatrix} = -
 \begin{pmatrix}
 J_1\\J_2
-\end{pmatrix} + {\bf G}_{No}
+\end{pmatrix} + \mathbf{G}_{No}
 \begin{pmatrix}
 V_1\\V_2
 \end{pmatrix}\]
-\[ \mbox{et~~~}{\bf I}_{No} \: = \: \left( \begin{array}{c} J_1 \\ J_2 \end{array} \right) 
+\[ \mbox{et~~~}\mathbf{I}_{No} \: = \: \left( \begin{array}{c} J_1 \\ J_2 \end{array} \right) 
 \: = \, -  \left( \begin{array}{c} I_1 \\ I_2 \end{array} \right)_{V_1=V_2=0} \] 
 \begin{center}
 	\includegraphics[width=0.7\linewidth]{sol_exercices/ex1-22-6}
@@ -847,7 +844,7 @@ I_4 &=& \dfrac{4}{2+1+4} \, . \, 10 \: = \, -\, \dfrac{40}{7}\, \text{A} &
 \begin{solexercise}{\ref{ex:mg-6}}
 	\label{solex:mg-6}
 
-{\bf 1. Choix de la méthode} \ 
+\textbf{1. Choix de la méthode} \ 
 
 On recherche  $R_{18}$ et $R_{13}$~.
 
@@ -858,14 +855,13 @@ Il faut ajouter une branche correspondant à l'accès considéré (13 ou 18).
 
 Il faut donc construire~:
 \begin{enumerate}
-	\item pour la recherche de \ $R_{18}$~, une matrice \ ${\bf R}_M$ \ de
+	\item pour la recherche de \ $R_{18}$~, une matrice \ $\mathbf{R}_M$ \ de
 	dimension \ $6$x$6$ \ et réduire cette matrice à l'accès 18;
-	\item pour la recherche de \ $R_{13}$~, une nouvelle matrice \ ${\bf
-		R}_M$ \ de dimension \ $6$x$6$ \ et réduire cette matrice à l'accès
+	\item pour la recherche de \ $R_{13}$~, une nouvelle matrice \ $\mathbf{R}_M$ \ de dimension \ $6$x$6$ \ et réduire cette matrice à l'accès
 	13.
 \end{enumerate}
 
-Les deux matrices \ ${\bf R}_M$ \ sont différentes puisque le graphe
+Les deux matrices \ $\mathbf{R}_M$ \ sont différentes puisque le graphe
 du circuit considéré est différent~:
 \begin{enumerate}
 	\item pour la recherche de \ $R_{18}$~, on ajoute une branche
@@ -878,13 +874,13 @@ du circuit considéré est différent~:
 \[n-1=7\]
 \begin{enumerate}
 	\item Recherche de \ $R_{18}$~: choisir 8 comme nœud de référence (ou
-	1) et réduire la matrice \ ${\bf G}_N$ (7x7)\ à l'accès formé par le
+	1) et réduire la matrice \ $\mathbf{G}_N$ (7x7)\ à l'accès formé par le
 	nœud 1 et le nœud 8.
 	\item Recherche de\  $R_{13}$~: 
 	\begin{enumerate}
-		\item si 1 est le nœud de référence, réduire \ ${\bf G}_N$ \ à
+		\item si 1 est le nœud de référence, réduire \ $\mathbf{G}_N$ \ à
 		l'accès formé par le nœud 1 et le nœud 3;
-		\item si 8 est le nœud de référence, réduire \ ${\bf G}_N$ \ aux 2
+		\item si 8 est le nœud de référence, réduire \ $\mathbf{G}_N$ \ aux 2
 		accès $ \left( \begin{array}{c} 1\\ 8 \end{array} \right)$ et $ \left(
 		\begin{array}{c} 3\\ 8 \end{array} \right)$~.
 		
@@ -918,22 +914,22 @@ du circuit considéré est différent~:
 	\end{enumerate}
 \end{enumerate}
 
-{\bf 2. Méthode des nœuds}
+\textbf{2. Méthode des nœuds}
 
 On choisit la méthode des nœuds. Elle présente l'avantage de ne devoir
-construire qu'une seule matrice \ ${\bf G}_N$ \ pour déterminer les
+construire qu'une seule matrice \ $\mathbf{G}_N$ \ pour déterminer les
 deux résistances demandées.
 
-Nous allons réduire la matrice \ ${\bf G}_N$ \ par étapes successives
+Nous allons réduire la matrice \ $\mathbf{G}_N$ \ par étapes successives
 en éliminant à chaque fois un seul accès à la fois.
 
 On montre que chaque étape est équivalente à une transfiguration
 étoile \ $\leftrightarrow$ \ triangle qui élimine le nœud
 correspondant à l'accès éliminé.
 
-{\em A.  Matrice} \ ${\bf G}_N$ \ {\em complète}
+{\em A.  Matrice} \ $\mathbf{G}_N$ \ {\em complète}
 
-\[ {\bf G}_N \: = \: 
+\[ \mathbf{G}_N \: = \: 
 \begin{array}{cc}
 \mbox{Nœud}& 
 \begin{array}{m{5mm}m{5mm}m{5mm}m{5mm}m{5mm}m{5mm}m{5mm}}
@@ -956,7 +952,7 @@ correspondant à l'accès éliminé.
 
 {\em B. Élimination du nœud 7}
 
-La matrice \ ${\bf G}_N$ \ réduite à 6 accès s'écrit~:
+La matrice \ $\mathbf{G}_N$ \ réduite à 6 accès s'écrit~:
 \[ \begin{array}{cc}
 \mbox{Nœud}& \begin{array}{m{9mm}m{9mm}m{9mm}m{9mm}m{9mm}m{9mm}}
 1 & 3 & 6 & 2 & 4 & 5 
@@ -967,9 +963,9 @@ La matrice \ ${\bf G}_N$ \ réduite à 6 accès s'écrit~:
 & \left(\begin{array}{m{9mm}m{9mm}m{9mm}m{9mm}m{9mm}|m{9mm}}
 3 & 0 & 0 & -1 & -1 & 0 \\
 0 & 3 & -1 & -1 & -1 & 0 \\
-0 & -1 & {\bf 2.67} & 0 & {\bf -0.33} & -1 \\
+0 & -1 & \textbf{2.67} & 0 & \textbf{-0.33} & -1 \\
 -1 & -1 & 0 & 3 & 0 & -1 \\
--1 & -1 & {\bf -0.33} & 0 & {\bf 2.67} & 0 \\\hline
+-1 & -1 & \textbf{-0.33} & 0 & \textbf{2.67} & 0 \\\hline
 0 & 0 & -1 & -1 & 0 & 3
 \end{array}\right)
 \end{array}\]
@@ -985,7 +981,7 @@ Cette réduction correspond à la transformation étoile-triangle de la
 
 {\em C. Élimination du nœud 5}
 
-Matrice \ ${\bf G}_N$ \ réduite à 5 accès~: seuls les éléments \
+Matrice \ $\mathbf{G}_N$ \ réduite à 5 accès~: seuls les éléments \
 $G_{22}\,$, $G_{66}\,$, $G_{26}$ et $G_{62}$ \ sont modifiés.
 \[ \begin{array}{cc}
 \mbox{Nœud}& \begin{array}{m{9mm}m{9mm}m{9mm}m{9mm}m{9mm}}
@@ -997,8 +993,8 @@ $G_{22}\,$, $G_{66}\,$, $G_{26}$ et $G_{62}$ \ sont modifiés.
 & \left(\begin{array}{m{9mm}m{9mm}m{9mm}m{9mm}|m{9mm}}
 3 & 0 & 0 & -1 & -1 \\
 0 & 3 & -1 & -1 & -1  \\
-0 & -1 & {\bf 2.33} & {\bf -0.33} & -0.33 \\
--1 & -1 & {\bf -0.33} & {\bf 2.67} & 0  \\\hline
+0 & -1 & \textbf{2.33} & \textbf{-0.33} & -0.33 \\
+-1 & -1 & \textbf{-0.33} & \textbf{2.67} & 0  \\\hline
 -1 & -1 & -0.33  & 0 & 2.67
 \end{array}\right)
 \end{array}\]
@@ -1010,7 +1006,7 @@ Cette réduction correspond à la transformation étoile-triangle de la
 
 {\em D. Élimination du nœud 4}
 
-Matrice \ ${\bf G}_N$ \ réduite à 4 accès~: seuls les éléments \
+Matrice \ $\mathbf{G}_N$ \ réduite à 4 accès~: seuls les éléments \
 $G_{11}\,$, $G_{66}\,$, $G_{33}\,$, $G_{13}\,$, $G_{16}\,$,
 $G_{36}\,$, $G_{31}\,$, $G_{61}\,$ et $G_{63}$ \ sont modifiés.
 \[ \begin{array}{cc}
@@ -1021,9 +1017,9 @@ $G_{36}\,$, $G_{31}\,$, $G_{61}\,$ et $G_{63}$ \ sont modifiés.
 1\\ 3\\ 6\\ 2 
 \end{array} 
 & \left(\begin{array}{m{9mm}m{9mm}m{9mm}|m{9mm}}
-{\bf 2.63} & {\bf -0.38} & {\bf -0.13} & -1  \\
-{\bf -0.38} & {\bf 2.63}  & {\bf -1.13} & -1   \\
-{\bf -0.13}  &  {\bf -1.13} & {\bf 2.29} &  -0.33 \\\hline
+\textbf{2.63} & \textbf{-0.38} & \textbf{-0.13} & -1  \\
+\textbf{-0.38} & \textbf{2.63}  & \textbf{-1.13} & -1   \\
+\textbf{-0.13}  &  \textbf{-1.13} & \textbf{2.29} &  -0.33 \\\hline
 -1 & -1 & -0.33  & 2.67
 \end{array}\right)
 \end{array}\]
@@ -1040,7 +1036,7 @@ Cette transformation est illustrée à la  figure ci-dessous.
 
 {\em E. Élimination du nœud 2}
 
-Matrice \ ${\bf G}_N$ \ réduite à 3 accès~: tous les éléments sont modifiés.
+Matrice \ $\mathbf{G}_N$ \ réduite à 3 accès~: tous les éléments sont modifiés.
 \[ \begin{array}{cc}
 \mbox{Nœud}& \begin{array}{m{9mm}m{9mm}m{9mm}}
 1 & 3 & 6 
@@ -1049,9 +1045,9 @@ Matrice \ ${\bf G}_N$ \ réduite à 3 accès~: tous les éléments sont modifié
 1\\ 3\\ 6
 \end{array} 
 & \left(\begin{array}{m{9mm}m{9mm}|m{9mm}}
-{\bf 2.25} & {\bf -0.75} & {\bf -0.25}  \\
-{\bf -0.75} & {\bf 2.25}  & {\bf -1.25}   \\\hline
-{\bf -0.25}  &  {\bf -1.25} & {\bf 2.25}
+\textbf{2.25} & \textbf{-0.75} & \textbf{-0.25}  \\
+\textbf{-0.75} & \textbf{2.25}  & \textbf{-1.25}   \\\hline
+\textbf{-0.25}  &  \textbf{-1.25} & \textbf{2.25}
 \end{array}\right)
 \end{array}\]
 L'élimination est illustrée à la  figure ci-dessous.
@@ -1061,8 +1057,8 @@ L'élimination est illustrée à la  figure ci-dessous.
 
 {\em F. Élimination du nœud 6}
 
-On obtient la matrice \ ${\bf G}_N$ \ réduite aux 2 accès 18 et 38.
-\[ {\bf G}_{\mbox{red}}=
+On obtient la matrice \ $\mathbf{G}_N$ \ réduite aux 2 accès 18 et 38.
+\[ \mathbf{G}_{\mbox{red}}=
 \begin{array}{cc}
 \mbox{Nœud}& \begin{array}{m{9mm}m{9mm}}
 1 & 3 
@@ -1081,7 +1077,7 @@ L'élimination du nœud 6 est illustrée à la figure ci-dessous.
 \end{center}
 On déduit~:
 \[ \left( \begin{array}{c} V_1 \\ V_3 \end{array} \right) \, = \: 
-{\bf G}_{\mbox{red}}^{-1} \left( \begin{array}{c} 1 \\ -1 \end{array} \right) \: \Rightarrow \: 
+\mathbf{G}_{\mbox{red}}^{-1} \left( \begin{array}{c} 1 \\ -1 \end{array} \right) \: \Rightarrow \: 
 \left( \begin{array}{c} V_1 \\ V_3 \end{array} \right) \, = \, 
 \left( \begin{array}{c} 0.25 \\ -0.5 \end{array} \right) \]
 et \ $R_{13} \, = \, V_1 - V_3 \, = \, 0.75\, \Omega$~.
@@ -1101,7 +1097,7 @@ Nous allons tout d'abord déterminer le schéma équivalent de Thévenin du circ
 détecteur \ $R_5$~. Il faut distinguer deux cas selon que l'on recherche $\frac{V_5}{E}$
 ou $\frac{V_5}{I}$
 
-{\bf A. Recherche de  $\frac{V_5}{E}$}
+\textbf{A. Recherche de  $\frac{V_5}{E}$}
 
 \begin{enumerate}
 \item F.e.m. de Thévenin  $V_{{Th}_E}$
@@ -1141,7 +1137,7 @@ Considérons le circuit passifié représenté ci-dessous~:
 \end{center} 
 
 Nous allons rechercher sa résistance équivalente en appliquant la méthode des mailles et
-en réduisant la matrice \ ${\bf R}_M$ \ trouvée à l'accès CD.
+en réduisant la matrice \ $\mathbf{R}_M$ \ trouvée à l'accès CD.
 
 Ajoutant la branche relative à l'accès, le graphe du circuit est représenté ci-dessous~:
 \begin{center} 
@@ -1149,33 +1145,33 @@ Ajoutant la branche relative à l'accès, le graphe du circuit est représenté 
 \end{center} 
 
 L'arbre est choisi de façon à laisser la branche de l'accès dans un maillon. La règle
-d'inspection fournit la matrice de résistances de mailles \ ${\bf R}_M$~ : 
-\[ {\bf R}_M =
+d'inspection fournit la matrice de résistances de mailles \ $\mathbf{R}_M$~ : 
+\[ \mathbf{R}_M =
 \left( \begin{array}{ccc} R_1+R_2 & R_1+R_2 & R_1\\ R_1+R_2 & R_1+R_2+R_3+R_4 & R_1+R_3\\
 R_1 & R_1+R_3 & R_1+R_3+R_6 \end{array}\right)\]
 
 La résistance équivalente de Thévenin, résistance équivalente vue du premier accès
-(branche $R_5$), est obtenue par réduction de ${\bf R}_M$ à cet accès.
+(branche $R_5$), est obtenue par réduction de $\mathbf{R}_M$ à cet accès.
 
 Posons~: 
 \begin{gather*} 
-{\bf R}_{aa}=\left(R_1+R_2\right)\\ 
-{\bf R}_{ab}=\left(
+\mathbf{R}_{aa}=\left(R_1+R_2\right)\\ 
+\mathbf{R}_{ab}=\left(
 \begin{array}{cc} R_1+R_2 & R_1 
 \end{array} \right)\\ 
-{\bf R}_{ba}=\left( 
+\mathbf{R}_{ba}=\left( 
 \begin{array}{c}
 R_1+R_2 \\ R_1
 \end{array} \right)\\ 
-{\bf R}_{bb}=\left( 
+\mathbf{R}_{bb}=\left( 
 \begin{array}{cc} R_1+R_2+R_3+R_4
 & R_1+R_3\\ R_1+R_3 & R_1+R_3+R_6 
 \end{array} \right) 
 \end{gather*}
 
 On a~: 
-\[R_{Th_E}={\bf R}_{aa}-{\bf R}_{ab}{\bf R}_{bb}^{-1}{\bf R}_{ba}\] 
-\[ {\bf R}_{bb}^{-1} = \frac{1}{\Delta}\left(
+\[R_{Th_E}=\mathbf{R}_{aa}-\mathbf{R}_{ab}\mathbf{R}_{bb}^{-1}\mathbf{R}_{ba}\] 
+\[ \mathbf{R}_{bb}^{-1} = \frac{1}{\Delta}\left(
 \begin{array}{cc} R_1+R_3+R_6 & -R_1-R_3\\
 -R_1-R_3 & R_1+R_2+R_3+R_4
 \end{array}\right) \] 
@@ -1188,7 +1184,7 @@ avec
 \end{align*}
 
 \begin{align*}
-{\bf R}_{bb}^{-1}{\bf R}_{ba}& = \frac{1}{\Delta}\left( 
+\mathbf{R}_{bb}^{-1}\mathbf{R}_{ba}& = \frac{1}{\Delta}\left( 
 \begin{array}{cc}
 R_1+R_3+R_6 & -R_1-R_3\\ -R_1-R_3 & R_1+R_2+R_3+R_4 \end{array}\right) 
 \left(
@@ -1197,7 +1193,7 @@ R_1+R_3+R_6 & -R_1-R_3\\ -R_1-R_3 & R_1+R_2+R_3+R_4 \end{array}\right)
 \begin{array}{c} R_6(R_1+R_2)+R_2(R_1+R_3)\\ R_1R_4-R_2R_3 \end{array}\right) 
 \end{align*}
 \begin{align*} 
-{\bf R}_{ab}{\bf R}_{bb}^{-1}{\bf R}_{ba}& = 
+\mathbf{R}_{ab}\mathbf{R}_{bb}^{-1}\mathbf{R}_{ba}& = 
 \frac{1}{\Delta}\left(
 \begin{array}{cc} R_1+R_2 & R_1 \end{array}\right) 
 \left( \begin{array}{c}
@@ -1248,7 +1244,7 @@ Cas particuliers~:
 \[\frac{V_5}{E}=\frac{R_1R_4-R_2R_3}{(R_1+R_3)(R_2+R_4)+R_6\sum_{i=1}^4R_i}\]
 \end{enumerate}
 \end{enumerate}
-{\bf B. Recherche de  $\frac{V_5}{I}$}
+\textbf{B. Recherche de  $\frac{V_5}{I}$}
 
 Contrairement à $E$, le courant $I$ est dépendant de la résistance du détecteur $R_5$. Le
 schéma équivalent de Thévenin vu de l'accès CD doit être déterminé en supposant $I$ imposé. Pour cela, on applique le théorème de substitution~: la branche $E$-$R_6$ est remplacée par une source de courant délivrant le courant $I$ comme indiqué ci-dessous~:
@@ -1296,7 +1292,7 @@ Nous allons résoudre cet exercice via deux approches~:
 	\item par transfiguration étoile \ $\leftrightarrow$ \ triangle.
 \end{enumerate}
 
-{\bf 1. Application de la méthode des mailles}
+\textbf{1. Application de la méthode des mailles}
 
 Le graphe du circuit est donné ci-dessous.
 La branche 1 est relative à l'accès. L'arbre est choisi de manière à
@@ -1307,15 +1303,15 @@ laisser cette branche dans un maillon.
 
 Les relations \ $U$-$I$ aux accès s'écrivent~:
 \[ \left( \begin{array}{c} U_1 \\ U_2 \\ U_3 \\ U_4 \end{array} \right)
-\: = \, -\, {\bf V}_{sM} + {\bf R}_M
+\: = \, -\, \mathbf{V}_{sM} + \mathbf{R}_M
 \left(  \begin{array}{c} I_1 \\ I_2 \\ I_3 \\ I_4 \end{array} \right)~. \]
 
 Seul l'accès 1 nous intéresse et \ $U_2 = U_3 = U_4 = 0$~. Le vecteur
 des f.e.m. de mailles est donné par~:
-\[ {\bf V}_{sM} \: = \: \left(  \begin{array}{c} 0 \\ 0 \\ 12 \\ 0 \end{array} \right)\, \text{V.} \]
+\[ \mathbf{V}_{sM} \: = \: \left(  \begin{array}{c} 0 \\ 0 \\ 12 \\ 0 \end{array} \right)\, \text{V.} \]
 
-La règle d'inspection fournit la matrice \ ${\bf R}_M$~:
-\[ {\bf R}_M \: = \: 
+La règle d'inspection fournit la matrice \ $\mathbf{R}_M$~:
+\[ \mathbf{R}_M \: = \: 
 \left( \begin{array}{rrrr}
 110 & 100 & 80 & -20\\
 100 & 200 & 80 & -20\\
@@ -1398,7 +1394,7 @@ $p_E = 12\, I_3 = 2.54\, W$
 
 $E~\mbox{~fournit~} ~2.54\, W$}
 
-{\bf 2. Transfiguration}
+\textbf{2. Transfiguration}
 
 On transforme l'étoile centrale comme suit~: 
 \begin{center}
@@ -1474,7 +1470,7 @@ dans un maillon.
 \end{center}
 
 Le vecteur des f.e.m. de mailles s'écrit~:
-\[ {\bf V}_{sM} \: = \, 
+\[ \mathbf{V}_{sM} \: = \, 
 \left( \begin{array}{c}
 100\\ -100 \\ 100-200 \\ 100-200 
 \end{array} \right)
@@ -1483,13 +1479,13 @@ Le vecteur des f.e.m. de mailles s'écrit~:
 100\\ -100 \\ -100 \\ -100 
 \end{array} \right)\,\text{V.} \]
 
-La matrice \ ${\bf R}_M$ \ ne peut être entièrement déterminée par la
+La matrice \ $\mathbf{R}_M$ \ ne peut être entièrement déterminée par la
 règle d'inspection suite à la présence de la source commandée de type
 CVT. La SLK dans la maille IV est affectée par cette source; seuls les
-éléments de la 4\textsuperscript{e} ligne de \ ${\bf R}_M$ \ doivent être déterminés
+éléments de la 4\textsuperscript{e} ligne de \ $\mathbf{R}_M$ \ doivent être déterminés
 par expérimentation. De plus, le CVT introduit une tension qui dépend
 du courant \ $I_{\Delta}$ \ c'est-à-dire du courant de la maille II et
-finalement seul l'élément 42 de \ ${\bf R}_M$ \ doit être calculé par
+finalement seul l'élément 42 de \ $\mathbf{R}_M$ \ doit être calculé par
 expérimentation.
 
 On a~:
@@ -1504,7 +1500,7 @@ On a~:
 	& \Rightarrow & R_{42} \, = \, 11\,\, \Omega\text{.}
 \end{eqnarray*}
 On obtient~:
-\[ {\bf R}_M \: = \: 
+\[ \mathbf{R}_M \: = \: 
 \left( \begin{array}{rrrr}
 5 & -5 & 5 & 3\\
 -5 & 25 & -5 & -3\\ 
@@ -1554,7 +1550,7 @@ Cette équation fournit deux solutions pour \ $R_0$~:
 \begin{solexercise}{\ref{ex:mg-10}}
 	\label{solex:mg-10}
 
-{\bf Procédure} 
+\textbf{Procédure} 
 \begin{enumerate}
 	\item mise en équations du circuit via la méthode des nœuds;
 	\item réduction à l'accès 14 et dérivation du schéma équivalent de
@@ -1563,7 +1559,7 @@ Cette équation fournit deux solutions pour \ $R_0$~:
 	puissance dissipée par cette résistance.
 \end{enumerate}
 
-\noindent{\bf 1. Application de la méthode des nœuds au circuit}
+\noindent\textbf{1. Application de la méthode des nœuds au circuit}
 
 \begin{center}
 	\includegraphics[width=0.5\linewidth]{sol_exercices/ex1-27-1}
@@ -1575,7 +1571,7 @@ référence. Choisissons le nœud 4.
 Vu la présence de sources commandées, seuls les éléments ci-dessous
 de  la matrice de conductances aux
 nœuds peuvent être  déterminés par la règle d'inspection. 
-\[{\bf G}_N=
+\[\mathbf{G}_N=
 \begin{matrix}
 1\\
 2\\
@@ -1595,28 +1591,28 @@ Les autres éléments se déduisent
 		
 		\parbox{6cm}{\includegraphics[width=0.95\linewidth]{sol_exercices/ex1-27-2}}
 		\parbox{4cm}{\begin{align*}
-			{\bf G}_{N21}&=I_2|_{V_1=1;V_2=V_3=0}\\
+			\mathbf{G}_{N21}&=I_2|_{V_1=1;V_2=V_3=0}\\
 			& = -G_{12}+g
 			\end{align*}}
 		\item  élément 22~:
 		
 		\parbox{6cm}{\includegraphics[width=0.95\linewidth]{sol_exercices/ex1-27-3}}
 		\parbox{4cm}{\begin{align*}
-			{\bf G}_{N22}&=I_2|_{V_2=1;V_1=V_3=0}\\
+			\mathbf{G}_{N22}&=I_2|_{V_2=1;V_1=V_3=0}\\
 			& = G_{12}+G_{23}+G_{24}+g
 			\end{align*}}
 		\item  élément 23~:
 		
 		\parbox{6cm}{\includegraphics[width=0.95\linewidth]{sol_exercices/ex1-27-4}}
 		\parbox{4cm}{\begin{align*}
-			{\bf G}_{N23}&=I_2|_{V_3=1;V_1=V_2=0}\\
+			\mathbf{G}_{N23}&=I_2|_{V_3=1;V_1=V_2=0}\\
 			& = -G_{23}-g
 			\end{align*}}
 		\item  élément 31~:
 		
 		\parbox{6cm}{\includegraphics[width=0.95\linewidth]{sol_exercices/ex1-27-5}}
 		\parbox{4cm}{\begin{align*}
-			{\bf G}_{N31}&=I_3|_{V_1=1;V_2=V_3=0}\\
+			\mathbf{G}_{N31}&=I_3|_{V_1=1;V_2=V_3=0}\\
 			& = -G_{13}-g
 			\end{align*}}
 	\end{enumerate}
@@ -1630,7 +1626,7 @@ Les autres éléments se déduisent
 Finalement, la matrice de conductances aux nœuds s'écrit~:
 
 \begin{eqnarray*}
-	{\bf G}_N & = &\left(
+	\mathbf{G}_N & = &\left(
 	\begin{array}{c|cc}
 		G_{12}+G_{13} & -G_{12} & -G_{13}\\ \hline
 		-G_{12}+g & G_{12}+G_{23}+G_{24}+g & -G_{23}-g\\
@@ -1644,7 +1640,7 @@ Finalement, la matrice de conductances aux nœuds s'écrit~:
 \end{eqnarray*} 
 Le vecteur des courants injectés aux nœuds par les sources
 indépendantes d'énergie est donné par~:
-\[{\bf I}_{sN}=\left(
+\[\mathbf{I}_{sN}=\left(
 \begin{array}{r}
 J\\ \hline
 -J\\
@@ -1657,10 +1653,10 @@ J\\ \hline
 \end{array}\right)\,\, \text{A}
 \]
 
-\noindent{\bf 2. Dérivation du schéma équivalent de Norton vu de l'accès 14.}
+\noindent\textbf{2. Dérivation du schéma équivalent de Norton vu de l'accès 14.}
 
 La conductance équivalente de Norton vue de l'accès 14 s'obtient par
-réduction de la matrice ${\bf G}_N$ à cet accès~:
+réduction de la matrice $\mathbf{G}_N$ à cet accès~:
 \[G_{No}=60-
 \begin{pmatrix}
 -35 & -25
@@ -1688,7 +1684,7 @@ La source de courant de Norton équivalente est donnée par~:
 
 \pagebreak
 
-\noindent{\bf 3. Calcul de la puissance consommée par $R$.}
+\noindent\textbf{3. Calcul de la puissance consommée par $R$.}
 
 Connectant la résistance  $R$ à l'accès, on déduit~:
 
@@ -1737,7 +1733,7 @@ Les SLK dans chaque maille s'écrivent~:
 \end{align*}
 ${\bar U}$ est la tension à l'accès du dipôle.
 La matrice des impédances de mailles est donnée par~:
-\[{\bf Z}_M=j\omega 
+\[\mathbf{Z}_M=j\omega 
 \begin{pmatrix}
 L_1+L_2 & -L_2+M & M\\
 -L_2+M & L_3+L_2+L_4 & L_4\\
@@ -1770,7 +1766,7 @@ La réduction de cette matrice à l'accès 1 fournit l'impédance
 \begin{solexercise}{\ref{ex:RSE-10}}
 	\label{solex:RSE-10}
 
-{\bf 1. Application de la méthode des mailles}
+\textbf{1. Application de la méthode des mailles}
 
 On utilise la méthode des mailles pour déterminer le schéma équivalent
 de Thévenin vu de l'accès 11'. Le graphe du circuit passifié est
@@ -1835,7 +1831,7 @@ Les SLK pour les 3 mailles s'écrivent alors en fonction des courants de mailles
 On déduit~:
 \begin{enumerate}
 	\item la matrice d'impédances de mailles~:
-	\[{\bf Z}_M \: = \: 
+	\[\mathbf{Z}_M \: = \: 
 	\left( \begin{array}{c|c|c}
 	R_1 + j\omega L_1 + j\omega M + j\omega L_2 & j\omega M + j\omega L_2 + R_2 & j\omega L_1 + j\omega M \\
 	+ j\omega M + R_2 &&\\\hline
@@ -1845,17 +1841,17 @@ On déduit~:
 	matrice symétrique;
 	
 	\item le vecteur des f.e.m. de mailles~:
-	\[ \bar{\bf V}_{sM} \: = \, \left( 
+	\[ \bar{\mathbf{V}}_{sM} \: = \, \left( 
 	\begin{array}{c} \bar{E} \\ 0 \\ 0 \end{array} \right) \]
 \end{enumerate}
-On peut aussi déterminer  \ ${\bf Z}_M$ \ par calcul à partir de l'expression
-\[ {\bf Z}_M = {\bf B} \, {\bf Z}_B \, {\bf B}^T \]
+On peut aussi déterminer  \ $\mathbf{Z}_M$ \ par calcul à partir de l'expression
+\[ \mathbf{Z}_M = \mathbf{B} \, \mathbf{Z}_B \, \mathbf{B}^T \]
 avec\\
 \begin{enumerate}
-	\item ${\bf B}$~: la matrice des mailles fondamentales  du graphe du circuit passifié;
-	\item ${\bf Z}_B$~: la matrice des impédances de branches.
+	\item $\mathbf{B}$~: la matrice des mailles fondamentales  du graphe du circuit passifié;
+	\item $\mathbf{Z}_B$~: la matrice des impédances de branches.
 \end{enumerate}
-\[ {\bf B} =   
+\[ \mathbf{B} =   
 \begin{array}[b]{rl}
 \begin{array}{r} \\ \mbox{maille} \\ \mbox{I} \\ \mbox{II} \\ \mbox{III} \end{array} & 
 \begin{array}{l}
@@ -1870,7 +1866,7 @@ avec\\
 \end{array}\right)
 \end{array}
 \end{array}\]
-\[ {\bf Z}_B \: = \, \left( \begin{array}{cccccc}
+\[ \mathbf{Z}_B \: = \, \left( \begin{array}{cccccc}
 R_1 & 0 & 0 & 0 & 0 & 0\\
 0 & 0 & 0 & 0 & 0 & 0\\
 0 & 0 & R_4 & 0 & 0 & 0\\
@@ -1880,7 +1876,7 @@ R_1 & 0 & 0 & 0 & 0 & 0\\
 \end{array} \right) \]
 
 
-\noindent{\bf  2. Réduction à l'accès 11' et détermination du schéma équivalent de Thévenin}
+\noindent\textbf{2. Réduction à l'accès 11' et détermination du schéma équivalent de Thévenin}
 
 Le schéma équivalent du circuit et les accès résultant du choix de
 l'arbre sont donnés à la Fig.~\ref{ex2-10-4s}.
@@ -1894,7 +1890,7 @@ l'arbre sont donnés à la Fig.~\ref{ex2-10-4s}.
 Les relations \ $U-I$ \ pour les 3 accès s'écrivent~:
 \[ \left( \begin{array}{c} 0 \\ \bar{U}_{11'} \\ 0 \end{array} \right) 
 \: = \, - \left( \begin{array}{c} \bar{E} \\ 0 \\ 0 \end{array} \right) 
-+ {\bf Z}_M \left( \begin{array}{c} \bar{I}_1 \\ \bar{I}_2 \\ \bar{I}_3 \end{array} \right)  \]
++ \mathbf{Z}_M \left( \begin{array}{c} \bar{I}_1 \\ \bar{I}_2 \\ \bar{I}_3 \end{array} \right)  \]
 avec \ $\bar{U}_I = \bar{U}_{III} = 0$ \ pour les 2 accès à éliminer.
 
 L'élimination des courants \ $\bar{I}_1\, , \, \bar{I}_3$ \ fournit la
@@ -1902,21 +1898,21 @@ relation cherchée à l'accès 11'~:
 \[ \bar{U}_{11'} \, = \, \bar{V}_{Th} + Z_{Th} \, \bar{I}_2 \]
 avec
 \begin{enumerate}
-	\item $\bar{V}_{Th} \, = \, 0 + {\bf Z}_{a,b} \, {\bf Z}_{b,b}^{-1} 
+	\item $\bar{V}_{Th} \, = \, 0 + \mathbf{Z}_{a,b} \, \mathbf{Z}_{b,b}^{-1} 
 	\left( \begin{array}{c} \bar{E}\\ 0 \end{array} \right) $~:
 	\begin{eqnarray*}
-		{\bf Z}_{a,b} &=& \left( j\omega M + j\omega L_2 + R_2 ~~~-\, R_3 + j\omega M \right)\\
-		{\bf Z}_{b,b} &=& \left( \begin{array}{ccc} 
+		\mathbf{Z}_{a,b} &=& \left( j\omega M + j\omega L_2 + R_2 ~~~-\, R_3 + j\omega M \right)\\
+		\mathbf{Z}_{b,b} &=& \left( \begin{array}{ccc} 
 			R_1 + R_2 + j\omega L_1 + j\omega L_2 + 2j\omega M && j\omega L_1 + j\omega M \\
 			j\omega L_1 + j\omega M && j\omega L_1 + R_3 + R_4
 		\end{array} \right)
 	\end{eqnarray*}
 	on trouve~: 
 	\[ \bar{V}_{Th} \: = \: 85.73 + j\, 5.63 \: = \: 85.91 \angle 3.76^{\circ} \, \text{V} \]
-	\item $Z_{Th} \, = \, {\bf Z}_{a,a} - {\bf Z}_{a,b} \, {\bf Z}_{b,b}^{-1} \, {\bf Z}_{b,a}$~:
+	\item $Z_{Th} \, = \, \mathbf{Z}_{a,a} - \mathbf{Z}_{a,b} \, \mathbf{Z}_{b,b}^{-1} \, \mathbf{Z}_{b,a}$~:
 	\begin{eqnarray*}
-		{\bf Z}_{a,a} &=& R_3 + R_2 + j\omega L_2\\
-		{\bf Z}_{b,a} &=& \left( \begin{array}{c}
+		\mathbf{Z}_{a,a} &=& R_3 + R_2 + j\omega L_2\\
+		\mathbf{Z}_{b,a} &=& \left( \begin{array}{c}
 			j\omega M + j\omega L_2 + R_2\\ -\, R_3 + j\omega M
 		\end{array} \right) 
 	\end{eqnarray*}
@@ -1924,7 +1920,7 @@ avec
 	\[ Z_{Th} \: = \: 33.31 + j\, 3.47 \: = \: 33.49 \angle 5.94^{\circ}\, \Omega~. \]
 \end{enumerate}
 
-\noindent{\bf 3. Réalisation de l'adaptation}
+\noindent\textbf{3. Réalisation de l'adaptation}
 
 Pour soutirer au circuit une puissance maximale, il faut choisir une impédance de charge~:
 \begin{eqnarray*}
@@ -1939,7 +1935,7 @@ avec
 	\mbox{et}~~C_L &=& \frac{1}{3.47\, . \, \omega} \: = \: \frac{1}{3.47\, \times \, 10^3} 
 	\: = \: 288 \, \mu \text{F.}
 \end{eqnarray*}
-\noindent{\bf 4. Puissance fournie à} \ $Z_L$
+\noindent\textbf{4. Puissance fournie à} \ $Z_L$
 
 Connectant $Z_L$ à l'accès 11', on dérive~:
 

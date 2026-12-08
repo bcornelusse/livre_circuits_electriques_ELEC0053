@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (1.70667,2.93333) node[text=black,anchor=base east] {lin\'eaire};
 \path (6.54,3.9) node[text=black,anchor=base east] {$v_d=(v_p-v_n)$};
 \path (2.82222,3.82222) node[text=black,anchor=base east] {$-\epsilon$};

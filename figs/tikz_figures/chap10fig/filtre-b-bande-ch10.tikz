@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (12.33111,6.20444) node[text=black,anchor=base] {Etage inverseur, fixe $K$};
 \path (8.37111,6.26) node[text=black,anchor=base] {filtre P.H, fixe $\omega_{c2}$};
 \path (4.44889,6.28) node[text=black,anchor=base] {filtre P.B, fixe $\omega_{c1}$};

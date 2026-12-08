@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \draw[black] (1.39111,6.86222) -- (1.39111,8.05333);
 \draw[black] (6.21556,6.87111) -- (6.21556,8.06222);
 \path (3.62889,8.67556) node[text=black,anchor=base] {$Q^b$};

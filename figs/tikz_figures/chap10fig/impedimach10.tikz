@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (2.98889,3.94444) node[text=black,anchor=base west] {$Z_{i2}$};
 \path (8.82667,3.96444) node[text=black,anchor=base west] {$Z_{e2}=Z_{i2}$};
 \path (9.34444,4.65778) node[text=black,anchor=base west] {2'};

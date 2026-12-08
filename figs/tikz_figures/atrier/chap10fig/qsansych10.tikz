@@ -1,5 +1,5 @@
 \begin{tikzpicture}[y=-1cm]
-\sf
+\sffamily
 \path (3.21556,6.30667) node[text=black,anchor=base east] {$Z$};
 \draw[black] (3.54889,6.85556) -- (3.54889,6.66444);
 \draw[black] (3.54889,5.84667) -- (3.54889,5.65556);
