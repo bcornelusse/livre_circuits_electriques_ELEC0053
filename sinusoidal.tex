@@ -413,8 +413,8 @@ de valeur moyenne $\langle W_e\rangle = \frac{1}{2}C U^2$, soit $Q = -2\omega\la
 La figure ci-dessous compare l'allure de $p(t)$ pour les trois dipôles lorsque $\phi_u = 0$ :
 \begin{center}
 \begin{tabular}{l l l}
-	Circuit résistif & Circuit capacitif & Circuit inductif\\
-	$p(t)= P + P\cos(2\omega t)$ & $p(t)=Q\sin(2\omega t)$ & $p(t)= -Q\sin(2\omega t)$\\
+	Circuit résistif & Circuit capacitif ($Q<0$) & Circuit inductif ($Q>0$)\\
+	$p(t)= P + P\cos(2\omega t)$ & $p(t)=Q\sin(2\omega t) = -|Q|\sin(2\omega t)$ & $p(t)= Q\sin(2\omega t) = |Q|\sin(2\omega t)$\\
 	\includegraphics[width=0.3\textwidth]{figs/ch4_figs/powervstimeR.pdf} & \includegraphics[width=0.3\textwidth]{figs/ch4_figs/powervstimeC.pdf} & \includegraphics[width=0.3\textwidth]{figs/ch4_figs/powervstimeL.pdf} \\
 \end{tabular}
 \end{center}
@@ -470,15 +470,11 @@ De façon duale, en utilisant l'admittance $Y = G + jB$ :
 \paragraph{Conservation de la puissance complexe.}
 Dans un circuit linéaire et invariant alimenté par des sources indépendantes sinusoïdales de même fréquence, la somme des puissances \textbf{complexes} fournies par les sources est égale à la somme des puissances complexes consommées par les autres branches du circuit.
 
-En choisissant dans chaque branche $u_i$ et $i_i$ selon la même convention (Figure en marge), le théorème de Tellegen (Chapitre~\ref{sec:theoremes}) appliqué aux vecteurs $\bar{\mathbf{I}}_B^*$ (qui obéit à la PLK) et $\bar{\mathbf{U}}_B$ (qui obéit à la SLK) donne $\bar{\mathbf{I}}_B^*\bar{\mathbf{U}}_B = 0$, soit :
+En choisissant dans chaque branche $u_i$ et $i_i$ selon la même convention (moteur ou générateur), le théorème de Tellegen (Chapitre~\ref{sec:theoremes}) appliqué aux vecteurs $\bar{\mathbf{I}}_B^*$ (qui obéit à la PLK) et $\bar{\mathbf{U}}_B$ (qui obéit à la SLK) donne $\bar{\mathbf{I}}_B^*\bar{\mathbf{U}}_B = 0$, soit :
 \[
 \sum_{i=1}^b \bar{U}_i\bar{I}_i^* = 0,
 \]
 ce qui assure la conservation séparée de la puissance active ($\sum P_i = 0$) et de la puissance réactive ($\sum Q_i = 0$).
-\begin{marginfigure}
-	\centering
-	\includegraphics[width=0.7\textwidth]{figs/ch4_figs/conservation_S}
-\end{marginfigure}
 
 \paragraph{Synthèse.}
 La Table~\ref{tab:synthese} récapitule les signes de $\arg(Z)$, $\cos\Phi$, $P$ et $Q$ pour les dipôles passifs usuels.
@@ -527,7 +523,7 @@ En imposant $R_4 = R_L = R$ et $C_4 = \frac{L}{R^2}$, la somme des puissances r�
 	Q_{hp} + Q_{bc} &= V_s^2\left(\frac{\omega L}{R^2 + \omega^2 L^2} - \frac{\omega C_4}{\omega^2 R^2 C_4^2 + 1}\right) \\
 	&= \omega V_s^2\,\frac{(\omega^2 L C_4 - 1)(R^2 C_4 - L)}{(R^2 + \omega^2 L^2)(\omega^2 R^2 C_4^2 + 1)} = 0.
 \end{align*}
-On remarque au passage que $Q_{hp} + Q_{bc}$ s'annule aussi à la fréquence de résonance $\omega^2 = \frac{1}{LC_4}$, mais un signal audio étant à large bande, une compensation valable pour une seule fréquence ne suffirait pas. En pratique, la présence de $C_3$ et les imperfections d'un haut-parleur réel limitent cette annulation idéale, mais un choix adapté de $R_4$ et $C_4$ permet de s'en approcher efficacement.
+On remarque au passage que $Q_{hp} + Q_{bc}$ s'annule toujours à la fréquence de résonance $\omega^2 = \frac{1}{LC_4}$, mais un signal audio étant à large bande, une compensation valable pour une seule fréquence ne suffirait pas. En pratique, la présence de $C_3$ et les imperfections d'un haut-parleur réel limitent cette annulation idéale, mais un choix adapté de $R_4$ et $C_4$ permet de s'en approcher efficacement.
 
 \emph{Exercice :} montrer directement que $Z_L = \big(Z_{hp}^{-1} + Z_{bc}^{-1}\big)^{-1} = R$ lorsque $R_4 = R_L = R$ et $C_4 = \frac{L}{R^2}$.
 
@@ -557,15 +553,31 @@ Symétriquement, lorsque $i_2$ agit seul (circuit~1 ouvert), $\phi_2^{(2)} = \ph
 	u_2^{(2)} &= N_2\frac{d\phi_2^{(2)}}{dt} = L_2\frac{di_2}{dt}.
 \end{align*}
 
-\paragraph{Inductance mutuelle $M$ et modèle matriciel.}
-Par réciprocité magnétique, les deux coefficients croisés sont égaux et définissent l'\emph{inductance mutuelle} $M = L_{12} = L_{21}$, qui dépend de la géométrie, de la distance et de l'orientation relative des bobines. Par superposition (Chapitre~\ref{sec:theoremes}), lorsque $i_1$ et $i_2$ agissent simultanément, on obtient le modèle de deux inductances couplées :
+\paragraph{Inductance mutuelle $M$, modèle matriciel et phaseurs.}
+Par superposition (Chapitre~\ref{sec:theoremes}), lorsque $i_1$ et $i_2$ agissent simultanément dans un milieu magnétique linéaire, les tensions aux bornes des deux bobines s'écrivent :
 \[
+	u_1 = L_1\frac{di_1}{dt} + L_{12}\frac{di_2}{dt}, \qquad
+	u_2 = L_{21}\frac{di_1}{dt} + L_2\frac{di_2}{dt}.
+\]
+On montre par \emph{conservation de l'énergie} que les deux coefficients croisés sont nécessairement égaux ($L_{12} = L_{21}$). Partons d'un état déchargé ($i_1 = i_2 = 0$) et amenons les courants à des valeurs finales quelconques $(I_1, I_2)$ sans pertes : l'énergie magnétique stockée $w_m$ ne dépend que de l'état final, et non de l'ordre dans lequel les courants sont établis.
+\begin{itemize}
+	\item \textbf{Chemin 1} : on amène d'abord $i_1$ de $0$ à $I_1$ avec $i_2 = 0$ (énergie fournie $\frac{1}{2}L_1 I_1^2$), puis on maintient $i_1 = I_1$ constant tout en amenant $i_2$ de $0$ à $I_2$. Durant cette seconde étape, la source~2 fournit $\frac{1}{2}L_2 I_2^2$, tandis que la source~1 doit compenser la tension induite $u_1 = L_{12}\frac{di_2}{dt}$ en fournissant le travail $\int u_1 I_1\,dt = L_{12} I_1 I_2$. Au total, $w_m = \frac{1}{2}L_1 I_1^2 + \frac{1}{2}L_2 I_2^2 + L_{12} I_1 I_2$.
+	\item \textbf{Chemin 2} : en établissant d'abord $i_2$ puis $i_1$, on obtient symétriquement $w_m = \frac{1}{2}L_1 I_1^2 + \frac{1}{2}L_2 I_2^2 + L_{21} I_1 I_2$.
+\end{itemize}
+L'égalité des deux énergies pour tous $(I_1, I_2)$ impose $L_{12} = L_{21} \triangleq M$, appelée \emph{inductance mutuelle} (propriété de \emph{réciprocité magnétique}), qui dépend de la géométrie, de la distance et de l'orientation relative des bobines. On obtient ainsi le modèle matriciel de deux inductances couplées :
+\begin{align*}
 \begin{bmatrix} u_1 \\ u_2 \end{bmatrix}
-=
+&=
 \begin{bmatrix} L_1 & M \\ M & L_2 \end{bmatrix}
 \frac{d}{dt}
-\begin{bmatrix} i_1 \\ i_2 \end{bmatrix}.
-\]
+\begin{bmatrix} i_1 \\ i_2 \end{bmatrix} \\
+&\Longleftrightarrow \quad
+\begin{bmatrix} \bar{U}_1 \\ \bar{U}_2 \end{bmatrix}
+=
+\begin{bmatrix} j\omega L_1 & j\omega M \\ j\omega M & j\omega L_2 \end{bmatrix}
+\begin{bmatrix} \bar{I}_1 \\ \bar{I}_2 \end{bmatrix}
+\;\text{(en phaseurs)}.
+\end{align*}
 \begin{marginfigure}
 \centering
 \includegraphics[width=4cm]{figs/ch4_figs/CMC_schematic}
@@ -603,13 +615,83 @@ Sur un schéma électrique, on repère sans ambiguïté le signe de $M$ à l'aid
 \end{center}
 
 \paragraph{Coefficient de couplage $k$.}
-On mesure l'intensité du couplage entre les deux bobines par le \emph{coefficient de couplage} $k$ ($-1 \leq k \leq 1$), tel que :
+On mesure l'intensité du couplage entre les deux bobines par le \emph{coefficient de couplage} $k$, tel que :
 \[M = k\sqrt{L_1 L_2}.\]
-Deux cas limites se distinguent :
+Comme établi plus haut par conservation de l'énergie, l'énergie magnétique instantanée stockée dans les deux bobines vaut :
+\[w_m(t) = \frac{1}{2}L_1 i_1^2 + \frac{1}{2}L_2 i_2^2 + M i_1 i_2 = \frac{1}{2}L_1\left(i_1 + \frac{M}{L_1}i_2\right)^2 + \frac{1}{2}\left(L_2 - \frac{M^2}{L_1}\right)i_2^2.\]
+Par passivité ($w_m(t) \geq 0$ quels que soient $i_1$ et $i_2$), le second terme impose $M^2 \leq L_1 L_2$, c'est-à-dire $-1 \leq k \leq 1$. Deux cas limites se distinguent :
 \begin{itemize}
 	\item $k = 0$ : couplage nul, le flux créé par chaque bobine ne traverse qu'elle-même ;
 	\item $|k| = 1$ : couplage parfait, tout le flux créé par chaque bobine traverse intégralement l'autre.
 \end{itemize}
+
+\begin{testexample}[Inductances couplées en série et impédance ramenée.]
+\noindent\textbf{1. Mise en série.} Connectons deux bobines couplées en série, parcourues par un même courant $\bar{I}$ (Figure~\ref{fig:couplage_serie}), en plaçant par convention la borne pointée à gauche de la bobine~$1$ ($\bar{I}$ entre par ce point). Selon la position du point sur la bobine~$2$, deux cas se présentent :
+\begin{itemize}
+	\item \textbf{Point à gauche de $L_2$ (flux additif, $M > 0$)} : $\bar{I}$ entre par la borne pointée des deux bobines. Les tensions valent
+	\[
+	\bar{U}_1 = j\omega L_1 \bar{I} + j\omega |M| \bar{I}, \qquad
+	\bar{U}_2 = j\omega |M| \bar{I} + j\omega L_2 \bar{I},
+	\]
+	d'où $L_{\text{eq}} = L_1 + L_2 + 2|M|$.
+	\item \textbf{Point à droite de $L_2$ (flux soustractif, $M < 0$)} : $\bar{I}$ entre par la borne pointée de $L_1$ mais sort par celle de $L_2$ ($M = -|M|$). Les tensions valent
+	\[
+	\bar{U}_1 = j\omega L_1 \bar{I} - j\omega |M| \bar{I}, \qquad
+	\bar{U}_2 = -j\omega |M| \bar{I} + j\omega L_2 \bar{I},
+	\]
+	d'où $L_{\text{eq}} = L_1 + L_2 - 2|M|$.
+\end{itemize}
+\begin{center}
+	\begin{minipage}{0.48\linewidth}
+		\centering
+		\begin{circuitikz}[scale=0.78, transform shape]
+			\draw (0,0) to[short, o-, i=$\bar{I}$] (0.8,0)
+				to[L, l=$L_1$] (2.6,0) -- (3.0,0)
+				to[L, l=$L_2$] (4.8,0) to[short, -o] (5.4,0);
+			\fill[elecNavy] (1.1,0.35) circle (2pt);
+			\fill[elecNavy] (3.3,0.35) circle (2pt);
+			\node[above, font=\scriptsize, elecBlue] at (2.8,0.45) {$M > 0$};
+		\end{circuitikz}
+		\par\smallskip{\small (a) Point à gauche de $L_2$}
+	\end{minipage}\hfill
+	\begin{minipage}{0.48\linewidth}
+		\centering
+		\begin{circuitikz}[scale=0.78, transform shape]
+			\draw (0,0) to[short, o-, i=$\bar{I}$] (0.8,0)
+				to[L, l=$L_1$] (2.6,0) -- (3.0,0)
+				to[L, l=$L_2$] (4.8,0) to[short, -o] (5.4,0);
+			\fill[elecNavy] (1.1,0.35) circle (2pt);
+			\fill[elecNavy] (4.5,0.35) circle (2pt);
+			\node[above, font=\scriptsize, elecBlue] at (2.8,0.45) {$M < 0$};
+		\end{circuitikz}
+		\par\smallskip{\small (b) Point à droite de $L_2$}
+	\end{minipage}
+\end{center}
+\captionsetup{hypcap=false}
+\captionof{figure}{Deux inductances couplées en série : (a) flux additif ($M > 0$) et (b) flux soustractif ($M < 0$).\label{fig:couplage_serie}}
+Cependant, notons que dans les deux cas on peut écrire $L_{\text{eq}} = L_1 + L_2 + 2M$.
+
+\medskip
+\noindent\textbf{2. Impédance ramenée au primaire.} Lorsque le secondaire est fermé sur une charge $Z_L$ ($\bar{U}_2 = -Z_L \bar{I}_2$), la seconde équation donne :
+\[
+(j\omega L_2 + Z_L)\bar{I}_2 = -j\omega M \bar{I}_1
+\quad \Longrightarrow \quad
+\bar{I}_2 = -\frac{j\omega M}{j\omega L_2 + Z_L}\,\bar{I}_1.
+\]
+En reportant cette expression dans $\bar{U}_1 = j\omega L_1 \bar{I}_1 + j\omega M \bar{I}_2$, on obtient l'impédance vue au primaire :
+\[
+Z_{\text{in}} = \frac{\bar{U}_1}{\bar{I}_1} = j\omega L_1 + \frac{\omega^2 M^2}{j\omega L_2 + Z_L}.
+\]
+Le terme $\frac{\omega^2 M^2}{j\omega L_2 + Z_L}$ est l'\emph{impédance ramenée} par le secondaire : c'est grâce à elle qu'un lecteur RFID passif (voir lien EveryCircuit en marge) détecte la modulation de charge d'une étiquette sans contact.
+\end{testexample}
+
+\paragraph{Couplage désiré et couplage parasite.}
+Dans les circuits réels, le couplage magnétique entre deux conducteurs ou bobines peut être tantôt recherché, tantôt subi :
+\begin{itemize}
+	\item \textbf{Couplage désiré :} on cherche à maximiser $M$ dans les transformateurs ($|k| \simeq 1$ grâce à un noyau ferromagnétique) afin de transférer efficacement l'énergie ou d'isoler deux parties d'un circuit ; on exploite aussi un couplage plus faible dans l'air ($|k| \ll 1$) pour la recharge par induction ou les systèmes RFID.
+	\item \textbf{Couplage parasite (indésirable) :} deux pistes voisines sur un circuit imprimé, deux câbles parallèles ou deux bobines proches présentent naturellement une inductance mutuelle non nulle. Lorsqu'un courant varie rapidement ($di/dt$ élevé), ce couplage induit des tensions perturbatrices dans le circuit voisin (\emph{diaphonie} ou \emph{crosstalk}). Pour le réduire, on éloigne les conducteurs, on oriente les bobines perpendiculairement ($M \to 0$), on utilise des paires torsadées ou l'on ajoute un blindage magnétique.
+\end{itemize}
+Tant que ce couplage reste négligeable, on modélise chaque bobine isolément ; dès qu'il devient significatif (volontairement ou non), on l'intègre au schéma via l'inductance mutuelle $M$.
 
 \subsection{Le transformateur}
 \everycircuitlink{https://everycircuit.com/circuit/5611864725782528/passive-rfid}{Couplage magnétique (RFID passif)}
@@ -620,7 +702,7 @@ Un transformateur est constitué de deux enroulements magnétiquement couplés. 
 	\item d'adapter l'impédance d'une source à celle d'une charge en électronique et en télécommunications ;
 	\item de réaliser des transformateurs de mesure de courant ou de tension.
 \end{itemize}
-Un modèle réaliste associe une paire d'inductances couplées à une résistance modélisant les pertes de chaque enroulement (Figure~\ref{fig:tfo_reel}).
+Un modèle réaliste associe une paire d'inductances couplées à une résistance modélisant les pertes de chaque enroulement (Figure~\ref{fig:tfo_reel}). Notons qu'en régime continu ($\omega = 0$), le flux est constant ($\frac{d\phi}{dt} = 0$) et aucune tension n'est induite au secondaire : un transformateur ne fonctionne qu'en régime variable et assure une isolation galvanique en continu.
 \begin{figure}[htb]
 \centering
 \includegraphics[width=4cm]{figs/ch4_figs/transfo}
@@ -665,12 +747,59 @@ En définissant le \emph{rapport de transformation} $n = \frac{L_2}{M} = \frac{M
 \label{fig:tfo_ideal}
 \end{figure}
 
+Des relations $u_2 = n u_1$ et $i_1 = -n i_2$ découlent deux propriétés fondamentales du transformateur idéal :
+\begin{itemize}
+	\item \textbf{Conservation de la puissance :} à tout instant, $p_1(t) + p_2(t) = u_1 i_1 + u_2 i_2 = u_1(-n i_2) + (n u_1)i_2 = 0$, et en régime sinusoïdal $\bar{S}_1 + \bar{S}_2 = \bar{U}_1\bar{I}_1^* + \bar{U}_2\bar{I}_2^* = 0$. Le transformateur idéal est un élément \emph{non énergétique} : la puissance absorbée au primaire est intégralement transmise au secondaire.
+	\item \textbf{Transformation d'impédance :} si l'on connecte une impédance de charge $Z_L$ au secondaire ($\bar{U}_2 = -Z_L \bar{I}_2$), l'impédance vue depuis le primaire vaut :
+	\[Z_{\text{vue}} = \frac{\bar{U}_1}{\bar{I}_1} = \frac{\bar{U}_2 / n}{-n\bar{I}_2} = \frac{Z_L}{n^2}.\]
+\end{itemize}
+
+\begin{testexample}[Adaptation d'un haut-parleur par transformateur.]
+Une source audio réelle, modélisée par une f.e.m. $\bar{E}$ ($E = \SI{10}{\volt}$ efficaces) en série avec sa résistance interne $R_s = \SI{200}{\ohm}$, alimente un haut-parleur de résistance $R_L = \SI{8}{\ohm}$ (Figure~\ref{fig:transfo_adapt}).
+\begin{center}
+	\begin{circuitikz}[american voltages, scale=0.88, transform shape]
+		% Transformateur idéal 1:n placé en premier pour aligner les fils
+		\node[transformer core] (T) at (3.6,1.1) {};
+		\node[above, yshift=2pt, font=\scriptsize, elecBlue] at (T.north) {$1:n$};
+		% Primaire (gauche)
+		\draw (0,0 |- T.A2) to[V, v=$\bar{E}$, invert] (0,0 |- T.A1)
+			to[R, l=$R_s$, i=$\bar{I}_1$] (T.A1);
+		\draw (0,0 |- T.A2) -- (T.A2);
+		% Secondaire (droite)
+		\draw (T.B1) -- (5.6,0 |- T.B1) to[R, l=$R_L$] (5.6,0 |- T.B2) -- (T.B2);
+	\end{circuitikz}
+\end{center}
+\captionsetup{hypcap=false}
+\captionof{figure}{Adaptation d'une charge $R_L$ à une source de résistance interne $R_s$ via un transformateur idéal.\label{fig:transfo_adapt}}
+
+\noindent\textbf{Connexion directe (sans transformateur).} Le courant vaut alors :
+\[
+I = \frac{E}{R_s + R_L} = \frac{10}{208} \simeq \SI{48.1}{\milli\ampere}
+\quad \Longrightarrow \quad
+P_L = R_L I^2 \simeq \SI{18.5}{\milli\watt}.
+\]
+
+\noindent\textbf{Avec un transformateur idéal de rapport $1:n$.} La source voit au primaire la résistance ramenée $R_{\text{vue}} = R_L / n^2$, et le haut-parleur reçoit la puissance :
+\[
+P_L = R_{\text{vue}}\left(\frac{E}{R_s + R_{\text{vue}}}\right)^2.
+\]
+On vérifie par dérivation par rapport à $R_{\text{vue}}$ que cette puissance est maximale lorsque $R_{\text{vue}} = R_s$, soit :
+\[
+n = \sqrt{\frac{R_L}{R_s}} = \sqrt{\frac{8}{200}} = \frac{1}{5}
+\]
+(transformateur abaisseur de rapport $5:1$). La puissance transmise au haut-parleur atteint alors :
+\[
+P_{L,\max} = \frac{E^2}{4 R_s} = \SI{125}{\milli\watt},
+\]
+soit près de $7$ fois plus qu'en connexion directe !
+\end{testexample}
+
 \section{Le triphasé}
 Le transport à grande distance de l'énergie électrique s'effectue usuellement en régime alternatif triphasé (\SI{50}{\hertz} en Europe, \SI{60}{\hertz} aux États-Unis), à très haute tension (THT : 700, 400, 220 ou \SI{150}{\kilo\volt}).
 
 L'emploi de la THT vise à réduire les pertes par effet Joule dans les conducteurs (qui décroissent approximativement comme l'inverse du carré de la tension). Le régime alternatif permet d'utiliser des transformateurs pour élever aisément la tension en sortie des centrales (11 à \SI{30}{\kilo\volt}) puis l'abaisser vers les réseaux de distribution (6 à \SI{60}{\kilo\volt}). Le régime triphasé offre en outre trois avantages décisifs : création directe d'un champ magnétique tournant pour les moteurs, économie importante de matériau conducteur, et puissance instantanée totale constante.
 
-Dans cette section, nous présentons les propriétés essentielles des systèmes triphasés équilibrés. Les lignes y sont représentées par de simples fils idéaux (une modélisation plus fine ferait appel aux quadripôles en $\pi$ du Chapitre~\ref{cha:quadripoles}).
+Dans cette section, nous présentons les propriétés essentielles des systèmes triphasés équilibrés. Les lignes y sont représentées par de simples fils idéaux (une modélisation plus fine ferait appel à des modèles de lignes en $\pi$).
 
 \subsection{Systèmes triphasés équilibrés}
 Un réseau triphasé relie des \emph{générateurs triphasés} à des \emph{charges triphasées} par trois lignes de transmission :
@@ -781,8 +910,8 @@ La puissance instantanée totale absorbée par une charge équilibrée en étoil
 	&= 2VI\Big[\cos(\omega t+\phi_u)\cos(\omega t+\phi_i)
 	+ \cos\!\big(\omega t+\phi_u-\tfrac{2\pi}{3}\big)\cos\!\big(\omega t+\phi_i-\tfrac{2\pi}{3}\big) \\
 	&\qquad\quad + \cos\!\big(\omega t+\phi_u-\tfrac{4\pi}{3}\big)\cos\!\big(\omega t+\phi_i-\tfrac{4\pi}{3}\big)\Big] \\
-	&= 3VI\cos(\phi_u-\phi_i) + VI\Big[\cos(2\omega t+\phi_u+\phi_i)
-	+ \cos\!\big(2\omega t+\phi_u+\phi_i-\tfrac{2\pi}{3}\big)
+	&= 3VI\cos(\phi_u-\phi_i) + VI\Big[\cos(2\omega t+\phi_u+\phi_i) \\
+	&\qquad\quad + \cos\!\big(2\omega t+\phi_u+\phi_i-\tfrac{2\pi}{3}\big)
 	+ \cos\!\big(2\omega t+\phi_u+\phi_i-\tfrac{4\pi}{3}\big)\Big] \\
 	&= 3VI\cos(\phi_u-\phi_i) = 3P.
 \end{align*}
@@ -798,7 +927,8 @@ avec $P_{3\phi} = 3VI\cos(\phi_u-\phi_i)$ et $Q_{3\phi} = 3VI\sin(\phi_u-\phi_i)
 De manière analogue, pour une charge équilibrée en triangle :
 \begin{align*}
 p_{3\phi}(t) &= u_{ab} i_{ab} + u_{bc} i_{bc} + u_{ca} i_{ca} = 3UJ\cos(\phi_u-\phi_i) = 3P, \\
-S_{3\phi} &= \bar{U}_{ab}\bar{I}_{ab}^* + \bar{U}_{bc}\bar{I}_{bc}^* + \bar{U}_{ca}\bar{I}_{ca}^* = 3UJ\big(\cos(\phi_u-\phi_i) + j\sin(\phi_u-\phi_i)\big) = P_{3\phi} + jQ_{3\phi}.
+S_{3\phi} &= \bar{U}_{ab}\bar{I}_{ab}^* + \bar{U}_{bc}\bar{I}_{bc}^* + \bar{U}_{ca}\bar{I}_{ca}^* \\
+&= 3UJ\big(\cos(\phi_u-\phi_i) + j\sin(\phi_u-\phi_i)\big) = P_{3\phi} + jQ_{3\phi}.
 \end{align*}
 
 \paragraph{Résumé.}
@@ -811,6 +941,7 @@ En substituant $U = \sqrt{3}\,V$ (étoile) ou $I = \sqrt{3}\,J$ (triangle), les 
 où $U$ est la tension composée efficace, $I$ le courant de ligne efficace et $\phi_u - \phi_i$ le déphasage entre tension et courant d'une même phase.
 
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 4 : Régime sinusoïdal établi et triphasé]
 \textbf{Phaseurs et impédances} (Table~\ref{tab:ZY}, Figure~\ref{fig:vecteur_tournant}) :
@@ -818,7 +949,8 @@ où $U$ est la tension composée efficace, $I$ le courant de ligne efficace et $
   \item $x(t) = X\sqrt{2}\cos(\omega t + \theta) \leftrightarrow \bar{X} = X e^{j\theta} = X \angle \theta$ ;\quad $\frac{dx}{dt} \leftrightarrow j\omega \bar{X}$,\quad $\int x\,dt \leftrightarrow \frac{\bar{X}}{j\omega}$.
   \item Loi d'Ohm complexe : $\bar{U} = Z\,\bar{I}$ ($Z = R + jX$, $Y = 1/Z = G + jB$).
   \item $Z_R = R$ ($\Phi = 0$),\quad $Z_L = j\omega L$ ($\Phi = +90^\circ$),\quad $Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$ ($\Phi = -90^\circ$).
-  \item \textbf{Inductances couplées :} $\bar{U}_1 = j\omega L_1 \bar{I}_1 \pm j\omega M \bar{I}_2$,\ $\bar{U}_2 = \pm j\omega M \bar{I}_1 + j\omega L_2 \bar{I}_2$ ($M = k\sqrt{L_1 L_2}$, $0 \le |k| \le 1$).
+  \item \textbf{Inductances couplées :} $\bar{U}_1 = j\omega L_1 \bar{I}_1 \pm j\omega M \bar{I}_2$,\ $\bar{U}_2 = \pm j\omega M \bar{I}_1 + j\omega L_2 \bar{I}_2$ ($M = k\sqrt{L_1 L_2}$, $0 \le |k| \le 1$) ;\quad mise en série : $L_{\text{eq}} = L_1 + L_2 \pm 2M$.
+  \item \textbf{Transformateur idéal ($1:n$) :} $u_2 = n u_1$,\ $i_1 = -n i_2$,\ $Z_{\text{vue}} = \frac{Z_L}{n^2}$ (conservation de la puissance : $\bar{S}_1 + \bar{S}_2 = 0$).
 \end{itemize}
 
 \textbf{Puissances et facteur de puissance} (\eqref{eq:puissance_instantanee}, Figure~\ref{fig:compensationPF}) :

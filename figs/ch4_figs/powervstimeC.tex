@@ -1,7 +1,29 @@
-\documentclass{standalone}
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 
-\input{phasor.txt}
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+\definecolor{myGreen}{RGB}{25,125,55}
 
 \begin{document}
-\PowerTimeDiagramC{1.5}{1.1}
+\begin{tikzpicture}[>=Latex, font=\scriptsize]
+  \draw[->, thick] (0,0) -- (4.2,0) node[below] {$\omega t$};
+  \draw[->, thick] (0,-1.35) -- (0,1.65);
+
+  % Ticks
+  \foreach \x/\lbl in {0.95/$\tfrac{\pi}{2}$, 1.9/$\pi$, 2.85/$\tfrac{3\pi}{2}$, 3.8/$2\pi$} {
+    \draw[dashed, gray!50] (\x,-1.25) -- (\x,1.5);
+    \node[below, fill=white, inner sep=1pt] at (\x,-0.05) {\lbl};
+  }
+
+  % Capacitive (motor convention): u(t)=cos(wt), i(t)=-sin(wt), p(t) = -|Q| sin(2wt) < 0 on (0, pi/2)
+  \draw[myRed, thin, domain=0:3.8, samples=100] plot (\x, {0.85*cos(deg(\x*3.14159/1.9))});
+  \draw[myBlue, thin, domain=0:3.8, samples=100] plot (\x, {-0.85*sin(deg(\x*3.14159/1.9))});
+  \draw[myGreen, very thick, domain=0:3.8, samples=120] plot (\x, {-1.05*sin(deg(2*\x*3.14159/1.9))});
+\end{tikzpicture}
 \end{document}

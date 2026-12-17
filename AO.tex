@@ -65,11 +65,11 @@ En ce qui concerne les courants, la PLK s'applique, mais il ne faut pas oublier 
 \everycircuitlink{https://everycircuit.com/circuit/6475814073925632}{Modèle par source commandée}
 En pratique, les valeurs typiques des paramètres d'un AO sont :
 \begin{itemize}
-	\item $V_{sat} < 20\text{ V}$
+	\item $V_{sat} < \SI{20}{\volt}$
 	\item $A$ de l'ordre de $10^4$ à $10^5$
 	\item $\rightarrow$ dans la plage de fonctionnement linéaire
-	$|v_p-v_n|< 2\text{ mV}$
-	\item $i_p$, $i_n$ de l'ordre de $0{,}1\text{ mA}$
+	$|v_p-v_n|< \SI{2}{\milli\volt}$
+	\item $i_p$, $i_n$ de l'ordre de \SI{0.1}{\milli\ampere}
 \end{itemize}
 L'amplificateur opérationnel idéal est supposé avoir un gain infini. Ses caractéristiques sont les suivantes :
 \begin{enumerate}
@@ -98,15 +98,15 @@ En résumé, les conséquences de ces hypothèses sont que :
 Remarques importantes : 
 \begin{itemize}
 	\item En mode de fonctionnement linéaire, $v_o$ est fixé par le circuit
-		extérieur à l'AO, car il y a le plus souvent la présence d'une contre-réaction négative (cf. plus bas).
+		extérieur à l'AO grâce à la présence d'une \textbf{contre-réaction négative} (une fraction de la sortie est ramenée sur l'entrée inverseuse $v_n$ : si $v_o$ tend à augmenter, $v_n$ augmente, ce qui réduit $v_p - v_n$ et stabilise la sortie). Sans contre-réaction ou avec une réaction positive, la moindre différence $v_p \neq v_n$ fait basculer l'AO en saturation ($\pm V_{sat}$).
 	\item \alert{Attention : $i_o\neq 0$}, car il existe un courant débité par les sources d'alimentation.
 \end{itemize}
 
-On notera que l'amplificateur peut être représenté schématiquement comme à la Figure~\ref{fig:AO_equiv} :
-\begin{figure}
+On notera que l'amplificateur réel peut être modélisé schématiquement par une impédance d'entrée $Z_{\text{in}}$, une source de tension commandée $A(v_p - v_n)$ et une impédance de sortie $Z_{\text{out}}$, comme à la Figure~\ref{fig:AO_equiv} (dans le modèle idéal, $Z_{\text{in}} \to \infty$, $A \to \infty$ et $Z_{\text{out}} \to 0$) :
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=0.9\linewidth]{figs/AO/OpAmpEquivalent}
-	\caption{Schéma équivalent.}
+	\includegraphics[width=0.9\linewidth]{figs/AO/OpAmpEquivalent.pdf}
+	\caption{Schéma équivalent d'un amplificateur opérationnel.}
 	\label{fig:AO_equiv}
 \end{figure}
 
@@ -138,18 +138,18 @@ La tension à amplifier est appliquée à l'entrée inverseuse de l'AO.
 \paragraph{Gain en tension.} On cherche à déterminer le gain en tension $\frac{v_o}{v_s}$ du montage 
 \begin{center}
 \begin{circuitikz} [scale=0.95]
-	\draw (3.5,1.5) node[op amp] (opamp) {} % Opamp
+	\draw (4.0,1.5) node[op amp] (opamp) {} % Opamp
 	(opamp.+) node[left] {$v_p$}
 	(opamp.-) node[below] {$v_n$};
 	\draw (0,0) coordinate (A) % 
-	to[american voltage source, l=$v_s$, i=$i_s$] (A |- opamp.-)
-	to[R, l=$R_s$, -*] ++(1.5, 0) coordinate(VN);
+	to[american voltage source, invert, l=$v_s$, i>=$i_s$] (A |- opamp.-)
+	to[R, l=$R_s$, -*] ++(2.0, 0) coordinate(VN);
 	\draw (VN) to[short, i=$i_n$, -o] (opamp.-);
 	\draw (VN) to[short, i=$i_f$] ++(0,1) coordinate (leftRf)
 	to[R, l=$R_f$] (leftRf -| opamp.out) 
 	to[short,-*] (opamp.out);
 	\draw (opamp.out) to[short, o-o] ++(0.3,0) node[below] {$v_o$};
-	\draw (0,0) to[short,-o] ++(5,0);
+	\draw (0,0) to[short,-o] ++(5.5,0);
 	\draw (opamp.+) to[short,o-*] (opamp.+ |- A) node[ground]{};
 \end{circuitikz}
 \end{center}
@@ -164,7 +164,7 @@ Et donc
 \begin{center}
 	\fbox{$\frac{\displaystyle v_o}{\displaystyle v_s}=-\frac{\displaystyle R_f}{\displaystyle R_s}$}
 \end{center}
-La borne «~$-$~» agit comme une masse virtuelle.
+La borne «~$-$~» agit comme une \textbf{masse virtuelle} : bien qu'elle ne soit pas reliée physiquement à la masse, la contre-réaction maintient son potentiel à \SI{0}{\volt}. Toute la tension $v_s$ se retrouve donc aux bornes de $R_s$, ce qui fixe le courant d'entrée $i_s = v_s / R_s$. Le signe négatif indique que la tension de sortie est en opposition de phase (inversée) par rapport à l'entrée.
 
 \paragraph{Taux de contre-réaction.}
 Le potentiel $v_o$ est fixé grâce à la boucle de retour introduite par la résistance $R_f$.
@@ -174,7 +174,7 @@ Comme $i_n=0$, tout se passe comme si $R_s$ et $R_f$ étaient connectées en sé
 \begin{center}
 	\begin{circuitikz}
 	\draw (0,0) coordinate (A) 
-	to [american voltage source, i=$i_s$, l=$v_s$] ++(0,2)
+	to [american voltage source, invert, i>=$i_s$, l=$v_s$] ++(0,2)
 	to [R, l=$R_s$, -*] ++ (1.5,0) coordinate (VN)
 	to [R, l=$R_f$, -o] ++ (1.5,0) coordinate (VO);
 	\draw (A) node[ground] {} to[short, -o] ++(3,0);
@@ -204,8 +204,8 @@ sa plage de fonctionnement linéaire. Pour cela, il faut :
 
 \begin{testexample}[Valeurs typiques pour un montage inverseur.]
 \begin{itemize}
-	\item $V_{sat}=15\text{ V}$
-	\item $v_s=10\text{ mV}$
+	\item $V_{sat}=\SI{15}{\volt}$
+	\item $v_s=\SI{10}{\milli\volt}$
 	\item $\rightarrow  \frac{R_f}{R_s} < 1500$
 \end{itemize}
 \end{testexample}
@@ -217,23 +217,25 @@ sa plage de fonctionnement linéaire. Pour cela, il faut :
 Dans sa plage de fonctionnement linéaire, le circuit suivant dérivé du montage inverseur agit comme un intégrateur.
 \begin{center}
 \begin{circuitikz} [scale=1]
-	\draw (3.5,1.5) node[op amp] (opamp) {} % Opamp
+	\draw (4.0,1.5) node[op amp] (opamp) {} % Opamp
 	(opamp.+) node[left] {$v_p$}
 	(opamp.-) node[below] {$v_n$};
 	\draw (0,0) coordinate (A) % 
-	to[american voltage source, l=$v_s$, i=$i_s$] (A |- opamp.-)
-	to[R, l=$R_s$, -*] ++(1.5, 0) coordinate(VN);
+	to[american voltage source, invert, l=$v_s$, i>=$i_s$] (A |- opamp.-)
+	to[R, l=$R_s$, -*] ++(2.0, 0) coordinate(VN);
 	\draw (VN) to[short, i=$i_n$, -o] (opamp.-);
 	\draw (VN) to[short, i=$i_f$] ++(0,1) coordinate (leftRf)
 	to[C, l=\alert{$C$}, color=myRed] (leftRf -| opamp.out) 
 	to[short,-*] (opamp.out);
 	\draw (opamp.out) to[short, o-o] ++(0.3,0) node[below] {$v_o$};
-	\draw (0,0) to[short,-o] ++(5,0);
+	\draw (0,0) to[short,-o] ++(5.5,0);
 	\draw (opamp.+) to[short,o-*] (opamp.+ |- A) node[ground]{};
 \end{circuitikz}
 \end{center}
 En ayant recours aux phaseurs et impédances, on voit tout de suite que 
 \[\frac{\bar{V}_o}{\bar{V}_s}=-\, \frac{Z_f(j\omega)}{Z_s(j\omega)}=-\frac{1}{j\omega R_sC}\]
+Dans le domaine temporel, comme $i_s(t) = v_s(t)/R_s = -C\frac{dv_o}{dt}$, la tension de sortie est proportionnelle à l'intégrale du signal d'entrée :
+\[v_o(t) = v_o(0) - \frac{1}{R_s C}\int_0^t v_s(\tau)\,d\tau.\]
 
 
 %-------------------------------------------------------------------
@@ -242,23 +244,24 @@ En ayant recours aux phaseurs et impédances, on voit tout de suite que
 Dans sa plage de fonctionnement linéaire, le circuit suivant dérivé du montage inverseur agit comme un dérivateur.
 \begin{center}
 \begin{circuitikz} [scale=1]
-	\draw (3.5,1.5) node[op amp] (opamp) {} % Opamp
+	\draw (4.0,1.5) node[op amp] (opamp) {} % Opamp
 	(opamp.+) node[left] {$v_p$}
 	(opamp.-) node[below] {$v_n$};
 	\draw (0,0) coordinate (A) % 
-	to[american voltage source, l=$v_s$, i=$i_s$] (A |- opamp.-)
-	to[C, l=\alert{$C$}, -*, color=myRed] ++(1.5, 0) coordinate(VN);
+	to[american voltage source, invert, l=$v_s$, i>=$i_s$] (A |- opamp.-)
+	to[C, l=\alert{$C$}, -*, color=myRed] ++(2.0, 0) coordinate(VN);
 	\draw (VN) to[short, i=$i_n$, *-o] (opamp.-);
 	\draw (VN) to[short, i=$i_f$] ++(0,1) coordinate (leftRf)
 	to[R, l=$R_f$] (leftRf -| opamp.out) 
 	to[short,-*] (opamp.out);
 	\draw (opamp.out) to[short, o-o] ++(0.3,0) node[below] {$v_o$};
-	\draw (0,0) to[short,-o] ++(5,0);
+	\draw (0,0) to[short,-o] ++(5.5,0);
 	\draw (opamp.+) to[short,o-*] (opamp.+ |- A) node[ground]{};
 \end{circuitikz}
 \end{center}
 En ayant recours aux phaseurs et impédances, on voit tout de suite que 
 \[\frac{\bar{V}_o}{\bar{V}_s}=- \, \frac{Z_f(j\omega)}{Z_s(j\omega)}=-j\omega R_fC\]
+Dans le domaine temporel, cela correspond à $v_o(t) = -R_f C\,\frac{dv_s(t)}{dt}$. En pratique, comme le gain croît proportionnellement à $\omega$, le dérivateur pur amplifie fortement le bruit haute fréquence ; on lui ajoute souvent une résistance en série avec $C$ pour limiter ce gain.
 
 
 
@@ -268,12 +271,12 @@ En ayant recours aux phaseurs et impédances, on voit tout de suite que
 Dans le circuit suivant, si on place une résistance de charge $R_L$ dans la branche de feedback, 
 \begin{center}
 \begin{circuitikz} [scale=1]
-	\draw (3.5,1.5) node[op amp] (opamp) {} % Opamp
+	\draw (4.0,1.5) node[op amp] (opamp) {} % Opamp
 	(opamp.+) node[left] {$v_p$}
 	(opamp.-) node[below] {$v_n$};
 	\draw (0,0) coordinate (A) % 
-	to[american voltage source, l=$v_s$, i=\alert{$i$}] (A |- opamp.-)
-	to[R, l=$R_s$, -*] ++(1.5, 0) coordinate(VN);
+	to[american voltage source, invert, l=$v_s$, i>=\alert{$i$}] (A |- opamp.-)
+	to[R, l=$R_s$, -*] ++(2.0, 0) coordinate(VN);
 	\draw (VN) to[short, i=$0$, -o] (opamp.-);
 	\draw (VN) to[short, i=\alert{$i$}] ++(0,1) coordinate (leftRf)
 	to[R, l=\alert{$R_L$}, color=myRed] (leftRf -| opamp.out) 
@@ -292,36 +295,72 @@ On peut donc utiliser ce montage comme source indépendante de courant.
 
 \section{Sources commandées}
 \label{sec:XXT}
-Les sources commandées (cf. Figure~\ref{fig:VVT}) peuvent être réalisées au moyen d'AO.
-\paragraph{VVT.}
-\begin{center}
-\includegraphics[width=0.9\linewidth]{figs/AO/AO_VVT}
-\end{center}
+Les quatre types de sources commandées (cf. Figure~\ref{fig:VVT}) peuvent être réalisés au moyen d'un AO idéal en régime linéaire. Grâce à l'impédance d'entrée infinie ou à la masse virtuelle, chaque montage impose une relation linéaire directe entre la grandeur d'entrée ($v_1$ ou $i_1$) et la grandeur de sortie ($v_2$ ou $i_2$), indépendamment de la charge $Z_L$.
 
-\paragraph{CCT.}
+\noindent\begin{minipage}{\linewidth}
+\paragraph{VVT (source de tension commandée en tension).}
 \begin{center}
-\includegraphics[width=0.9\linewidth]{figs/AO/AO_CCT}
+  \begin{minipage}{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AO/AO_VVT.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}{0.42\linewidth}
+    \[v_2 = \left(1 + \frac{R_2}{R_1}\right)v_1\]
+  \end{minipage}
 \end{center}
+\end{minipage}
 
-\paragraph{CVT.}
+\noindent\begin{minipage}{\linewidth}
+\paragraph{CCT (source de courant commandée en courant).}
 \begin{center}
-\includegraphics[width=0.9\linewidth]{figs/AO/AO_CVT}
+  \begin{minipage}{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AO/AO_CCT.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}{0.42\linewidth}
+    \begin{align*}
+      v_A &= -R_A i_1 \\
+      i_B &= \frac{R_A}{R_B}\,i_1 \\
+      i_2 &= \left(1 + \frac{R_A}{R_B}\right)i_1
+    \end{align*}
+  \end{minipage}
 \end{center}
+\end{minipage}
 
-\paragraph{VCT.}
+\noindent\begin{minipage}{\linewidth}
+\paragraph{CVT (source de tension commandée en courant).}
 \begin{center}
-\includegraphics[width=0.9\linewidth]{figs/AO/AO_VCT}
+  \begin{minipage}{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AO/AO_CVT.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}{0.42\linewidth}
+    \[v_2 = -R\,i_1\]
+  \end{minipage}
 \end{center}
+\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}
+\paragraph{VCT (source de courant commandée en tension).}
+\begin{center}
+  \begin{minipage}{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/AO/AO_VCT.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}{0.42\linewidth}
+    \[i_2 = \frac{v_1}{R}\]
+  \end{minipage}
+\end{center}
+\end{minipage}
 
 \section{Filtre actif}
-Le montage de la Figure suivante 
+En remplaçant la résistance d'entrée $R_s$ du montage inverseur par un dipôle $R_i$ en série avec $C_i$, on obtient le filtre actif ci-dessous :
 \begin{center}
-	\includegraphics[width=0.5\linewidth]{figs/filtres/filtre_actif}
+	\includegraphics[width=0.65\linewidth]{figs/filtres/filtre_actif.pdf}
 \end{center}
-représente un filtre actif de fonction de transfert 
-\[H(j\omega)=-\frac{j\omega R_fC_i}{1+j\omega R_iC_i}\]
-Comme on le verra plus en détail dans les exercices et dans la Section~\ref{sec:AO_radio}, ce montage permet d'amplifier en sélectionnant une bande de fréquences.
-Sa pulsation de coupure à -3 dB vaut 
+Sa fonction de transfert vaut
+\[H(j\omega)=-\frac{j\omega R_fC_i}{1+j\omega R_iC_i}.\]
+Aux basses fréquences ($\omega \to 0$), le condensateur bloque la composante continue ($|H| \to 0$) ; aux hautes fréquences ($\omega \gg \omega_c$), le condensateur se comporte comme un court-circuit et le montage agit comme un amplificateur inverseur de gain $-R_f/R_i$. Comme on le verra plus en détail dans les exercices et dans la Section~\ref{sec:AO_radio}, ce montage réalise donc un filtre passe-haut actif avec amplification, dont la pulsation de coupure à \SI{-3}{\decibel} vaut
 \[\omega_c=\frac{1}{R_iC_i}.\]
 
 
@@ -335,19 +374,19 @@ La tension $v_g$ à amplifier est connectée à l'entrée non inverseuse de l'am
 On fait comme d'habitude l'hypothèse de l'AO idéal et du fonctionnement dans la plage linéaire.
 \begin{center}
 \begin{circuitikz} [scale=1]
-	\draw (3.5,2.5) node[op amp] (opamp) {} % Opamp
+	\draw (4.0,2.5) node[op amp] (opamp) {} % Opamp
 	(opamp.+) node[below] {$v_p$}
 	(opamp.-) node[below] {$v_n$};
 	\draw (0,0) coordinate (A) % 
 	to[short] (A |- opamp.-)
-	to[R, l=$R_s$, -*] ++(1.5, 0) coordinate(VN);
+	to[R, l=$R_s$, -*] ++(2.0, 0) coordinate(VN);
 	\draw (VN) to[short, i=$i_n$, -o] (opamp.-);
 	\draw (VN) to[short, i=$i_f$] ++(0,1) coordinate (leftRf)
 	to[R, l=$R_f$] (leftRf -| opamp.out) 
 	to[short,-*] (opamp.out);
 	\draw (opamp.out) to[short, o-o] ++(0.3,0) node[below] {$v_o$};
-	\draw (A) to[short,-o] ++(5,0);
-	\draw (0.7, 0) coordinate (B) node[ground]{} to[american voltage source, l_=$v_g$, i=$i_p$] (B |- opamp.+)to[R,l=$R_g$, -o] (opamp.+);
+	\draw (A) to[short,-o] ++(5.5,0);
+	\draw (0.7, 0) coordinate (B) node[ground]{} to[american voltage source, invert, l_=$v_g$, i>=$i_p$] (B |- opamp.+)to[R,l=$R_g$, -o] (opamp.+);
 \end{circuitikz}
 \end{center}
 Comme
@@ -413,26 +452,27 @@ Dans le circuit ci-dessous
 	to[short,-*] (opamp.out);
 	\draw (opamp.out) to[short, o-o] ++(0.3,0) node[below] {$v_o$};
 	\draw (0.7, 0) coordinate (B) node[ground]{}
-	to[american voltage source, l_=$v_g$, i=$0$] (B |- opamp.+)to[R,l=$R_g$, -o] (opamp.+);
+	to[american voltage source, invert, l_=$v_g$, i>=$0$] (B |- opamp.+)to[R,l=$R_g$, -o] (opamp.+);
 	\draw (B) to[short] (B -| opamp.out) to[short,-o] ++(0.3,0);
 \end{circuitikz}
 \end{center}
 on a 
 \[v_o=v_g.\]
-Vu de la charge, tout se passe comme si la source de tension était idéale ($v_o=v_g$ indépendamment de la résistance de charge).
+Vu de la charge, tout se passe comme si la source de tension était idéale ($v_o=v_g$ indépendamment de la résistance de charge), même si la source réelle possède une résistance interne $R_g$ non nulle (car $i_p = 0$ entraîne une chute de tension nulle dans $R_g$).
 
-Ce montage permet d'isoler deux parties de circuit, ceci grâce à l'impédance d'entrée infinie du montage.
+Ce montage joue le rôle d'\textbf{adaptateur d'impédance} : il permet d'isoler deux parties d'un circuit grâce à son impédance d'entrée infinie et son impédance de sortie nulle.
 
 %-------------------------------------------------------------------
 
 \section{Addition et soustraction}
 \subsection{Additionneur}
 
-Par application du théorème de superposition (énoncé au Chapitre~\ref{sec:theoremes}), en supposant toujours se trouver dans la plage de fonctionnement linéaire de l'AO, le circuit ci-dessous implique 
+La borne inverseuse $v_n$ constituant une masse virtuelle ($v_n = 0$), chaque branche d'entrée impose un courant $v_k / R_k$ indépendant des autres branches, et la somme de ces courants traverse $R_f$. Par application du théorème de superposition (énoncé au Chapitre~\ref{sec:theoremes}), en supposant toujours se trouver dans la plage de fonctionnement linéaire de l'AO, le circuit ci-dessous implique
 \begin{center}
-\includegraphics[width=0.8\linewidth]{figs/AO/AO_add}
+\includegraphics[width=0.72\linewidth]{figs/AO/AO_add.pdf}
 \end{center}
 \[v_o=-\left(\frac{R_f}{R_a}v_a+\frac{R_f}{R_b}v_b+\frac{R_f}{R_c}v_c\right).\]
+On réalise ainsi une combinaison linéaire pondérée (et inversée) des tensions d'entrée ; si $R_a = R_b = R_c = R_f$, on obtient simplement $v_o = -(v_a + v_b + v_c)$.
 
 
 
@@ -440,17 +480,20 @@ Par application du théorème de superposition (énoncé au Chapitre~\ref{sec:th
 
 \subsection{Soustracteur}
 
-Par application du théorème de superposition (Chapitre~\ref{sec:theoremes}), en supposant toujours
-se trouver dans la plage de fonctionnement linéaire de l'AO, le circuit ci-dessous implique 
+Par application du théorème de superposition (Chapitre~\ref{sec:theoremes}), en supposant toujours se trouver dans la plage de fonctionnement linéaire de l'AO, le circuit ci-dessous permet d'amplifier la différence entre deux tensions :
 \begin{center}
-\includegraphics[width=0.6\linewidth]{figs/AO/AO_sub}
+\includegraphics[width=0.72\linewidth]{figs/AO/AO_sub.pdf}
 \end{center}
 \begin{enumerate}
-\item $v_a$ agit seule : montage inverseur \[v_o^a=-\frac{R_b}{R_a}v_a\]
-\item  $v_b$ agit seule : montage non inverseur \[v_o^b=(\frac{R_a+R_b}{R_a})(\frac{R_d}{R_c+R_d})v_b\]
+\item $v_a$ agit seule ($v_b = 0$, donc $v_p = 0$) : montage inverseur
+\[v_o^a=-\frac{R_b}{R_a}v_a\]
+\item $v_b$ agit seule ($v_a = 0$) : diviseur résistif à l'entrée non inverseuse suivi d'un montage non inverseur
+\[v_o^b=\left(\frac{R_a+R_b}{R_a}\right)\left(\frac{R_d}{R_c+R_d}\right)v_b\]
 \end{enumerate}
 Et finalement
-\[v_o=(\frac{R_a+R_b}{R_a})(\frac{R_d}{R_c+R_d})v_b-\frac{R_b}{R_a}v_a.\]
+\[v_o=\left(\frac{R_a+R_b}{R_a}\right)\left(\frac{R_d}{R_c+R_d}\right)v_b-\frac{R_b}{R_a}v_a.\]
+Dans le cas particulier fréquent où les rapports de résistances sont équilibrés ($\frac{R_b}{R_a} = \frac{R_d}{R_c}$), l'expression se simplifie en un amplificateur différentiel pur :
+\[v_o = \frac{R_b}{R_a}\,(v_b - v_a).\]
 
 
 %\section{Fonctionnement en saturation}
@@ -507,14 +550,12 @@ Et finalement
 %\end{center}
 
 \section{Un AO en pratique}
-Un AO peut se matérialiser sous différentes formes, comme représenté à la Figure~\ref{fig:AO_pratique}.
-\begin{figure}
-	\begin{center}
-		\includegraphics[width=0.9\linewidth]{figs/AO/AO_2} \\
-		\includegraphics[width=0.9\linewidth]{figs/AO/AO_3}
-	\end{center}
-	\caption{Les AO en pratique. \label{fig:AO_pratique}}
-\end{figure}
+En pratique, les amplificateurs opérationnels sont fabriqués sous forme de circuits intégrés, seuls ou regroupés par deux ou quatre dans un même boîtier (par exemple en boîtier \textit{DIP} à 8 ou 14 broches), comme représenté à la Figure~\ref{fig:AO_pratique}.
+\begin{figure*}[htb]
+	\centering
+	\includegraphics[width=0.95\linewidth]{figs/AO/AO_pratique.pdf}
+	\caption{Exemples de boîtiers et de brochages courants d'AO en pratique (AO simple DIP-8 et quadruple AO DIP-14). \label{fig:AO_pratique}}
+\end{figure*}
 
 \clearpage
 \section{Étage d'amplification de la radio AM}
@@ -545,18 +586,17 @@ $|Z_s| \sim R_1 + \frac{R_3 R_g}{R_3+R_g}$ et $H(\omega) \approx -40$.
 C'est la caractéristique d'un filtre passe-haut mais qui va, au lieu d'atténuer 
 les fréquences non voulues comme le fait un filtre passif, amplifier les 
 fréquences souhaitées plus fortement que les fréquences non souhaitées. 
-La fréquence de coupure correspond ici à  
-$|H(\omega)|= 20 \log_{10}(|-40|) -3\text{ dB} \approx 29\text{ dB} \approx 27$.  
-En résolvant l'équation $|H(\omega)|=27$, on trouve une fréquence de coupure
-d'environ $10 \Hz$ qui est bien proche de la borne inférieure des 
+La fréquence de coupure correspond ici à un gain réduit de \SI{3}{\decibel} par rapport au maximum : $G_{\text{dB}} = 20\log_{10}(|-40|) - \SI{3}{\decibel} \approx \SI{29}{\decibel}$, soit $|H(\omega)| = 40/\sqrt{2} \approx 28{,}3$.
+En résolvant l'équation $|H(\omega)| = 40/\sqrt{2}$, on trouve une fréquence de coupure
+d'environ \SI{10}{\hertz} qui est bien proche de la borne inférieure des 
 fréquences audibles par l'homme. 
 En pratique, les composants internes de l'amplificateur opérationnel ont aussi 
-un comportement filtrant les hautes fréquences au-delà de $100 \kHz$.
+un comportement filtrant les hautes fréquences au-delà de \SI{100}{\kilo\hertz}.
 La raison de ce filtrage ne fait pas partie de la matière de ce cours mais est abordée dans 
 le cours d'électronique analogique \textit{ELEN0075}.
 L'amplificateur peut être vu au global comme un filtre passe-bande actif de 
-bande [$10, 100\,000$] \Hz, qui amplifie bien la bande audible 
-[$5,  20\,000$] \Hz.
+bande $[10,\, 100\,000]\text{ Hz}$, qui amplifie bien la bande audible 
+$[5,\, 20\,000]\text{ Hz}$.
 Notez qu'à $R_1$, $R_3$ et $R_5$ fixes on peut contrôler le gain de la bande 
 passante en ajustant $R_g$. Remplacer $R_g$ par un potentiomètre en mode 
 rhéostat aurait permis un deuxième contrôle du volume par l'utilisateur. 
@@ -582,7 +622,7 @@ d'alimentation. Si le gain de l'amplificateur tente de le faire,
 la véritable tension de sortie observée au nœud $V_s$ sera saturée à sa borne la plus proche.
 Afin d'éviter la distorsion du signal amplifié par cette limite, la conception 
 interne de l'amplificateur \textit{LM386} centre $V_s$ autour de 
-$4{,}5\text{ V}$. 
+\SI{4.5}{\volt}. 
 \begin{figure*}[p]
 	\centering
 	\includegraphics[angle=90, origin=c, scale=1.22]{figs/RadioAM/RadioAMHarmeling_AO}
@@ -686,19 +726,24 @@ $4{,}5\text{ V}$.
 %	\includegraphics[width=0.8\linewidth]{figs/AO/AO_Z_neg_6}
 %\end{center}
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 7 : L'amplificateur opérationnel]
-\textbf{Modèle de l'AO idéal en régime linéaire} (Figure~\ref{fig:AO_ideal}, contre-réaction sur $v_n$) :
-\[ i_p = i_n = 0 \quad (\text{impédance d'entrée infinie}), \qquad \epsilon = v_p - v_n = 0 \implies v_p = v_n. \]
+\textbf{Modèle de l'AO idéal en régime linéaire} (Figure~\ref{fig:AO_ideal}, contre-réaction négative sur $v_n$) :
+\begin{gather*}
+  i_p = i_n = 0 \quad (\text{impédance d'entrée infinie}), \\
+  \epsilon = v_p - v_n = 0 \implies v_p = v_n.
+\end{gather*}
 
 \textbf{Montages fondamentaux :}
 \begin{itemize}
-  \item \textbf{Suiveur} : $v_o = v_e$,\ $Z_{\text{in}} \to \infty$,\ $Z_{\text{out}} = 0$.
-  \item \textbf{Amplificateur inverseur} : $v_o = -\frac{R_2}{R_1}\,v_e$,\ $R_{\text{in}} = R_1$.
-  \item \textbf{Amplificateur non inverseur} : $v_o = \left(1 + \frac{R_2}{R_1}\right) v_e$,\ $R_{\text{in}} \to \infty$.
-  \item \textbf{Sommateur inverseur} : $v_o = -R_f \sum_{k=1}^n \frac{v_k}{R_k}$.
-  \item \textbf{Soustracteur (différentiel)} : si $\frac{R_2}{R_1} = \frac{R_4}{R_3}$, alors $v_o = \frac{R_2}{R_1}\,(v_2 - v_1)$.
-  \item \textbf{Intégrateur inverseur idéal} : $v_o(t) = v_o(0) - \frac{1}{RC}\int_0^t v_e(\tau)\,d\tau$,\ $H(s) = -\frac{1}{sRC}$.
-  \item \textbf{Filtre actif passe-bas du 1\textsuperscript{er} ordre} ($R_2 \parallel C$ en contre-réaction) : $H(j\omega) = -\frac{R_2/R_1}{1 + j\omega R_2 C}$.
+  \item \textbf{Suiveur} : $v_o = v_g$,\ $Z_{\text{in}} \to \infty$,\ $Z_{\text{out}} = 0$.
+  \item \textbf{Amplificateur inverseur} : $v_o = -\frac{R_f}{R_s}\,v_s$,\ $R_{\text{in}} = R_s$.
+  \item \textbf{Amplificateur non inverseur} : $v_o = \left(1 + \frac{R_f}{R_s}\right) v_g$,\ $R_{\text{in}} \to \infty$.
+  \item \textbf{Additionneur inverseur} : $v_o = -R_f \left(\frac{v_a}{R_a} + \frac{v_b}{R_b} + \frac{v_c}{R_c}\right)$.
+  \item \textbf{Soustracteur (différentiel)} : si $\frac{R_b}{R_a} = \frac{R_d}{R_c}$, alors $v_o = \frac{R_b}{R_a}\,(v_b - v_a)$.
+  \item \textbf{Intégrateur inverseur idéal} : $v_o(t) = v_o(0) - \frac{1}{R_s C}\int_0^t v_s(\tau)\,d\tau$,\ $H(j\omega) = -\frac{1}{j\omega R_s C}$.
+  \item \textbf{Dérivateur inverseur idéal} : $v_o(t) = -R_f C\,\frac{dv_s(t)}{dt}$,\ $H(j\omega) = -j\omega R_f C$.
+  \item \textbf{Filtre passe-haut actif du 1\textsuperscript{er} ordre} ($R_i, C_i$ en série à l'entrée) : $H(j\omega) = -\frac{j\omega R_f C_i}{1 + j\omega R_i C_i}$,\ $\omega_c = \frac{1}{R_i C_i}$.
 \end{itemize}
 \end{formulaire}

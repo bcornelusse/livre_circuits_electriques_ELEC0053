@@ -1,0 +1,33 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  \draw[->, thick] (0,0) -- (4.3,0) node[below] {$\omega$};
+  \draw[->, thick] (0,0) -- (0,3.2) node[left] {$|H(\omega)|$};
+
+  % Ideal
+  \draw[myRed!50!black, thick] (0,2.5) -- (1.0,2.5) -- (1.0,0) -- (3.9,0);
+  % Actual 1st order
+  \draw[myRed, very thick, domain=0:3.9, samples=120]
+    plot (\x, {2.5 / sqrt(1 + (\x/1.0)^2)});
+
+  % Cutoff
+  \draw[dashed, myBlue] (0,1.768) node[left, text=black] {$0{,}707$} -- (1.0,1.768) -- (1.0,0)
+    node[below, text=black] {$\omega_c$};
+  \node[left] at (0,2.5) {$1$};
+  \node[below left] at (0,0) {$0$};
+
+  % Annotations
+  \draw[->, thin] (1.8,2.3) node[right] {Idéal} -- (1.05,2.0);
+  \draw[->, thin] (2.2,1.2) node[right] {Réel (1\textsuperscript{er} ordre)} -- (1.6,1.3);
+\end{tikzpicture}
+\end{document}

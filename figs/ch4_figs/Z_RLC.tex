@@ -1,0 +1,25 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  % Axes
+  \draw[->, thin, gray] (-0.3,0) -- (3.8,0) node[below, text=black] {$\operatorname{Re}$};
+  \draw[->, thin, gray] (0,-0.3) -- (0,2.6) node[left, text=black] {$\operatorname{Im}$};
+
+  % Phasors I and U
+  \draw[->, very thick, myBlue] (0,0) -- (2.6,0) node[below right] {$\bar{I}$};
+  \draw[->, very thick, myRed] (0,0) -- (2.8,2.0) node[above right] {$\bar{U}$};
+
+  % Oriented angle arc from I to U
+  \draw[->, thick, black] (1.35,0) arc (0:35.5:1.35) node[midway, right=2pt] {$\angle Z$};
+\end{tikzpicture}
+\end{document}

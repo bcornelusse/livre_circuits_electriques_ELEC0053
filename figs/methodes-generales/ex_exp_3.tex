@@ -1,0 +1,45 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[font=\small]
+  % Nodes a, b, c, d (ground)
+  \coordinate (A) at (0,2.2);
+  \coordinate (B) at (2.8,2.2);
+  \coordinate (C) at (5.6,2.2);
+  \coordinate (D) at (2.8,0);
+
+  % Conductances
+  \draw (A) to[R, l_=$G_1$] (A |- D) -- (D);
+  \draw (A) to[R, l_=$G_2$, v^<=$u_2$] (B);
+  \draw (A) -- (0,3.2) to[R, l=$G_4$] (2.8,3.2) -- (B);
+  \draw (B) to[R, l_=$G_3$] (D);
+  \draw (B) to[R, l_=$G_5$] (C);
+
+  % VCT controlled current source gm * u2 at node c
+  \draw (C |- D) to[american controlled current source, l=$g_m u_2$] (C);
+  \draw (D) -- (C |- D);
+
+  % 1 V test source at node c (shorting a and b to ground d)
+  \draw (A |- D) -- ++(-0.8,0) |- (A);
+  \draw (B) to[short, *-] ++(0.3,-0.6) -- ++(0,-1.6) -- (D);
+  \draw (C) to[short, i=$i_3$] ++(1.2,0)
+    to[american voltage source, invert, l=\SI{1}{\volt}] ++(0,-2.2) -- (C |- D);
+
+  % Ground at d
+  \draw (D) node[ground] {};
+
+  % Circled node labels
+  \node[draw, circle, inner sep=1pt, fill=white, font=\scriptsize] at (-0.35,2.5) {$a$};
+  \node[draw, circle, inner sep=1pt, fill=white, font=\scriptsize] at (2.8,2.55) {$b$};
+  \node[draw, circle, inner sep=1pt, fill=white, font=\scriptsize] at (5.6,2.55) {$c$};
+  \node[draw, circle, inner sep=1pt, fill=white, font=\scriptsize] at (3.25,-0.25) {$d$};
+
+  % Dots
+  \foreach \p in {(A),(B),(C),(D),(A |- D),(C |- D)} \fill \p circle (1.5pt);
+\end{circuitikz}
+\end{document}

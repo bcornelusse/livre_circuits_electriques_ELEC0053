@@ -1,0 +1,70 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+\definecolor{myGreen}{RGB}{30,130,60}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  % 1. Passe-bas (top left)
+  \begin{scope}[shift={(0,3.5)}]
+    \fill[myGreen!20] (0,0) rectangle (1.5,1.8);
+    \draw[myGreen, very thick] (0,1.8) -- (1.5,1.8) -- (1.5,0);
+    \draw[myRed, very thick] (1.5,0) -- (3.4,0);
+    \draw[->, thick] (-0.2,0) -- (3.8,0) node[below] {$\omega$};
+    \draw[->, thick] (0,-0.2) -- (0,2.5) node[left] {$|H(\omega)|$};
+    \node[left] at (0,1.8) {$1$};
+    \node[below] at (1.5,0) {$\omega_c$};
+    \node[font=\bfseries] at (1.9,2.2) {Passe-bas};
+    \node[font=\scriptsize, myGreen!70!black] at (0.75,0.9) {\begin{tabular}{c}bande\\passante\end{tabular}};
+    \node[font=\scriptsize, myRed] at (2.5,0.35) {\begin{tabular}{c}bande\\coupante\end{tabular}};
+  \end{scope}
+
+  % 2. Passe-haut (top right)
+  \begin{scope}[shift={(5.5,3.5)}]
+    \fill[myGreen!20] (1.5,0) rectangle (3.4,1.8);
+    \draw[myRed, very thick] (0,0) -- (1.5,0);
+    \draw[myGreen, very thick] (1.5,0) -- (1.5,1.8) -- (3.4,1.8);
+    \draw[->, thick] (-0.2,0) -- (3.8,0) node[below] {$\omega$};
+    \draw[->, thick] (0,-0.2) -- (0,2.5) node[left] {$|H(\omega)|$};
+    \node[left] at (0,1.8) {$1$};
+    \node[below] at (1.5,0) {$\omega_c$};
+    \node[font=\bfseries] at (1.9,2.2) {Passe-haut};
+  \end{scope}
+
+  % 3. Passe-bande (bottom left)
+  \begin{scope}[shift={(0,0)}]
+    \fill[myGreen!20] (1.0,0) rectangle (2.3,1.8);
+    \draw[myRed, very thick] (0,0) -- (1.0,0);
+    \draw[myGreen, very thick] (1.0,0) -- (1.0,1.8) -- (2.3,1.8) -- (2.3,0);
+    \draw[myRed, very thick] (2.3,0) -- (3.4,0);
+    \draw[->, thick] (-0.2,0) -- (3.8,0) node[below] {$\omega$};
+    \draw[->, thick] (0,-0.2) -- (0,2.5) node[left] {$|H(\omega)|$};
+    \node[left] at (0,1.8) {$1$};
+    \node[below] at (1.0,0) {$\omega_{c1}$};
+    \node[below] at (2.3,0) {$\omega_{c2}$};
+    \node[font=\bfseries] at (1.9,2.2) {Passe-bande};
+  \end{scope}
+
+  % 4. Coupe-bande (bottom right)
+  \begin{scope}[shift={(5.5,0)}]
+    \fill[myGreen!20] (0,0) rectangle (1.0,1.8);
+    \fill[myGreen!20] (2.3,0) rectangle (3.4,1.8);
+    \draw[myGreen, very thick] (0,1.8) -- (1.0,1.8) -- (1.0,0);
+    \draw[myRed, very thick] (1.0,0) -- (2.3,0);
+    \draw[myGreen, very thick] (2.3,0) -- (2.3,1.8) -- (3.4,1.8);
+    \draw[->, thick] (-0.2,0) -- (3.8,0) node[below] {$\omega$};
+    \draw[->, thick] (0,-0.2) -- (0,2.5) node[left] {$|H(\omega)|$};
+    \node[left] at (0,1.8) {$1$};
+    \node[below] at (1.0,0) {$\omega_{c1}$};
+    \node[below] at (2.3,0) {$\omega_{c2}$};
+    \node[font=\bfseries] at (1.9,2.2) {Coupe-bande};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

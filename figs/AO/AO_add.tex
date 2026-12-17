@@ -1,0 +1,33 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[font=\small]
+  \draw (4.4,1.5) node[op amp] (opamp) {}
+    (opamp.+) node[left] {$v_p$}
+    (opamp.-) node[below] {$v_n$};
+
+  % Summing junction
+  \coordinate (VN) at (2.8, 0 |- opamp.-);
+  \draw (VN) to[short, i=$i_n$, -o] (opamp.-);
+
+  % Three input branches: va/Ra, vb/Rb, vc/Rc
+  \draw (0.5, 2.9) node[left] {$v_a$} to[R, l=$R_a$, o-] (2.2, 2.9) -- (VN);
+  \draw (0.5, 2.0) node[left] {$v_b$} to[R, l=$R_b$, o-] (2.2, 2.0) -- (VN);
+  \draw (0.5, 1.1) node[left] {$v_c$} to[R, l=$R_c$, o-] (2.2, 1.1) -- (VN);
+  \fill (VN) circle (1.5pt);
+
+  % Feedback Rf
+  \draw (VN) -- ++(0,1.2) coordinate (leftRf)
+    to[R, l=$R_f$] (leftRf -| opamp.out)
+    to[short, -*] (opamp.out);
+
+  % Output and ground
+  \draw (opamp.out) to[short, o-o] ++(0.6,0) node[right] {$v_o$};
+  \draw (opamp.+) to[short, o-] ++(0,-0.8) node[ground] {};
+\end{circuitikz}
+\end{document}

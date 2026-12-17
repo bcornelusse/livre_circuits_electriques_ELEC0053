@@ -152,7 +152,6 @@
 % Encart Formulaire / Synthèse en fin de chapitre
 \newtcolorbox{formulaire}[1][Formulaire du chapitre]{
   enhanced,
-  breakable,
   colback=elecBg,
   colframe=elecNavy,
   coltitle=white,
@@ -180,8 +179,8 @@
 
 % Réponses rapides en marge pour les exercices
 \newcommand{\rep}[1]{%
-  \marginnote{%
-    \parbox{\marginparwidth}{\raggedright\scriptsize\sffamily\color{elecBlue}\textbf{Réponse :}\par\smallskip #1}%
+  \leavevmode\marginpar{%
+    \parbox{\marginparwidth}{\raggedright\sloppy\scriptsize\sffamily\color{elecBlue}\textbf{Réponse :}\par\smallskip #1}%
   }%
 }
 

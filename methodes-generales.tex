@@ -1,6 +1,6 @@
 
 
-\chapter{Méthodes matricielles d'analyse et\\ de représentation des circuits}
+\chapter{Méthodes matricielles d'analyse et de représentation des circuits}
 \label{sec:methodes-generales}
 
 \textit{La mise en équation de circuits sous forme matricielle et les méthodes de résolution correspondantes ont plusieurs utilités. Premièrement, elles permettent de systématiser l'approche d'analyse d'un circuit. Deuxièmement, par des manipulations matricielles, elles permettent de représenter un circuit via un équivalent de Thévenin ou de Norton, mais à plus d'un accès. Ceci est particulièrement intéressant, par exemple, si on souhaite réduire un circuit à un quadripôle. Finalement, cela ouvre la porte à la résolution numérique de circuits.
@@ -285,25 +285,33 @@ indépendantes du circuit original (Figure~\ref{fig:reseau_equivalent_MN}).
 Il s'agit d'un réseau passifié avec un accès entre chaque nœud et le nœud de
 référence, et une source indépendante de courant agissant à chaque accès, correspondant aux composantes de $\mathbf{i}_{sN}$.
 \begin{testexample}[Réseau équivalent.]
-	\centering
+L'exemple précédent peut ainsi être redessiné sous la forme d'un réseau passifié à trois accès auquel sont raccordées les trois sources équivalentes de courant $\mathbf{i}_{sN}$ :
+\begin{center}
 	\includegraphics[width=0.9\linewidth]{figs/methodes-generales/ex_reseau_equivalent_MN}
+\end{center}
 \end{testexample}
 
 \subsection{Détermination de \texorpdfstring{$\mathbf{G}_N$}{G\_N} par expérimentation}
 La dernière méthode pour déterminer $\mathbf{G}_N$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, $\mathbf{G}_N$ caractérise le circuit passifié. Les relations $i-u$ aux $n-1$ accès s'écrivent : 
-\begin{eqnarray*}
-	i_{1} & = & G_{11}v_{1} + G_{12}v_{2}+ \ldots \\
-	i_{2} & = & G_{21}v_{1} + G_{22}v_{2}+ \ldots 
-\end{eqnarray*}
+\begin{align*}
+	i_{1} &= G_{11}v_{1} + G_{12}v_{2}+ \ldots \\
+	i_{2} &= G_{21}v_{1} + G_{22}v_{2}+ \ldots 
+\end{align*}
 où $\mathbf{i}$ est le vecteur des courants injectés aux
 accès, $\mathbf{v}$ est le vecteur des tensions aux accès.
-\begin{marginfigure}[-2cm]
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_ii} 
-	\includegraphics[width=0.95\linewidth]{figs/methodes-generales/experimentation_ij}
-	\caption{Illustration de la méthode d'expérimentation pour les éléments diagonaux (haut) et hors diagonale (bas).}
+	\begin{minipage}[c]{0.47\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_ii}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.47\linewidth}
+		\centering
+		\includegraphics[width=0.95\linewidth]{figs/methodes-generales/experimentation_ij}
+	\end{minipage}
+	\caption{Illustration de la méthode d'expérimentation pour les éléments diagonaux (gauche) et hors diagonale (droite).}
 	\label{fig:experimentation}
-\end{marginfigure}
+\end{figure}
 
 Les éléments de $\mathbf{G}_N$ sont alors déterminés par des essais
 successifs, cf. Figure~\ref{fig:experimentation} et Tableau~\ref{tab:experimentation_G}. Cette méthode se révèle incontournable quand le circuit comporte des couplages entre branches ou quand, tout simplement, on n'a pas accès aux paramètres du circuit et on l'identifie par des mesures «~physiques~».
@@ -312,7 +320,7 @@ successifs, cf. Figure~\ref{fig:experimentation} et Tableau~\ref{tab:experimenta
 	\begin{boxedminipage}{\textwidth}
 \[G_{ij}= i_{i}|_{v_{j}=1, v_{k}=0,k\neq j}\]
 \begin{itemize}
-	\item Imposer une tension de $1\text{ V}$ à l'accès $j$
+	\item Imposer une tension de \SI{1}{\volt} à l'accès $j$
 	\item Court-circuiter les autres accès
 	\item Déterminer dans ces conditions le courant à l'accès $i$
 \end{itemize}
@@ -463,7 +471,7 @@ Utilisons les indices $\mathbf{a}$ et $\mathbf{b}$ pour partitionner les vecteur
 \end{array}\right]\]
 Par hypothèse, 
 \[
-\mathbf{i}_\mathbf{b}=0 =-\mathbf{i}_{s\mathbf{b}}+\mathbf{G}_\textbf{b,a}\mathbf{u}_\mathbf{a}+\mathbf{G}_\textbf{b,b}\mathbf{u}_\mathbf{b}\]
+\mathbf{i}_\mathbf{b}=\mathbf{0} =-\mathbf{i}_{s\mathbf{b}}+\mathbf{G}_\textbf{b,a}\mathbf{u}_\mathbf{a}+\mathbf{G}_\textbf{b,b}\mathbf{u}_\mathbf{b}\]
 Donc 
 \[\mathbf{u}_\mathbf{b}=\mathbf{G}_\textbf{b,b}^{-1}(\mathbf{i}_{s\mathbf{b}}-\mathbf{G}_\textbf{b,a}\mathbf{u}_\mathbf{a})\]
 et 
@@ -532,36 +540,32 @@ Construisons maintenant la matrice de conductances aux nœuds de l'étoile $\mat
 	
 Éliminons l'accès $S-3$ en réduisant $\mathbf{G}_{NE}$ aux deux accès
 «~intéressants~» : 
-\begin{eqnarray*}
-	\mathbf{G}_E &=&
-	\left[
-	\begin{array}{cc}
+\begin{align*}
+	\mathbf{G}_E &=
+	\begin{bmatrix}
 		G_1 & 0\\ 0 & G_2
-	\end{array} \right] - \left[
-	\begin{array}{c}
-		-G_1 \\-G_2
-	\end{array}\right] \frac{1}{G_1+G_2+G_3} \left[
-	\begin{array}{cc}
+	\end{bmatrix} - \begin{bmatrix}
+		-G_1 \\ -G_2
+	\end{bmatrix} \frac{1}{G_1+G_2+G_3} \begin{bmatrix}
 		-G_1 & -G_2
-	\end{array}\right] \\[6mm] & = & \left[ 
-	\begin{array}{cc}\displaystyle 
-		\frac{G_1G_2+G_1G_3}{G_1+G_2+G_3} & \displaystyle 
-		-\frac{G_1G_2}{G_1+G_2+G_3}\\\displaystyle 
-		-\frac{G_1G_2}{G_1+G_2+G_3} & \displaystyle \frac{G_1G_2+G_2G_3}{G_1+G_2+G_3} 
-	\end{array}\right]
-\end{eqnarray*}
-Par identification, on a  pour la transformation étoile $\rightarrow$ triangle :
-\[\begin{array}{c}
-G_{12}=\frac{G_1G_2}{G_1+G_2+G_3}\\[4mm]
-G_{13}=\frac{G_1G_3}{G_1+G_2+G_3}\\[4mm]
-G_{23}=\frac{G_2G_3}{G_1+G_2+G_3}
-\end{array}\]
+	\end{bmatrix} \\[2ex]
+	&= \begin{bmatrix}
+		\dfrac{G_1G_2+G_1G_3}{G_1+G_2+G_3} & -\dfrac{G_1G_2}{G_1+G_2+G_3}\\[3ex]
+		-\dfrac{G_1G_2}{G_1+G_2+G_3} & \dfrac{G_1G_2+G_2G_3}{G_1+G_2+G_3} 
+	\end{bmatrix}
+\end{align*}
+Par identification, on a pour la transformation étoile $\rightarrow$ triangle :
+\begin{align*}
+G_{12}&=\frac{G_1G_2}{G_1+G_2+G_3}, &
+G_{13}&=\frac{G_1G_3}{G_1+G_2+G_3}, &
+G_{23}&=\frac{G_2G_3}{G_1+G_2+G_3},
+\end{align*}
 ou en utilisant les résistances des branches : 
-\[\begin{array}{c}
-R_{12}=\frac{R_1R_2+R_2R_3+R_1R_3}{R_3}\\[4mm]
-R_{13}=\frac{R_1R_2+R_2R_3+R_1R_3}{R_2}\\[4mm]
-R_{23}=\frac{R_1R_2+R_2R_3+R_1R_3}{R_1}
-\end{array} \]
+\begin{align*}
+R_{12}&=\frac{R_1R_2+R_2R_3+R_1R_3}{R_3}, \\
+R_{13}&=\frac{R_1R_2+R_2R_3+R_1R_3}{R_2}, \\
+R_{23}&=\frac{R_1R_2+R_2R_3+R_1R_3}{R_1}.
+\end{align*}
 On peut de la même manière établir les conditions pour la transformation inverse.
 \end{testexample}
 
@@ -730,8 +734,8 @@ Chaque courant est considéré selon le sens de parcours de la maille ou de la b
 	\begin{center}
 	\includegraphics[width=0.4\linewidth]{figs/methodes-generales/m_mailles_4}
 	\end{center}
-	on a le vecteur $\mathbf{i}_M$ des courants dans les maillons : 
-	$$\mathbf{i}_M=\left[ i_5, i_6, i_7\right]^T$$
+	on a le vecteur $\mathbf{i}_M$ des courants dans les maillons (notés $i_{M1} = i_I = i_5$, $i_{M2} = i_{II} = i_6$, $i_{M3} = i_{III} = i_7$) : 
+	$$\mathbf{i}_M=\left[ i_5, i_6, i_7\right]^T = \left[ i_I, i_{II}, i_{III}\right]^T$$
 	et
 	$$
 		\left[\begin{array}{c}
@@ -860,20 +864,26 @@ Il s'agit d'un réseau passifié avec un accès à chaque maillon (on ouvre le m
 
 \subsection{Détermination de \texorpdfstring{$\mathbf{R}_M$}{R\_M} par expérimentation}
 La dernière méthode pour déterminer $\mathbf{R}_M$ consiste à exploiter la représentation du circuit par un réseau équivalent. En effet, $\mathbf{R}_M$ caractérise le circuit passifié. Les relations $u-i$ aux $b-(n-1)$ accès s'écrivent : 
-\begin{eqnarray*}
-	u_{1} & = & R_{11}i_{1} + R_{12}i_{2}+ \ldots \\
-	u_{2} & = & R_{21}i_{1} + R_{22}i_{2}+ \ldots 
-\end{eqnarray*}
+\begin{align*}
+	u_{1} &= R_{11}i_{1} + R_{12}i_{2}+ \ldots \\
+	u_{2} &= R_{21}i_{1} + R_{22}i_{2}+ \ldots 
+\end{align*}
 où $\mathbf{i}$ est le vecteur des courants injectés aux
 accès, $\mathbf{u}$ est le vecteur des tensions aux accès.
 
-\begin{marginfigure}[-1cm]
+\begin{figure}[htb]
 	\centering
-	\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_MM_ii} 
-	\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_MM_ij}
-	\caption{Illustration de la méthode d'expérimentation pour les éléments diagonaux (haut) et hors diagonale (bas).}
+	\begin{minipage}[c]{0.47\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_MM_ii}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.47\linewidth}
+		\centering
+		\includegraphics[width=\linewidth]{figs/methodes-generales/experimentation_MM_ij}
+	\end{minipage}
+	\caption{Illustration de la méthode d'expérimentation pour les éléments diagonaux (gauche) et hors diagonale (droite).}
 	\label{fig:experimentation_MM}
-\end{marginfigure}
+\end{figure}
 
 Les éléments de $\mathbf{R}_M$ sont alors déterminés par des essais
 successifs, cf. Figure~\ref{fig:experimentation_MM} et Tableau~\ref{tab:experimentation_MM}. Cette méthode se révèle incontournable quand le circuit comporte des couplages entre branches ou quand, tout simplement, on n'a pas accès aux paramètres du circuit et on l'identifie par des mesures «~physiques~».
@@ -882,7 +892,7 @@ successifs, cf. Figure~\ref{fig:experimentation_MM} et Tableau~\ref{tab:experime
 	\begin{boxedminipage}{\textwidth}
 		\[R_{ij}= u_{i}|_{i_{j}=1, i_{k}=0,k\neq j}\]
 		\begin{enumerate}
-			\item Imposer un courant  de $1\text{ A}$ à l'accès $j$
+			\item Imposer un courant de \SI{1}{\ampere} à l'accès $j$
 			\item Laisser les autres accès ouverts ($i=0$)
 			\item Déterminer dans ces conditions la tension à l'accès $i$
 		\end{enumerate}
@@ -1014,7 +1024,7 @@ Utilisons les indices $\mathbf{a}$ et $\mathbf{b}$ pour partitionner les vecteur
 	\end{array}\right]\]
 	
 	\[
-	\mathbf{u}_\mathbf{b}=0 =-\mathbf{v}_{s\mathbf{b}}+\mathbf{R}_\textbf{b,a}\mathbf{i}_\mathbf{a}+\mathbf{R}_\textbf{b,b}\mathbf{i}_\mathbf{b} \rightarrow 
+	\mathbf{u}_\mathbf{b}=\mathbf{0} =-\mathbf{v}_{s\mathbf{b}}+\mathbf{R}_\textbf{b,a}\mathbf{i}_\mathbf{a}+\mathbf{R}_\textbf{b,b}\mathbf{i}_\mathbf{b} \rightarrow 
 	\mathbf{i}_\mathbf{b}=\mathbf{R}_\textbf{b,b}^{-1}(\mathbf{v}_{s\mathbf{b}}-\mathbf{R}_\textbf{b,a}\mathbf{i}_\mathbf{a})\]
 	
 	\[\mathbf{u}_\mathbf{a}=(-\mathbf{v}_{s\mathbf{a}}+\mathbf{R}_\textbf{a,b}\mathbf{R}_\textbf{b,b}^{-1}\mathbf{v}_{s\mathbf{b}})
@@ -1036,6 +1046,7 @@ on a
 \end{itemize}
 
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 8 : Méthodes matricielles d'analyse]
 \textbf{Graphes et topologie} (réseau connexe à $n$ nœuds et $b$ branches) :
@@ -1046,7 +1057,7 @@ on a
 
 \textbf{Méthode des nœuds (PLK)} (Table~\ref{tab:methode_noeuds}) — $\mathbf{G}_N\,\mathbf{v}_N = \mathbf{i}_{sN}$ ($\mathbf{G}_N = \mathbf{A}\,\mathbf{G}_B\,\mathbf{A}^T$) :
 \begin{itemize}
-  \item \textbf{Inspection} (Table~\ref{tab:inspectionG}) : $G_{ii} = \sum$ conductances incidentes au nœud $i$ ;\ $G_{ij}$ ($i \neq j$) $= -G_{\text{branche}}$ entre $i$ et $j$ ;\ $i_{sN,i} =$ somme des courants injectés au nœud $i$.
+  \item \textbf{Inspection} (Table~\ref{tab:inspectionG}) : $G_{ii} = \sum$ conductances incidentes au nœud $i$ ;\ $G_{ij}$ ($i \neq j$) $= -\sum$ conductances des branches reliant $i$ et $j$ ;\ $i_{sN,i} =$ somme des courants injectés au nœud $i$.
   \item Source de tension idéale sans résistance série $\to$ traitement par substitution ou supernœud.
 \end{itemize}
 

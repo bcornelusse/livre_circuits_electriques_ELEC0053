@@ -1,0 +1,20 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[font=\small]
+  \draw (2.6,1.2) node[op amp] (opamp) {};
+  \draw (0,0 |- opamp.-) to[short, o-, i=$i_1$, -*] ++(1.2,0) coordinate (VN)
+    to[short] (opamp.-);
+  \draw (VN) -- ++(0,1.0) coordinate (topR)
+    to[R, l=$R$] (topR -| opamp.out)
+    to[short, -*] (opamp.out);
+  \draw (opamp.+) to[short] ++(-0.5,0) -- ++(0,-0.9) node[ground] {};
+  \draw (opamp.out) to[short, -o] ++(0.7,0) coordinate (OUT) node[right] {$v_2$};
+  \draw (OUT) ++(0,-0.9) node[ground] {};
+\end{circuitikz}
+\end{document}

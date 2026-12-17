@@ -1,0 +1,38 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  % Left: Ideal op-amp
+  \begin{scope}
+    \draw (0,0) node[op amp] (opamp) {};
+    \draw (opamp.-) to[short, i<=$i_n{=}0$, -o] ++(-1.6,0) node[left] {$v_n$};
+    \draw (opamp.+) to[short, i<=$i_p{=}0$, -o] ++(-1.6,0) node[left] {$v_p$};
+    \draw (opamp.out) to[short, i<=$i_o$, -o] ++(1.3,0) node[right] {$v_o$};
+    \node[below=0.5cm, myBlue, font=\footnotesize] at (0,-0.6) {$v_p = v_n$ (régime linéaire)};
+  \end{scope}
+
+  % Right: Ideal step characteristic
+  \begin{scope}[xshift=7.3cm]
+    \draw[->, thick] (-2.7,0) -- (2.9,0) node[below] {$v_d = v_p - v_n$};
+    \draw[->, thick] (0,-2.0) -- (0,2.2) node[left] {$v_o$};
+
+    \draw[myRed, very thick] (-2.4,-1.4) -- (0,-1.4) -- (0,1.4) -- (2.4,1.4);
+
+    \node[left] at (0,1.4) {$+V_{\mathrm{sat}}$};
+    \node[right] at (0,-1.4) {$-V_{\mathrm{sat}}$};
+    \node[above, font=\footnotesize] at (1.4,1.45) {saturation $+$};
+    \node[below, font=\footnotesize] at (-1.4,-1.45) {saturation $-$};
+    \draw[->, thin] (-1.0,0.75) node[left, font=\footnotesize] {zone linéaire ($\epsilon \to 0$)} -- (-0.05,0.45);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

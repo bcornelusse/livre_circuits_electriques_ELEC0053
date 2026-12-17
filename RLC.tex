@@ -13,7 +13,7 @@ Au Chapitre~2, nous avons vu que la tension aux bornes d'un condensateur et le c
 u_C(t) = u_C(t_0) + \frac{1}{C}\int_{t_0}^t i_C(\tau)\,d\tau, \qquad
 i_L(t) = i_L(t_0) + \frac{1}{L}\int_{t_0}^t u_L(\tau)\,d\tau.
 \]
-Ces grandeurs résument toute «~l'histoire~» passée du composant jusqu'à l'instant $t_0$ : $C$ et $L$ sont des \textbf{éléments à mémoire}. Sur le plan physique, cette mémoire correspond à l'énergie électrostatique ou magnétostatique emmagasinée dans l'élément (Table~\ref{tab:energie_LC}).
+Les termes $u_C(t_0)$ et $i_L(t_0)$ résument toute «~l'histoire~» passée du composant jusqu'à l'instant $t_0$ (tandis que l'intégrale accumule son évolution jusqu'à $t$) : $C$ et $L$ sont des \textbf{éléments à mémoire}. Sur le plan physique, cette mémoire correspond à l'énergie électrostatique ou magnétostatique emmagasinée dans l'élément (Table~\ref{tab:energie_LC}).
 
 \begin{table}[htb]
 	\caption{Énergie emmagasinée dans un condensateur ou dans une bobine.\label{tab:energie_LC}}
@@ -505,15 +505,16 @@ s^2 + 2\alpha s + \omega_0^2 = 0
 s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}.
 \]
 Les racines $s_1, s_2$ sont les \textbf{fréquences naturelles} du circuit. Le signe du discriminant $\alpha^2 - \omega_0^2$ détermine trois régimes distincts (résumés à la Table~\ref{tab:rlc_regimes}), pour lesquels les constantes d'intégration sont fixées par les deux conditions initiales en $t = 0^+$ :
-\[
-i(0^+) = i(0^-) = 0 \qquad \text{et} \qquad u_L(0^+) = u_C(0^+) - R\,i(0^+) = u_{C0} \implies \left.\frac{di}{dt}\right|_{0^+} = \frac{u_{C0}}{L}.
-\]
+\begin{align*}
+i(0^+) = i(0^-) = 0 \quad \text{et} \quad u_L(0^+) &= u_C(0^+) - R\,i(0^+) = u_{C0} \\
+&\implies \left.\frac{di}{dt}\right|_{0^+} = \frac{u_{C0}}{L}.
+\end{align*}
 
 \begin{table}[htb]
 	\centering
 	\caption{Synthèse des trois régimes de réponse libre du circuit $RLC$ série ($i(0^+)=0$, $u_C(0^+)=u_{C0}$).\label{tab:rlc_regimes}}
 	\small
-	\begin{tabular}{@{}llll@{}}
+	\begin{tabular}{@{}lllp{4.8cm}@{}}
 		\toprule
 		\textbf{Régime} & \textbf{Condition} & \textbf{Racines $s_{1,2}$} & \textbf{Comportement physique} \\
 		\midrule
@@ -762,9 +763,10 @@ Le choix de $\tau$ résulte d'un compromis entre deux échelles de temps :
 			% Porteuse redressée (zoom)
 			\addplot[elecBlue!55, thin, domain=0:3.14, samples=260]
 				{max(0, sin(deg(9*x))) * (0.7 + 0.3*sin(deg(x)))};
-			% Enveloppe suivie avec légère ondulation en dents de scie calée sur les crêtes
-			\addplot[elecNavy, very thick, domain=0:3.14, samples=260]
-				{0.7 + 0.3*sin(deg(x)) - 0.04*(1 - abs(sin(deg(9*x))))};
+			% Enveloppe physique : charge rapide (diode passante) puis décharge exponentielle (diode bloquée)
+			\addplot[elecNavy, very thick] coordinates {
+				(0.000,0.000) (0.020,0.124) (0.039,0.246) (0.059,0.363) (0.079,0.470) (0.098,0.564) (0.118,0.642) (0.137,0.700) (0.157,0.738) (0.177,0.753) (0.216,0.746) (0.275,0.737) (0.334,0.727) (0.393,0.718) (0.452,0.708) (0.511,0.699) (0.569,0.690) (0.628,0.681) (0.687,0.672) (0.746,0.663) (0.785,0.658) (0.805,0.752) (0.825,0.836) (0.844,0.894) (0.864,0.925) (0.884,0.928) (0.942,0.916) (1.001,0.904) (1.060,0.892) (1.119,0.881) (1.178,0.869) (1.237,0.858) (1.296,0.847) (1.355,0.836) (1.414,0.825) (1.473,0.814) (1.492,0.811) (1.512,0.862) (1.532,0.938) (1.551,0.984) (1.571,1.000) (1.630,0.987) (1.689,0.974) (1.748,0.961) (1.806,0.949) (1.865,0.937) (1.924,0.924) (1.983,0.912) (2.042,0.901) (2.101,0.889) (2.160,0.877) (2.219,0.866) (2.238,0.900) (2.258,0.927) (2.278,0.928) (2.337,0.916) (2.395,0.904) (2.454,0.892) (2.513,0.881) (2.572,0.869) (2.631,0.858) (2.690,0.847) (2.749,0.836) (2.808,0.825) (2.867,0.814) (2.926,0.804) (2.985,0.793) (3.043,0.783) (3.102,0.773) (3.142,0.766)
+			};
 		\end{axis}
 	\end{tikzpicture}
 	\caption{Principe du détecteur d'enveloppe AM : (a) signal porteur redressé et enveloppe modulante ; (b) zoom sur la décharge partielle du condensateur ($\tau \gg T_p$) produisant un léger résidu d'ondulation.}
@@ -772,6 +774,7 @@ Le choix de $\tau$ résulte d'un compromis entre deux échelles de temps :
 \end{figure}
 
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 3 : Régimes transitoires]
 \textbf{Circuits du 1\textsuperscript{er} ordre ($RC$, $RL$)} (Figures~\ref{fig:rcserie} et~\ref{figRLserie}) :

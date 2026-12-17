@@ -1,0 +1,27 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  \node[draw, circle, thick, minimum size=0.55cm, inner sep=0pt] (sum) at (0,0) {};
+  \node[draw=myBlue, thick, fill=myBlue!5, minimum width=0.9cm, minimum height=0.65cm] (A) at (1.7,0) {$A$};
+  \node[draw=myBlue, thick, fill=myBlue!5, minimum width=0.9cm, minimum height=0.65cm] (H) at (1.7,-1.25) {$H$};
+
+  \draw[->, thick] (-1.2,0) -- (sum.west) node[pos=0.35, above] {$V_i$};
+  \node[above left=1pt and 1pt of sum, font=\scriptsize] {$+$};
+  \node[below right=1pt and -2pt of sum, font=\scriptsize] {$-$};
+
+  \draw[->, thick] (sum.east) -- (A.west) node[midway, above] {$E$};
+  \draw[->, thick] (A.east) -- (3.4,0) node[pos=0.75, above] {$V_o$};
+  \fill (2.7,0) circle (1.5pt);
+  \draw[->, thick] (2.7,0) |- (H.east);
+  \draw[->, thick] (H.west) -| (sum.south);
+\end{tikzpicture}
+\end{document}

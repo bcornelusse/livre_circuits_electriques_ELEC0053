@@ -1,0 +1,34 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{circuitikz}[font=\small]
+  % Left: Op-amp symbol
+  \draw (0,0) node[op amp] (opamp) {};
+  \draw (opamp.-) to[short, -o] ++(-0.8,0) node[left] {$v_n$};
+  \draw (opamp.+) to[short, -o] ++(-0.8,0) node[left] {$v_p$};
+  \draw (opamp.out) to[short, -o] ++(0.8,0) node[right] {$v_o$};
+
+  % Equivalence symbol
+  \node[font=\Large] at (2.8,0) {$\equiv$};
+
+  % Right: Equivalent circuit
+  \begin{scope}[xshift=5.4cm]
+    \draw (0,0.8) node[left] {$v_p$} to[short, o-] (0.8,0.8)
+      to[R, l=$Z_{\text{in}}$] (0.8,-0.8)
+      to[short, -o] (0,-0.8) node[left] {$v_n$};
+    \draw (3.3,-1.2) node[ground] {}
+      to[american controlled voltage source, invert, l=$A(v_p - v_n)$] (3.3,0.4)
+      to[R, l=$Z_{\text{out}}$] (5.3,0.4)
+      to[short, -o] (5.5,0.4) node[right] {$v_o$};
+  \end{scope}
+\end{circuitikz}
+\end{document}

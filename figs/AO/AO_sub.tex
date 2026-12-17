@@ -1,0 +1,35 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\begin{document}
+\begin{circuitikz}[font=\small]
+  \draw (4.8,2.2) node[op amp] (opamp) {}
+    (opamp.+) node[above left] {$v_p$}
+    (opamp.-) node[below] {$v_n$};
+
+  % Inverting input va -> Ra -> VN
+  \draw (0,0) coordinate (G1) node[ground] {}
+    to[american voltage source, invert, l=$v_a$] (G1 |- opamp.-)
+    to[R, l=$R_a$, -*] ++(2.4,0) coordinate (VN);
+  \draw (VN) to[short, i=$i_n$, -o] (opamp.-);
+
+  % Feedback Rb
+  \draw (VN) -- ++(0,1.1) coordinate (leftRb)
+    to[R, l=$R_b$] (leftRb -| opamp.out)
+    to[short, -*] (opamp.out);
+
+  % Non-inverting input vb -> Rc -> VP -> Rd -> ground
+  \draw (1.2,0) coordinate (G2) node[ground] {}
+    to[american voltage source, invert, l_=$v_b$] (1.2,0 |- opamp.+)
+    to[R, l=$R_c$, -*] (3.2,0 |- opamp.+) coordinate (VP)
+    to[short, -o] (opamp.+);
+  \draw (VP) to[R, l=$R_d$] (VP |- G2) node[ground] {};
+
+  % Output
+  \draw (opamp.out) to[short, o-o] ++(0.6,0) node[right] {$v_o$};
+\end{circuitikz}
+\end{document}

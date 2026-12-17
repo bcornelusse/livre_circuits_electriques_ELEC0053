@@ -1,0 +1,22 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  \node[draw=myBlue, thick, rounded corners=2pt, fill=myBlue!5,
+        minimum width=3.2cm, minimum height=1.6cm, align=center] (sys)
+        {Circuit linéaire\\et invariant\\[2pt] $H(j\omega)$};
+  \draw[->, thick] ([xshift=-1.6cm]sys.west) -- (sys.west)
+    node[pos=0.45, below=3pt, align=center] {$x(t)$\\[2pt] $\bar{X}$};
+  \draw[->, thick] (sys.east) -- ([xshift=2.7cm]sys.east)
+    node[pos=0.62, below=3pt, align=center] {$y(t)$\\[2pt] $\bar{Y}(j\omega) = H(j\omega)\,\bar{X}$};
+\end{tikzpicture}
+\end{document}

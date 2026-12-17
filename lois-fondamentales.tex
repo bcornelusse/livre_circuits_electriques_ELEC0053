@@ -16,7 +16,7 @@ Pour modéliser la topologie d'un circuit, on commence par représenter ses comp
 
 \paragraph{Branche.}\footnote{«~Branch~» ou «~edge~» en anglais.} C'est un segment de ligne dont les deux extrémités sont distinctes.
 
-\paragraph{Nœud ou sommet.}\footnote{«~Node~» ou «~vertex~» en anglais.} C'est l'extrémité d'une branche (on admet également qu'un nœud peut être un point isolé). Une branche $b$ est dite \textbf{incidente} à un nœud $n$ si $n$ est une extrémité de $b$. Le \textbf{degré} d'un nœud est le nombre de branches qui lui sont incidentes.
+\paragraph{Nœud ou sommet.}\footnote{«~Node~» ou «~vertex~» en anglais.} C'est l'extrémité d'une branche (on admet également qu'un nœud peut être un point isolé). Une branche $b$ est dite \textbf{incidente} à un nœud $n$ si $n$ est une extrémité de $b$. Le \textbf{degré} d'un nœud est le nombre de branches qui lui sont incidentes. Par exemple, dans le graphe de la Figure~\ref{fig:chemin} ci-dessous, on dénombre $1$ nœud de degré $1$, $4$ nœuds de degré $2$ et $3$ nœuds de degré $3$.
 
 \paragraph{Graphe.} Un graphe $G$ (Figure~\ref{fig:G}) est un ensemble de nœuds dont certains sont reliés par des branches. On désigne par $n$ le nombre de nœuds et par $b$ le nombre de branches.
 \begin{marginfigure}
@@ -77,7 +77,7 @@ Ces notions permettent de vérifier si un circuit forme un ensemble cohérent d'
 	\label{fig:isomo}
 \end{marginfigure}
 
-\paragraph{Parcours ou chemin.}\footnote{«~Path~» en anglais.} C'est un sous-graphe composé d'une suite ordonnée de branches consécutives (partageant un nœud avec la précédente et l'autre avec la suivante) sans passer deux fois par le même nœud (Figure~\ref{fig:chemin}). Les deux nœuds situés aux extrémités du parcours sont appelés \emph{nœud initial} et \emph{nœud final}. Dans le graphe de la Figure~\ref{fig:chemin}, on dénombre $1$ nœud de degré $1$, $4$ nœuds de degré $2$ et $3$ nœuds de degré $3$.
+\paragraph{Parcours ou chemin.}\footnote{«~Path~» en anglais.} C'est un sous-graphe composé d'une suite ordonnée de branches consécutives (partageant un nœud avec la précédente et l'autre avec la suivante) sans passer deux fois par le même nœud (Figure~\ref{fig:chemin}). Les deux nœuds situés aux extrémités du parcours sont appelés \emph{nœud initial} et \emph{nœud final}.
 \begin{marginfigure}
 	\centering
 	\includegraphics[width=0.9\linewidth]{figs/graphes/chemin}
@@ -98,13 +98,13 @@ Les définitions suivantes sont centrales pour l'analyse des circuits (Section~\
 \label{fig:mailles}
 \end{figure}
 
-\paragraph{Coupe.}\footnote{«~Cut-set~» en anglais.} Une coupe est un ensemble minimal de branches dont la suppression augmente d'une unité le nombre de parties connexes du graphe (Figure~\ref{fig:int_S} plus loin). En particulier, une \emph{coupe nodale} est l'ensemble des branches incidentes à un même nœud. Une coupe sépare donc les nœuds d'un graphe connexe en deux sous-ensembles.
+\paragraph{Coupe.}\footnote{«~Cut-set~» en anglais.} Une coupe est un ensemble minimal de branches dont la suppression augmente d'une unité le nombre de parties connexes du graphe. En particulier, une \emph{coupe nodale} est l'ensemble des branches incidentes à un même nœud. Une coupe sépare donc les nœuds d'un graphe connexe en deux sous-ensembles.
 
 \paragraph{Arbre, maillons et mailles fondamentales.} Pour un graphe connexe, un \textbf{arbre de recouvrement}\footnote{«~Spanning tree~» en anglais.} est un sous-graphe connexe qui relie tous les $n$ nœuds sans former aucune maille ; il comporte toujours $n-1$ branches. Les $b-(n-1)$ branches restantes qui n'appartiennent pas à l'arbre sont appelées \textbf{maillons}. En ajoutant un seul maillon à l'arbre, on ferme exactement une boucle appelée \textbf{maille fondamentale} (Figure~\ref{fig:mailles_fondamentales}).
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.8\linewidth]{figs/graphes/mailles_fondamentales}
-\caption{Gauche : un graphe et un arbre de recouvrement (en trait épais). Droite : maillons (trait interrompu) et mailles fondamentales correspondantes.}
+\caption{À gauche : un graphe et un arbre de recouvrement (branches en trait épais). À droite : les deux mailles fondamentales (chacune formée d'un maillon en trait interrompu et des branches d'arbre en trait épais qui le relient).}
 \label{fig:mailles_fondamentales}
 \end{figure}
 
@@ -118,7 +118,7 @@ Pour passer d'un schéma électrique à son graphe orienté (Figure~\ref{fig:cir
 \end{enumerate}
 En nous limitant aux graphes connexes ($p=1$), un circuit à $n$ nœuds et $b$ branches possède ainsi :
 \begin{itemize}
-	\item $N = n - 1$ branches d'arbre (qui correspondent au nombre d'équations indépendantes de nœuds / coupes) ;
+	\item $N = n - 1$ branches d'arbre (qui correspondent au nombre d'équations indépendantes de nœuds) ;
 	\item $M = b - (n - 1)$ maillons (qui correspondent au nombre de mailles fondamentales indépendantes).
 \end{itemize}
 \begin{figure}[htb]
@@ -368,7 +368,7 @@ homogènes :
 $$\sigma=\frac{ne^2\lambda}{mv}$$
 avec 
 \begin{center}
-	\begin{tabular}{rl}
+	\begin{tabular}{rp{0.8\linewidth}}
 		$n$& le nombre d'électrons par unité de volume \\
 		$e$& la charge de l'électron \\
 		$\lambda$& le libre parcours moyen des électrons (à ne pas confondre avec la longueur d'onde du Chapitre~1) \\
@@ -1088,18 +1088,19 @@ Le signal de tension transmis à l'amplificateur sera donc compris entre
 
 \newpage
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 2 : Lois fondamentales et dipôles]
 \textbf{Conventions, puissance et énergie} (Section~\ref{sec:ohm}, Figure~\ref{fig:conv_r}) :
 \begin{itemize}
   \item \textbf{Moteur :} $u, i$ sens opposés $\implies p(t) = +u(t)\,i(t)$ (puissance fournie au dipôle).
   \item \textbf{Générateur :} $u, i$ même sens $\implies p(t) = -u(t)\,i(t)$.
-  \item \textbf{Énergie :} $w(t) = \int_{-\infty}^t p(\tau)\,d\tau$. \quad \textbf{Passivité :} $w(t) \ge 0\ \forall t$ (avec $w(-\infty)=0$).
+  \item \textbf{Énergie :} $w(t) = \int_{-\infty}^t p(\tau)\,d\tau$ ($p(\tau)$ en convention moteur). \quad \textbf{Passivité :} $w(t) \ge 0\ \forall t$ (avec $w(-\infty)=0$).
 \end{itemize}
 
-\textbf{Dipôles passifs élémentaires :}
+\textbf{Dipôles passifs élémentaires (convention moteur) :}
 \begin{itemize}
-  \item \textbf{Résistance} (Section~\ref{sec:ohm}) : $u(t) = R\,i(t)$,\ $i(t) = G\,u(t)$ ($G=1/R$), \ $p_R(t) = R\,i^2(t) = G\,u^2(t) \ge 0$.
+  \item \textbf{Résistance} (Section~\ref{sec:ohm}) : $u(t) = R\,i(t)$,\ $i(t) = G\,u(t)$ ($G=1/R$, en convention moteur), \ $p_R(t) = R\,i^2(t) = G\,u^2(t) \ge 0$.
   \item \textbf{Condensateur} (Figure~\ref{fig:capa_sens}) : $i(t) = C\,\frac{du(t)}{dt}$,\ $u(t) = u(t_0) + \frac{1}{C}\int_{t_0}^t i(\tau)\,d\tau$,\ $w_C(t) = \frac{1}{2}C\,u^2(t)$. La tension $u_C(t)$ est continue si $i_C(t)$ est borné : $u_C(0^+) = u_C(0^-)$.
   \item \textbf{Inductance} (Figure~\ref{fig:inductance}) : $u(t) = L\,\frac{di(t)}{dt}$,\ $i(t) = i(t_0) + \frac{1}{L}\int_{t_0}^t u(\tau)\,d\tau$,\ $w_L(t) = \frac{1}{2}L\,i^2(t)$. Le courant $i_L(t)$ est continu si $u_L(t)$ est bornée : $i_L(0^+) = i_L(0^-)$.
 \end{itemize}

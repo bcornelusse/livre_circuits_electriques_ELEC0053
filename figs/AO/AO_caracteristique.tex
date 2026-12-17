@@ -1,0 +1,55 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+\definecolor{myRed}{RGB}{180,35,35}
+
+\begin{document}
+\begin{tikzpicture}[>=Latex, font=\small]
+  % Left: Op-amp with power supplies & currents
+  \begin{scope}
+    \draw (0,0) node[op amp] (opamp) {};
+    % Inputs
+    \draw (opamp.-) to[short, i<=$i_n$, -o] ++(-1.4,0) node[left] {$v_n$};
+    \draw (opamp.+) to[short, i<=$i_p$, -o] ++(-1.4,0) node[left] {$v_p$};
+    % Output
+    \draw (opamp.out) to[short, i<=$i_o$, -o] ++(0.9,0) node[right] {$v_o$};
+    % Power supplies
+    \draw (opamp.up) to[short, i<=$i_{c+}$] ++(0,0.9)
+      to[short] ++(2.9,0)
+      to[battery1, l=$V_{cc}$] ++(0,-1.8)
+      node[ground] {};
+    \draw (opamp.down) to[short, i<=$i_{c-}$] ++(0,-0.9)
+      to[short] ++(1.4,0)
+      to[battery1, invert, l_=$V_{cc}$] ++(0,-1.2)
+      node[ground] {};
+    % Ground reference for input/output potentials
+    \node[below=0.2cm] at (-2.4,-0.8) {\scriptsize (réf. masse)};
+  \end{scope}
+
+  % Right: Transfer characteristic v_o(v_d)
+  \begin{scope}[xshift=7.8cm]
+    \draw[->, thick] (-2.8,0) -- (2.9,0) node[below] {$v_d = v_p - v_n$};
+    \draw[->, thick] (0,-2.0) -- (0,2.2) node[left] {$v_o$};
+
+    % Curve
+    \draw[myRed, very thick] (-2.5,-1.4) -- (-0.4,-1.4) -- (0.4,1.4) -- (2.5,1.4);
+
+    % Dotted guides for +-epsilon and +-V_sat
+    \draw[dashed, myBlue] (0.4,0) node[below, text=black] {$\epsilon$} -- (0.4,1.4)
+      -- (0,1.4) node[left, text=black] {$+V_{\mathrm{sat}}$};
+    \draw[dashed, myBlue] (-0.4,0) node[above, text=black] {$-\epsilon$} -- (-0.4,-1.4)
+      -- (0,-1.4) node[right, text=black] {$-V_{\mathrm{sat}}$};
+
+    \node[above, font=\footnotesize] at (1.55,1.45) {saturation $+$};
+    \node[below, font=\footnotesize] at (-1.55,-1.45) {saturation $-$};
+    \draw[->, thin] (-1.2,0.7) node[left, font=\footnotesize] {zone linéaire} -- (-0.12,0.35);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

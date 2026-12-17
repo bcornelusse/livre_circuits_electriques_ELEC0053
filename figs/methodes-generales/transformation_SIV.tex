@@ -1,0 +1,44 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertine}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[americanresistors,americaninductors,siunitx]{circuitikz}
+
+\definecolor{myBlue}{RGB}{20,75,130}
+
+\begin{document}
+\begin{circuitikz}[>=Latex, font=\small]
+  \ctikzset{bipoles/length=0.95cm, sources/scale=1.25}
+  % Left: original circuit (floating voltage source between two nodes)
+  \begin{scope}
+    \coordinate (L) at (0,0);
+    \coordinate (R) at (1.6,0);
+    \draw (L) to[american voltage source, invert, l=$v_s$] (R);
+    \draw (L) to[generic] ++(-1.7,1.7);
+    \draw (L) to[generic] ++(-2.3,0);
+    \draw (L) to[generic] ++(-1.7,-1.7);
+    \draw (R) to[generic] ++(1.7,1.7);
+    \draw (R) to[generic] ++(2.3,0);
+    \draw (R) to[generic] ++(1.7,-1.7);
+    \fill (L) circle (1.8pt) (R) circle (1.8pt);
+  \end{scope}
+
+  % Arrow
+  \draw[->, very thick, myBlue] (4.3,0) -- (5.1,0);
+
+  % Right: transformed circuit (nodes merged, copies of v_s in right branches)
+  \begin{scope}[xshift=8.2cm]
+    \coordinate (M) at (0,0);
+    \draw (M) to[generic] ++(-1.7,1.7);
+    \draw (M) to[generic] ++(-2.3,0);
+    \draw (M) to[generic] ++(-1.7,-1.7);
+    \draw (M) -- ++(0.35,0.35) to[american voltage source, invert, l=$v_s$] ++(1.1,1.1) to[generic] ++(1.1,1.1);
+    \draw (M) -- ++(0.75,0) to[american voltage source, invert, l=$v_s$] ++(1.3,0) to[generic] ++(1.1,0);
+    \draw (M) -- ++(0.35,-0.35) to[american voltage source, invert, l_=$v_s$] ++(1.1,-1.1) to[generic] ++(1.1,-1.1);
+    \fill (M) circle (2pt);
+  \end{scope}
+\end{circuitikz}
+\end{document}

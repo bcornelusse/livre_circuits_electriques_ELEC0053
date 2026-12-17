@@ -175,7 +175,7 @@ Le sens du courant est indiqué par la flèche superposée au conducteur.
 Pour la \textbf{convention moteur} (ou convention récepteur), le courant pénètre par la borne $+$ et sort par la borne $-$.
 Avec cette convention, le courant sera considéré comme «~positif~» lorsque les charges positives entrent par la borne $+$ et sortent par la borne $-$ ; la d.d.p. $u$ sera considérée comme «~positive~» lorsque le potentiel du nœud $+$ est supérieur à celui du nœud $-$. À l'inverse, en \textbf{convention générateur} (souvent utilisée pour les sources d'énergie), le courant sort par la borne $+$ et le produit $u(t)i(t)$ représente la puissance \emph{délivrée} par le dipôle.
 
-L'adoption d'une convention n'est pas imposée par des raisons physiques. L'utilisation d'une convention est néanmoins importante : on sait que dans le cas de cette convention moteur, le produit $u(t) i(t)$ représente la puissance \textbf{fournie} au dipôle à l'instant $t$.
+L'adoption d'une convention n'est pas imposée par des raisons physiques. L'utilisation d'une convention est néanmoins importante : on sait que dans le cas de la convention moteur, le produit $u(t) i(t)$ représente la puissance \textbf{fournie} au dipôle à l'instant $t$.
 
 L'analyse d'un circuit \textbf{commence toujours par l'application d'une con\-vention à chaque branche du circuit}. Mais ce n'est qu'à l'issue de l'analyse que le sens réel des tensions et courants est déterminé en fonction du signe que prennent les variables de modélisation. En utilisant la convention moteur, selon le type de dipôle considéré et la manière dont il est connecté au reste du circuit, la puissance fournie au dipôle est 
 \begin{itemize}
@@ -189,8 +189,8 @@ Une notion importante, qui reviendra très fréquemment dans ce cours (notamment
 
 \textbf{Passifier} un circuit consiste à \emph{annuler toutes ses sources indépendantes d'énergie} (par la pensée, afin d'étudier la structure propre du réseau) :
 \begin{itemize}
-	\item Annuler une \textbf{source indépendante de tension} ($e = 0$) revient à imposer une d.d.p. nulle entre ses bornes quel que soit le courant : on la remplace donc par un \textbf{court-circuit} (un fil parfait).
-	\item Annuler une \textbf{source indépendante de courant} ($j = 0$) revient à imposer un courant nul dans sa branche quelle que soit la tension : on la remplace donc par un \textbf{circuit ouvert} (on retire la branche).
+	\item Annuler une \textbf{source indépendante de tension}  revient à imposer une d.d.p. nulle entre ses bornes ($v_s = 0$) quel que soit le courant : on la remplace donc par un \textbf{court-circuit} (un fil parfait).
+	\item Annuler une \textbf{source indépendante de courant}  revient à imposer un courant nul dans sa branche ($i_s = 0$)  quelle que soit la tension : on la remplace donc par un \textbf{circuit ouvert} (on retire la branche).
 \end{itemize}
 
 \begin{modernbox}
@@ -277,7 +277,7 @@ $$\frac{d}{dt}\left(\sum_{i=1}^n k_i e_i(t)\right) = \sum_{i=1}^n k_i \frac{d e_
 Si $w(t)$ est la réponse d'un système à un signal $e(t)$ agissant à l'instant $t$, la réponse de ce système au même signal mais différé de $r$, $e(t-r)$, sera sa réponse initiale différée de $r$, c'est-à-dire $w(t - r)$.
 Les systèmes qui satisfont le principe de permanence sont dits invariants ou permanents ; sinon ils sont variants.
 
-\paragraph{Contre-exemple.} Le système décrit par la relation $w(t) = t \frac{de(t)}{dt}$ n'est pas invariant.
+\paragraph{Contre-exemple.} Le système décrit par la relation $w(t) = t \frac{de(t)}{dt}$ n'est pas invariant. En effet, si l'on décale la réponse initiale de $r$, on obtient $w_{\text{shift}}(t) = w(t-r) = (t-r)\frac{de(t-r)}{dt}$, alors que la réponse du système à l'entrée décalée $e_{\text{shift}}(t) = e(t-r)$ vaut $w'(t) = t\frac{de_{\text{shift}}(t)}{dt} = t\frac{de(t-r)}{dt} \neq w_{\text{shift}}(t)$.
 
 \subsection{Passivité}
 Les circuits qui ne restituent jamais plus d'énergie qu'ils n'en reçoivent sont appelés passifs. Dans le cas contraire, ils sont appelés actifs.
@@ -293,14 +293,11 @@ $$ W(t) = \int_{-\infty}^t \mathbf{u}^T(x) \mathbf{i}(x) dx \ge 0.$$
 
 \paragraph{Remarque.} Un circuit est dit \emph{actif} s'il n'est pas passif, c'est-à-dire s'il existe au moins une excitation et un instant $t$ pour lesquels $W(t) < 0$ (le circuit fournit globalement de l'énergie au monde extérieur). Les circuits passifs vérifient $W(t) \ge 0$ pour toute excitation et tout $t$ ; ils incluent de la sorte certains éléments idéalisés, comme par exemple le transformateur idéal (Chapitre~\ref{sec:sinusoidal}) qui est effectivement passif.
 
-\subsection{Réciprocité}
-Un circuit (par exemple un quadripôle, Figure~\ref{fig:quadripole}) est dit \emph{réciproque} s'il a la propriété suivant laquelle la réponse à un de ses accès produite par une excitation agissant à un autre accès reste inchangée lorsque l'on permute ces deux accès (pour autant que l'on définisse de façon consistante réponse et excitation). Un circuit qui ne satisfait pas cette propriété est dit \emph{non-réciproque} (par exemple un circuit contenant des sources commandées ou des amplificateurs opérationnels). Les trois conditions expérimentales caractérisant la réciprocité sont détaillées au Chapitre~\ref{cha:quadripoles}.
-
 
 \section{Organisation du cours}
 
 Dans la suite du cours nous introduirons d'abord les lois fondamentales (Ohm, Kirchhoff) et les composants de base des circuits (résistance, condensateur, bobine, sources d'énergie). Nous commencerons par un fonctionnement en courant continu, puis analyserons les conséquences de changements brutaux de fonctionnement du système, les régimes transitoires, et enfin nous verrons comment fonctionnent les circuits à courant alternatif, essentiellement utilisés pour le transport et la distribution de l'électricité. 
-Les chapitres suivants énonceront les théorèmes fondamentaux, dans le but de pouvoir simplifier des circuits complexes (Thévenin et Norton), puis se focaliseront sur les fonctions de transfert, les filtres et les différentes utilisations de l'amplificateur opérationnel. La dernière partie du cours étudiera les méthodes matricielles générales qui permettent de systématiser l'analyse des circuits, d'en obtenir des équivalents à plusieurs accès et d'ouvrir la porte aux méthodes numériques modernes, avant de conclure par l'étude dédiée des quadripôles.
+Les chapitres suivants énonceront les théorèmes fondamentaux, dans le but de pouvoir simplifier des circuits complexes (Thévenin et Norton), puis se focaliseront sur les fonctions de transfert, les filtres et les différentes utilisations de l'amplificateur opérationnel. La dernière partie du cours étudiera les méthodes matricielles générales qui permettent de systématiser l'analyse des circuits, d'en obtenir des équivalents à plusieurs accès et d'ouvrir la porte aux méthodes numériques modernes.
 
 Deux approches transversales seront utilisées pour illustrer et enrichir les concepts étudiés tout au long de ce texte.
 
@@ -415,7 +412,7 @@ Les fréquences audibles sont comprises entre 16~Hz et 16~kHz (signal modulant B
 
 Un autre élément crucial du circuit est le détecteur à cristal (d'où le nom de radio «~cristal~»)\footnote{Également connu sous les noms de poste à galène ou poste à diode.}. Il associe une diode $D$ (Section~\ref{sec:diode}) et un condensateur de lissage $C_2$ (Chapitre~\ref{cha:RLC}) pour redresser puis extraire l'enveloppe du signal radio afin de restituer le signal audio. Ce type de récepteur, introduit au début du XX\textsuperscript{e} siècle, constitue le moyen le plus simple de construire une radio.
 
-Dans un récepteur de base le son peut finalement être entendu grâce à des écouteurs. Ceux-ci ne fonctionnent que grâce à l'énergie de l'onde radio elle-même, et doivent donc être très sensibles. Dans notre circuit, nous avons donc remplacé les écouteurs par un haut-parleur. En conséquence, il a également fallu ajouter des amplificateurs opérationnels (Chapitre~\ref{cha:AO}) pour amplifier le signal. Ce sont des composants actifs qui ont donc besoin d'une alimentation.
+Dans un récepteur de base, le son peut finalement être entendu grâce à des écouteurs. Ceux-ci ne fonctionnent que grâce à l'énergie de l'onde radio elle-même, et doivent donc être très sensibles. Dans notre circuit, nous avons donc remplacé les écouteurs par un haut-parleur. En conséquence, il a également fallu ajouter des amplificateurs opérationnels (Chapitre~\ref{cha:AO}) pour amplifier le signal. Ce sont des composants actifs qui ont donc besoin d'une alimentation.
 
 %\mytodo{Un circuit complexe dont on veut identifier les paramètres pour réaliser un équivalent simplifié, comme par exemple une batterie composée de plusieurs cellules}
 
@@ -424,4 +421,4 @@ Dans un récepteur de base le son peut finalement être entendu grâce à des é
 Pour faciliter l'intuition physique et illustrer les concepts théoriques par des expériences virtuelles, des liens cliquables et QR codes vers des circuits interactifs sur \emph{EveryCircuit} sont placés en marge tout au long de l'ouvrage. Ils permettent de modifier les valeurs des composants et d'observer en temps réel l'évolution des tensions et courants.
 
 \section{Liens avec d'autres cours}
-Ce cours ouvre la voie à une série importante d'autres cours tels que les cours sur la conception des capteurs, sur les systèmes de mesure, l'électronique analogique, l'électronique de puissance, l'analyse et le contrôle de grands systèmes électriques, les microsystèmes, l'électroacoustique, les microréseaux, pour ne citer qu'eux.
+Ce cours ouvre la voie à une série importante d'autres cours tels que les cours sur la conception des capteurs, sur les systèmes de mesure, l'électronique analogique, l'électronique de puissance, l'analyse et le contrôle de grands systèmes électriques, les microsystèmes, les microréseaux, pour ne citer qu'eux.

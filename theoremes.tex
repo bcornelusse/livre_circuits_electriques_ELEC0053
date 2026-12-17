@@ -8,20 +8,15 @@ L'analyse présentée dans ce chapitre se limite à une représentation  en cour
 
 \section{Théorème de Tellegen}
 \everycircuitlink{https://everycircuit.com/circuit/6248149735833600}{Théorème de Tellegen}
-Le théorème de Tellegen indique que la puissance totale fournie par un réseau est nulle à tout instant.
+Le théorème de Tellegen indique que, pour tout réseau localisé de $B$ branches orientées selon une même convention (par exemple la convention récepteur), la somme des puissances instantanées de toutes les branches est nulle à tout instant :
+\[\sum_{b=1}^B u_b(t)\,i_b(t) = 0.\]
+En ce sens, les lois de Kirchhoff impliquent à elles seules la conservation de l'énergie (et, en régime sinusoïdal établi, la conservation de la puissance complexe $\sum_{b=1}^B \bar{U}_b \bar{I}_b^* = 0$ vue au Chapitre~\ref{sec:sinusoidal}).
 
-On peut aussi dire que les lois de Kirchhoff impliquent la conservation de l'énergie.
-
-Ce théorème est général et s'applique à des circuits linéaires ou non linéaires, variants ou
-invariants, passifs ou actifs, réciproques ou non. La seule contrainte est celle imposée
-par les lois de Kirchhoff, à savoir le caractère localisé des circuits.
-
-Ce théorème peut être démontré de manière assez élégante en utilisant les représentations matricielles décrites au Chapitre~\ref{sec:methodes-generales}. \mytodo{Recopier démo de Tellegen dans une annexe.}
+Ce théorème est très général : il s'applique à des circuits linéaires ou non linéaires, variants ou invariants, passifs ou actifs, réciproques ou non. La seule hypothèse requise est celle des circuits localisés. Il se démontre de manière élégante à l'aide des représentations matricielles du Chapitre~\ref{sec:methodes-generales}.
 
 \section{Théorème de Substitution}
-\everycircuitlink{https://everycircuit.com/circuit/5979110635601920}{Théorème de substitution}
 
-\subsection{Enoncé}
+\subsection{Énoncé}
 Le théorème est énoncé dans la Table~\ref{tab:substitution} et illustré à la Figure~\ref{fig:substitution}.
 \begin{table}[ht]
 \caption{Théorème de substitution.\label{tab:substitution}}
@@ -66,7 +61,7 @@ dégénérés), il peut également s'appliquer aux réseaux non-linéaires rempl
 \subsection{Applications}
 Le théorème de substitution a de nombreuses applications tant pratiques que théoriques.
 Par exemple, il permet de transformer un circuit comportant un seul élément variant
-(ou quelquefois non linéaire) en un circuit invariant (respectivement linéaire), en remplaçant l'élément "indésirable" par une source indépendante d'énergie. D'autre part, il
+(ou quelquefois non linéaire) en un circuit invariant (respectivement linéaire), en remplaçant l'élément «~indésirable~» par une source indépendante d'énergie. D'autre part, il
 est utilisé pour la démonstration d'autres théorèmes.
 
 \section{Théorème de superposition}
@@ -80,16 +75,15 @@ indépendantes d'énergie. La réponse de ce réseau à toutes les excitations a
 (les autres excitations ayant été éliminées). 
 \end{boxedminipage}
 \end{table}
-On entend par "élimination d'une excitation" 
+On entend par «~élimination d'une excitation~» (ou \emph{passification}) :
 \begin{itemize}
-	\item la mise en court-circuit de ses bornes s'il s'agit d'une source de tension ($e_s = 0$),
-	\item l'ouverture de ses bornes s'il s'agit d'une source de courant ($j_s = 0$).
+	\item la mise en court-circuit de ses bornes s'il s'agit d'une source \textbf{indépendante} de tension ($e_s = 0$),
+	\item l'ouverture de ses bornes s'il s'agit d'une source \textbf{indépendante} de courant ($j_s = 0$).
 \end{itemize}
-
-\mytodo{Une démonstration du théorème de superposition faisant intervenir les représentations matricielles décrites au Chapitre~\ref{sec:methodes-generales} est décrite en annexe.}
+Attention : les \textbf{sources commandées} ne sont pas des excitations ; elles doivent donc rester actives à chaque étape.
 
 \subsection{Validité}
-\everycircuitlink{https://everycircuit.com/circuit/5077285782814720}{Théorème de superposition}
+\everycircuitlink{https://everycircuit.com/circuit/5979110635601920}{Théorème de superposition}
 Le théorème de superposition est valable pour tout circuit à éléments localisés,
 linéaires et initialement relaxés, puisqu'il est basé sur le caractère linéaire et homogène
 des relations fournies par les lois de Kirchhoff et des relations $u$ -- $i$ de ses branches.
@@ -186,7 +180,7 @@ Pour $R_{Th}$, on peut utiliser une des trois méthodes suivantes :
 	\item par un essai en court-circuit :
 		\[u_L=0 \quad \Longrightarrow  \quad v_{Th}=R_{Th}i_{cc}  \quad \Longrightarrow 
 		\quad R_{Th}=\frac{v_{Th}}{i_{cc}}\]
-	\item quand c'est possible, par réduction successive des associations
+	\item quand c'est possible (c'est-à-dire en l'absence de sources commandées), par réduction successive des associations
 	séries et parallèles de dipôles.
 \end{enumerate}
 
@@ -223,8 +217,8 @@ Dans ce cas, il est plus simple de rechercher la résistance équivalente du cir
 \begin{center}
 \includegraphics[width=0.6\linewidth]{figs/theoremes/ex_Th_3}
 \end{center}
-Vue de l'accès, la résistance de $4 \,\Omega$ est en série avec la mise en parallèle des deux autres résistances : 
-\[R_{eq}=4+\frac{20.5}{20+5}=8\, \Omega\]
+Vue de l'accès, la résistance de $4\,\Omega$ est en série avec la mise en parallèle des deux autres résistances : 
+\[R_{eq}=4+\frac{20\times 5}{20+5}=\SI{8}{\ohm}.\]
 \end{testexample}
 
 \subsection{Adaptation et transfert de puissance maximal}
@@ -291,7 +285,7 @@ Il est intéressant de noter que l'adaptation de l'impédance de charge $Z_L$ à
 	\item Pour compenser la puissance réactive produite (ou consommée) par $X_{Th}$, la charge consomme (ou produit) de la puissance réactive : $$Q_L=X_LI^2.$$
 	\item Il y a une possibilité de surtension
 	\[U_L=|Z_L|I=|Z_L|\frac{V_{Th}}{2R_L}=\frac{V_{Th}}{2}\sqrt{1+\frac{X_L^2}{R_L^2}}
-	> V_{Th} \text{~si~}X_L>1.73R_L\]
+	> V_{Th} \quad \text{si } X_L > \sqrt{3}\,R_L.\]
 \end{enumerate}					
 
 \paragraph{Autres formes d'adaptation.} \begin{enumerate}
@@ -329,7 +323,7 @@ passifié.
 \begin{figure}[htb]
 \centering
 \includegraphics[width=0.8\linewidth]{figs/theoremes/norton}
-\caption{\'Equivalent de Norton.}
+\caption{Équivalent de Norton.}
 \label{fig:norton}
 \end{figure}
 \[i=-i_{No}+G_{No}u\]
@@ -347,29 +341,43 @@ Pour $G_{No}$, il y a trois possibilités :
 	\item par un essai à vide :
 	\[i=0 \quad \Longrightarrow  \quad i_{No}=G_{No}u_{co}  \quad \Longrightarrow 
 	\quad G_{No}=\frac{i_{No}}{u_{co}}\]
-	\item quand c'est possible, par réduction successive des associations
+	\item quand c'est possible (c'est-à-dire en l'absence de sources commandées), par réduction successive des associations
 	séries et parallèles de dipôles.
 \end{enumerate}
 
 
 \subsection{Équivalence d'une source de tension et d'une source de courant}
 
-En appliquant le théorème de Thévenin à une source de courant en parallèle avec une résistance, on peut établir la relation d'équivalence suivante :
-\begin{center}
-	\includegraphics[width=0.9\linewidth]{figs/theoremes/Equiv_source_1}
-\end{center}
-\mytodo{Améliorer les figures de l'équivalence de source.}
+En appliquant le théorème de Thévenin à une source de courant en parallèle avec une résistance (ou, réciproquement, le théorème de Norton à une source de tension en série avec une résistance), on établit l'équivalence bidirectionnelle illustrée à la Figure~\ref{fig:equiv_sources}.
 
-De manière similaire, en appliquant le théorème de Norton à une source de tension en série avec une résistance, on peut établir la relation d'équivalence suivante :
-\begin{center}
-\includegraphics[width=0.75\linewidth]{figs/theoremes/Equiv_source_2}
-\end{center}
+\begin{figure}[htb]
+	\centering
+	\begin{circuitikz}[american voltages, scale=0.88, transform shape]
+		% Gauche : Source de tension Thévenin
+		\draw (0,0) to[V, v=$v_{Th}$, invert] (0,2.2)
+			to[R, l=$R_{Th}$, -o] (2.4,2.2) node[right, font=\small]{$A$};
+		\draw (0,0) to[short, -o] (2.4,0) node[right, font=\small]{$B$};
 
-En résumé, il est important de retenir qu'on peut passer d'une représentation à l'autre si et seulement si
-\begin{eqnarray*}
-G_{No} &= \frac{1}{R_{Th}} \\
+		% Double flèche d'équivalence
+		\node[font=\Large, elecBlue] at (3.55,1.1) {$\Longleftrightarrow$};
+
+		% Droite : Source de courant Norton
+		\begin{scope}[xshift=5.6cm]
+			\draw (0,0) to[american current source, l=$i_{No}$] (0,2.2) -- (2.6,2.2)
+				to[short, -o] (2.8,2.2) node[right, font=\small]{$A$};
+			\draw (1.5,2.2) to[R, l=$R_{Th}\;(G_{No})$, *-*] (1.5,0);
+			\draw (0,0) -- (2.8,0) node[right, font=\small]{$B$};
+			\draw (2.8,0) node[ocirc]{};
+		\end{scope}
+	\end{circuitikz}
+	\caption{Équivalence entre source réelle de tension (Thévenin) et source réelle de courant (Norton).\label{fig:equiv_sources}}
+\end{figure}
+
+En résumé, on peut passer d'une représentation à l'autre si et seulement si :
+\begin{align*}
+G_{No} &= \frac{1}{R_{Th}}, \\
 i_{No} &= \frac{v_{Th}}{R_{Th}}.
-\end{eqnarray*}
+\end{align*}
 
 \begin{testexample}[Équivalent de Thévenin par équivalence de source.]
 En revenant à notre exemple, on voit qu'il est possible dans ce cas simple d'obtenir l'équivalent de Thévenin par équivalences de source successives : 
@@ -383,6 +391,7 @@ En revenant à notre exemple, on voit qu'il est possible dans ce cas simple d'ob
 
 
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 5 : Théorèmes fondamentaux]
 \begin{itemize}

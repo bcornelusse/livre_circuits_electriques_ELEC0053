@@ -2,8 +2,6 @@
 \chapter{Fonctions de transfert et filtres}
 \label{cha:filtres}
 
-\mytodo{Améliorer ce chapitre et articuler autour du démodulateur AM.}
-
 \textit{Ce chapitre, grâce aux notions introduites au Chapitre~\ref{sec:sinusoidal}, permet de porter un regard nouveau sur l'analyse des circuits électriques en utilisant les concepts de «~Signaux et Systèmes~», qui sont d'abord brièvement rappelés, puis particularisés à des circuits simples et enfin illustrés sur l'exemple de la radio AM.}
 
 \section{Réponse fréquentielle}
@@ -29,10 +27,10 @@ On l'écrit (cf. Figure~\ref{fig:RF}) :
 &H(j\omega)=\left.\frac{\bar{U}_2}{\bar{I}_1}\right|_{\bar{I}_2=0} \quad \text{impédance de transfert}\\
 &H(j\omega)=\left.\frac{\bar{I}_2}{\bar{U}_1}\right|_{\bar{U}_2=0} \quad \text{admittance de transfert}
 \end{align*}
-\begin{marginfigure}[-3cm]
+\begin{marginfigure}
 	\centering
-	\begin{circuitikz}[american voltages]% or tikzpicture
-		\tikzset{quad/.style={draw, thick, minimum height=2.5cm, minimum width=2cm}}
+	\begin{circuitikz}[american voltages, scale=0.68, transform shape]
+		\tikzset{quad/.style={draw, thick, minimum height=2.4cm, minimum width=1.8cm}}
 		\node[quad] (A) at (0,0) {};
 		\draw ($(A.north west)!.5!(A.west)$) node[right] {$1$} to[short, i<_=$\bar{I}_1$] ++(-.5,0) to[short,-*] ++(-0.2,0) coordinate (A1)
 		($(A.south west)!.5!(A.west)$) node[right] {$1'$} to[short] ++(-.5,0) to[short,-*] ++(-0.2,0) coordinate (A1')
@@ -41,11 +39,12 @@ On l'écrit (cf. Figure~\ref{fig:RF}) :
 		\draw (A1) to[open, v=$\bar{U}_1$] (A1');
 		\draw (A2) to[open, v^=$\bar{U}_2$] (A2');
 	\end{circuitikz}
+	\caption{Quadripôle pour la définition des fonctions de transfert.}
 \end{marginfigure}
 
 \begin{testexample}[Impédance d'un circuit RL série.]
-	Soit $x(t)=i(t)=I_m \cos(\omega t+ \phi_i)$ ou, en notation de phaseurs, 
-	$$ \bar{X}=\bar{I}=I_m  e^{j\phi_i}$$
+	Soit $x(t)=i(t)=I_m \cos(\omega t+ \phi_i) = \sqrt{2}\,I\cos(\omega t+\phi_i)$ ou, en notation de phaseurs, 
+	$$ \bar{X}=\bar{I}=I\,e^{j\phi_i}$$
 	Si on définit 
 	$$\bar{Y}(j\omega)=\bar{U}=Z(j\omega)\bar{I}=(R+j\omega L)\bar{I}$$
 	la réponse fréquentielle est tout simplement égale à l'impédance du circuit :
@@ -53,8 +52,8 @@ On l'écrit (cf. Figure~\ref{fig:RF}) :
 	
 	De retour dans le domaine temporel, on peut écrire : 
 	\begin{align*}
-	y(t)=u(t)& = \sqrt{R^2+\omega^2L^2}I_m \cos(\omega t +\phi_i+\arctan \frac{\omega L}{R})\\
-	& = |H(j\omega)|I_m \cos(\omega t +\phi_i+\angle H(j\omega))
+	y(t)=u(t)& = \sqrt{R^2+\omega^2L^2}\,I_m \cos\left(\omega t +\phi_i+\arctan \frac{\omega L}{R}\right)\\
+	& = |H(j\omega)|\,I_m \cos\big(\omega t +\phi_i+\angle H(j\omega)\big)
 	\end{align*}
 	avec $|H(j\omega)|$ la réponse en amplitude, qui indique la modification de l'amplitude du signal $x(t)$, et 
 	$\angle H(j\omega)$ la réponse en phase, qui indique la modification de la phase du signal $x(t)$.
@@ -118,22 +117,21 @@ Lorsqu'on utilise une échelle logarithmique pour les fréquences, et qu'on repr
 %--------------------------------------------------------------------------------
 \subsection{Le décibel ou dB}%
 
-Le décibel est une échelle logarithmique de mesure du rapport entre deux puissances, ou du gain en puissance 
-\[G_{dB}=10\log_{10}\frac{P_2}{P_1}\]
-
-Si l'on exprime ce gain en fonction de $U$ ou $I$, on obtient :
-\[P \propto U^2, I^2 \quad \Rightarrow G_{dB}=20\log_{10}\frac{U_2}{U_1}= 20\log_{10}\frac{I_2}{I_1}\]
+Le décibel est une échelle logarithmique de mesure du rapport entre deux puissances, ou du gain en puissance :
+\[G_{\text{dB}} = 10\log_{10}\frac{P_2}{P_1}.\]
+Si l'on exprime ce gain en fonction de $U$ ou $I$ (à impédance identique), on obtient :
+\[P \propto U^2, I^2 \quad \Longrightarrow \quad G_{\text{dB}} = 20\log_{10}\frac{U_2}{U_1} = 20\log_{10}\frac{I_2}{I_1}.\]
 
 Valeurs caractéristiques :
 \begin{center}
 	\begin{tabular}{ll|c}
-		&& $G_{dB}$\\ \hline
-		$P_1=P_2$ &  $U_1=U_2$ & 0\\
-		$P_2=\frac{1}{2}P_1$ & $U_2=\frac{1}{\sqrt{2}}U_1$  & -3\\
-		$P_2=\frac{1}{10}P_1$ & $U_2=\frac{1}{\sqrt{10}}U_1$  & -10\\ \hline
+		&& $G_{\text{dB}}$\\ \hline
+		$P_1=P_2$ &  $U_1=U_2$ & $0$\\
+		$P_2=\frac{1}{2}P_1$ & $U_2=\frac{1}{\sqrt{2}}U_1$  & $-3$\\
+		$P_2=\frac{1}{10}P_1$ & $U_2=\frac{1}{\sqrt{10}}U_1$  & $-10$\\ \hline
 	\end{tabular} \hspace*{1cm}
 \end{center}
-Dans l'exemple précédent, pour $\omega=\omega_0$, \[20 \log_{10}\frac{|H(\omega_0)|}{|H(0)|}=-3\text{ dB}.\]
+Dans l'exemple précédent, pour $\omega=\omega_0$, $20\log_{10}\frac{|H(j\omega_0)|}{|H(0)|} = -3\text{ dB}$. En bande atténuée ($\omega \gg \omega_0$), $|H(j\omega)| \simeq \omega_0/\omega$, ce qui correspond sur un diagramme de Bode à une pente asymptotique de $-20\text{ dB/décade}$ (gain divisé par $10$ lorsque la fréquence est multipliée par $10$). Plus généralement, un filtre d'ordre $n$ atteint une pente de $\pm 20n\text{ dB/décade}$.
 
 
 
@@ -146,9 +144,9 @@ fréquences d'un signal tout en affectant le moins possible les autres fréquenc
 
 Un filtre de réponse fréquentielle idéale est impossible à réaliser en pratique.
 
-\paragraph{Pulsation de coupure à -3 dB.}
-On définit la pulsation de coupure à -3 dB qui limite la bande passante :
-\[\omega_c~~ \text{telle que} \quad |H(\omega_c)|=\frac{1}{\sqrt{2}}\]
+\paragraph{Pulsation de coupure à $-3\text{ dB}$.}
+On définit la pulsation de coupure à $-3\text{ dB}$ qui délimite la bande passante (correspondant à la moitié de la puissance maximale transmise) :
+\[\omega_c \quad \text{telle que} \quad |H(j\omega_c)| = \frac{|H_{\max}|}{\sqrt{2}}.\]
 
 \paragraph{Catégories de filtres et réponses fréquentielles idéales.}%
 Ils sont illustrés à la Figure~\ref{fig:filtres}.
@@ -224,7 +222,6 @@ L'une concerne les applications ayant trait à leur qualité de «~filtre~», el
 notion de sélectivité. L'autre concerne le transfert de puissance et l'utilisation du circuit
 oscillant en tant qu'adaptateur d'impédances\footnote{Remarquons que le circuit résonant est en fait un quadripôle.}.  Ces deux fonctions peuvent être remplies par le circuit résonant série aussi bien que parallèle. Nous abordons uniquement leur utilisation en tant que filtre dans cette section, et l'illustrons directement sur l'exemple de la radio AM.
 La coupe 1 de la Figure~\ref{fig:RadioAM_filtres} illustre l'étage d'entrée de la radio AM.
-\mytodo{circuits résonants Pages 242 à 250 de Pavella.}
 
 \begin{figure*}[p]
 \centering
@@ -239,8 +236,7 @@ et est capté par un simple fil. Celui-ci va en réalité capter des différence
 de potentiel dues à la présence des ondes électromagnétiques qu'on souhaite 
 capter. Ainsi, plus le fil est long, meilleure sera la réception. L'antenne 
 peut être vue comme un générateur de courant connecté entre la masse du circuit 
-et la connexion physique de l'antenne. 
-\mytodo{Comme dans Hurwitz(?Howatson? plutôt), montrer une mesure du signal reçu par l'antenne sans et puis avec le filtre.}
+et la connexion physique de l'antenne.
 
 \subsection{Circuit résonant}
 Le signal capté par l'antenne doit ensuite être filtré. 
@@ -277,14 +273,16 @@ porteuse se développent donc dans cette grande impédance et créent ainsi un s
 en tension suffisamment grand pour être manipulé par la suite du circuit.  
 Pour des fréquences non voulues, l'impédance sera au contraire très petite et 
 laissera passer les signaux à travers soit l'inductance $L$ ($f<f_0$) soit 
-le condensateur $C_{var}$ ($f>f_0$) sans générer de tension notable.  
+le condensateur $C_{var}$ ($f>f_0$) sans générer de tension notable.
+
+En pratique, la présence des pertes (modélisées par une résistance) limite la hauteur du pic à $f_0$ et lui donne une largeur finie. On mesure la \emph{sélectivité} du filtre passe-bande par sa bande passante à $-3\text{ dB}$, $\Delta f = f_2 - f_1$, ou par son \textbf{facteur de qualité} $Q = \frac{f_0}{\Delta f} = \frac{\omega_0}{\Delta\omega}$ : plus $Q$ est élevé, plus le filtre sélectionne finement la station désirée.
 
 \subsection{Masse de la Radio}
 Il ne faut pas oublier de définir un point de potentiel de référence pour notre 
 système. Dans notre cas, la borne '-' d'une pile 9~V a été choisie comme notre potentiel 
 de référence. Attention à ne pas confondre la \textit{masse} et la \textit{prise de terre} 
 d'un circuit. La \textit{masse} d'un appareil est plus généralement le potentiel
-de référence du circuit considéré comme étant à la tension 0 \volt. La 
+de référence du circuit considéré comme étant à la tension \SI{0}{\volt}. La 
 \textit{prise de terre} désigne dans les infrastructures électriques 
 (maisons, bâtiments, pylônes électriques, etc.) un conducteur physiquement 
 connecté au sol. Elle est parfois choisie comme \textit{masse} d'un appareil 
@@ -302,11 +300,11 @@ Une façon alternative de comprendre la détection d'enveloppe
 (cf. Section~\ref{demodu2}), après la rectification du signal, 
 est de considérer le circuit de la coupe 2 de la Figure~\ref{fig:RadioAM_diode} 
 comme un filtre passe-bas avec une fréquence de coupure légèrement supérieure 
-à $20 \kHz$. 
+à \SI{20}{\kilo\hertz}.
 
 \subsection{Filtre passe-haut pour le haut-parleur}
 Comme on le verra au Chapitre~\ref{cha:AO}, le deuxième amplificateur 
-opérationnel ajoute un \textit{offset} de $4{,}5\text{ V}$ au signal. 
+opérationnel ajoute un \textit{offset} de \SI{4.5}{\volt} au signal. 
 Cependant, un haut-parleur ne peut recevoir qu'un signal 
 alternatif, sans composante continue qui lui serait nuisible. 
 Il faut donc retirer cet \textit{offset} (composante continue) 
@@ -328,6 +326,7 @@ On dit qu'on filtre ces parasites à très basse
 fréquence pour éviter que l'amplificateur ne sature. La raison
 de cette saturation sera couverte au Chapitre~\ref{cha:AO}.  
 
+\clearpage
 \section{Formulaire}
 \begin{formulaire}[Formulaire — Chapitre 6 : Fonctions de transfert et filtres]
 \textbf{Réponse fréquentielle et décibels} (Figure~\ref{fig:RF}) :
@@ -341,5 +340,5 @@ Pulsation de coupure à $-3\dB$ : $\omega_c$ telle que $|H(j\omega_c)| = \frac{1
 \end{itemize}
 
 \textbf{Circuit résonant $LC$ parallèle} (Figure~\ref{fig:RadioAM_filtres}) :
-\[ Z_{\text{eq}}(j\omega) = \frac{j\omega L}{1 - \omega^2 LC}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}} \quad (\text{résonance : } Z_{\text{eq}} \to \infty). \]
+\[ Z_{\text{eq}}(j\omega) = \frac{j\omega L}{1 - \omega^2 LC}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}, \qquad Q = \frac{f_0}{\Delta f} = \frac{\omega_0}{\Delta\omega}. \]
 \end{formulaire}
