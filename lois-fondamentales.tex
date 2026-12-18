@@ -207,24 +207,29 @@ Pour le circuit suivant
 		\coordinate (c) at (5.6,1.5);
 		\coordinate (d) at (2.8,0);
 
-		% Branche 1 (haut)
-		\draw (a) -- (0,2.7) to[generic, i=$i_1$, *-*] (5.6,2.7) -- (c);
-		% Branche 2 (milieu gauche)
-		\draw (a) to[generic, i=$i_2$, *-*] (b);
-		% Branche 5 (milieu droite, courant vers b)
-		\draw (c) to[generic, i_=$i_5$, *-*] (b);
-		% Branche 3 (verticale milieu, courant vers b)
-		\draw (d) to[generic, i_=$i_3$, *-*] (b);
-		% Branche 4 (bas gauche)
-		\draw (a) -- (0,0) to[generic, i=$i_4$] (d);
-		% Branche 6 (bas droite)
-		\draw (d) to[generic, i=$i_6$] (5.6,0) -- (c);
+		% Branche 1 (haut, courant de c vers a)
+		\draw (c) -- (5.6,2.7) to[generic, i_=$i_1$] (0,2.7) -- (a);
+		% Branche 2 (milieu gauche, courant de b vers a)
+		\draw (b) to[generic, i_=$i_2$] (a);
+		% Branche 5 (milieu droite, courant de b vers c)
+		\draw (b) to[generic, i=$i_5$] (c);
+		% Branche 3 (verticale milieu, courant de b vers d)
+		\draw (b) -- (2.8,1.12) to[generic] (2.8,0.12) -- (d);
+		\node[currarrow, rotate=-90] at (2.8,1.28) {};
+		\node[right, xshift=2pt, font=\small] at (2.8,1.28) {$i_3$};
+		% Branche 4 (bas gauche, courant de d vers a)
+		\draw (d) to[generic, i_=$i_4$] (0,0) -- (a);
+		% Branche 6 (bas droite, courant de c vers d)
+		\draw (c) -- (5.6,0) to[generic, i=$i_6$] (d);
+
+		% Points aux 4 nœuds
+		\foreach \n in {a,b,c,d} \node[circ] at (\n) {};
 
 		% Étiquettes des nœuds
-		\node[left, font=\small\bfseries] at (a) {$a$};
+		\node[left, xshift=-2pt, font=\small\bfseries] at (a) {$a$};
 		\node[above, yshift=2pt, font=\small\bfseries] at (b) {$b$};
-		\node[right, font=\small\bfseries] at (c) {$c$};
-		\node[below, font=\small\bfseries] at (d) {$d$};
+		\node[right, xshift=2pt, font=\small\bfseries] at (c) {$c$};
+		\node[below, yshift=-2pt, font=\small\bfseries] at (d) {$d$};
 
 		% Coupe en trait interrompu englobant b et c
 		\draw[elecRed, dashed, thick, rounded corners=18pt]
@@ -918,7 +923,7 @@ Pour des bobines ($L$) et des condensateurs ($C$) linéaires on a (avec la conve
 \begin{align*}
 p_C(t) & =Cu(t)\frac{du(t)}{dt} \gtreqless 0\\[3mm]
 w_C(t) & =\int_{-\infty}^t
-Cu(t)\frac{du(t)}{dt} \\[3mm]
+Cu(\tau)\frac{du(\tau)}{d\tau}\,d\tau \\[3mm]
 & = \frac{1}{2}C\,u^2(t) \geq 0
 \end{align*}
 \end{minipage}\hfill
@@ -926,7 +931,7 @@ Cu(t)\frac{du(t)}{dt} \\[3mm]
 \begin{align*}
 p_L(t)&=Li(t)\frac{di(t)}{dt} \gtreqless 0\\[3mm]
 w_L(t) & =\int_{-\infty}^t
-Li(t)\frac{di(t)}{dt}\\[3mm]
+Li(\tau)\frac{di(\tau)}{d\tau}\,d\tau\\[3mm]
 & = \frac{1}{2}L\,i^2(t) \geq 0
 \end{align*}
 \end{minipage}
